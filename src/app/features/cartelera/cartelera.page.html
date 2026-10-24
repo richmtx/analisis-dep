@@ -1,0 +1,30 @@
+<h1 class="visually-hidden">Cartelera del día</h1>
+
+<div class="toolbar">
+  <app-sport-tabs
+    [sports]="store.sports()"
+    [active]="store.sport()"
+    (sportChange)="store.setSport($event)"
+  />
+  <app-model-market-legend />
+</div>
+
+<div class="layout">
+  <section class="list" aria-labelledby="board-title">
+    <app-event-list
+      [board]="store.board()"
+      [loading]="store.boardLoading()"
+      [selectedId]="store.selectedEventId()"
+      [minutesAgo]="minutesAgo()"
+      (eventSelect)="onSelect($event)"
+    />
+  </section>
+
+  <aside #panel class="panel" aria-label="Análisis del evento seleccionado">
+    <app-analysis-panel
+      [event]="store.selectedEvent()"
+      [analysis]="store.analysis()"
+      [loading]="store.analysisLoading()"
+    />
+  </aside>
+</div>

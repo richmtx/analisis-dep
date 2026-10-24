@@ -1,0 +1,131 @@
+@let ev = event();
+@let a = analysis();
+
+@if (ev) {
+  <div class="panel surface" [attr.aria-busy]="loading()">
+    <header class="head">
+      <p class="section-title">Análisis del evento</p>
+      <h2 class="title">{{ ev.home.name }} <span class="vs">vs</span> {{ ev.away.name }}</h2>
+      <p class="meta">
+        <time class="mono" [attr.datetime]="ev.startTime">{{ ev.startTime | date: 'HH:mm' }}</time>
+        · {{ ev.venue }} · {{ ev.surface }}
+      </p>
+    </header>
+
+    <section class="block" aria-labelledby="ap-prob">
+      <h3 id="ap-prob" class="section-title">Probabilidad estimada</h3>
+      <div class="bars">
+        @for (o of outcomes(); track o.outcome) {
+          <app-probability-bar
+            [label]="o.label"
+            [model]="o.model"
+            [market]="o.market"
+            [ci]="o.ci"
+            [ciLevel]="a?.confidenceLevel ?? 0.8"
+          />
+        }
+      </div>
+      <p class="note">
+        El recuadro sobre la barra del modelo marca su intervalo de confianza: el rango donde
+        probablemente está la probabilidad real.
+      </p>
+    </section>
+
+    @if (a) {
+      @if (indicators().length) {
+        <section class="block" aria-label="Indicadores clave">
+          <div class="indicators">
+            @for (i of indicators(); track i.label) {
+              <app-indicator-card [label]="i.label" [value]="i.value" />
+            }
+          </div>
+        </section>
+      }
+
+      @if (a.likelyScores.length) {
+        <section class="block" aria-labelledby="ap-scores">
+          <h3 id="ap-scores" class="section-title">Marcadores más probables</h3>
+          <ul class="scores" role="list">
+            @for (s of a.likelyScores.slice(0, 4); track $index) {
+              <li class="score">
+                <span class="score-value mono">{{ s.home }}–{{ s.away }}</span>
+                <span class="score-prob mono">{{ s.probability | pct }}</span>
+              </li>
+            }
+          </ul>
+        </section>
+      }
+
+      <section class="block" aria-labelledby="ap-form">
+        <h3 id="ap-form" class="section-title">Forma reciente</h3>
+        <div class="form">
+          <div class="form-row">
+            <span class="form-team">{{ ev.home.name }}</span>
+            <span role="list" class="chips" [attr.aria-label]="'Últimos resultados de ' + ev.home.name">
+              @for (r of a.form.home; track $index) { <app-form-chip [result]="r" /> }
+            </span>
+          </div>
+          <div class="form-row">
+            <span class="form-team">{{ ev.away.name }}</span>
+            <span role="list" class="chips" [attr.aria-label]="'Últimos resultados de ' + ev.away.name">
+              @for (r of a.form.away; track $index) { <app-form-chip [result]="r" /> }
+            </span>
+          </div>
+        </div>
+        <p class="note">G = ganó · E = empató · P = perdió. El más reciente a la derecha.</p>
+      </section>
+
+      @if (factors().length) {
+        <section class="block" aria-labelledby="ap-factors">
+          <h3 id="ap-factors" class="section-title">Factores con más peso</h3>
+          <ul class="factors" role="list">
+            @for (f of factors(); track f.description) {
+              <li class="factor">
+                <span>{{ f.description }}</span>
+                <span class="impact mono" [class.impact--neg]="f.impact < 0">
+                  {{ signed(f.impact, 1) }} pts <span class="impact-target">· {{ f.target }}</span>
+                </span>
+              </li>
+            }
+          </ul>
+        </section>
+      }
+
+      <div class="block context">
+        <section aria-labelledby="ap-abs">
+          <h3 id="ap-abs" class="section-title">Bajas confirmadas</h3>
+          @if (absences().length) {
+            <ul class="plain" role="list">
+              @for (b of absences(); track b.player + b.team) {
+                <li><strong>{{ b.team }}:</strong> {{ b.player }} <span class="muted">· {{ b.reason }}</span></li>
+              }
+            </ul>
+          } @else {
+            <p class="muted">Sin bajas confirmadas.</p>
+          }
+        </section>
+        <section aria-labelledby="ap-weather">
+          <h3 id="ap-weather" class="section-title">Clima al inicio</h3>
+          @if (a.weather; as w) {
+            <p>
+              {{ w.condition }} · <span class="mono">{{ w.temperatureC }} °C</span><br />
+              <span class="muted">Viento <span class="mono">{{ w.windKmh }} km/h</span> · lluvia <span class="mono">{{ w.precipitationChance | pct }}</span></span>
+            </p>
+          } @else {
+            <p class="muted">Recinto techado: sin efecto del clima.</p>
+          }
+        </section>
+      </div>
+    } @else if (loading()) {
+      <p class="block muted" role="status">Cargando análisis…</p>
+    } @else {
+      <p class="block muted">Todavía no hay análisis detallado para este evento.</p>
+    }
+
+    <button type="button" class="btn btn--primary cta">Ver análisis completo</button>
+  </div>
+} @else {
+  <div class="panel surface empty">
+    <p class="muted">Selecciona un evento de la lista para ver su análisis.</p>
+  </div>
+}

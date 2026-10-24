@@ -1,0 +1,78 @@
+:host { display: block; }
+
+.panel { padding: var(--space-5); }
+
+.empty { text-align: center; padding: var(--space-8) var(--space-5); }
+
+.head { display: grid; gap: var(--space-1); }
+
+.title { font-size: var(--text-xl); font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; }
+
+.vs { font-weight: 400; color: var(--color-text-muted); }
+
+.meta, .note { font-size: var(--text-sm); color: var(--color-text-muted); }
+
+.note { font-size: var(--text-xs); }
+
+.block {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--text-sm);
+}
+
+.bars { display: grid; gap: var(--space-4); }
+
+.indicators, .scores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: var(--space-2);
+}
+
+.scores { grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; }
+
+.score {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: var(--space-3) var(--space-1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.score-value { font-size: var(--text-lg); font-weight: 600; }
+
+.score-prob { font-size: var(--text-xs); color: var(--color-model-strong); font-weight: 600; }
+
+.form { display: grid; gap: var(--space-2); }
+
+.form-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); }
+
+.form-team { font-weight: 500; }
+
+.chips { display: inline-flex; gap: var(--space-1); }
+
+.factors, .plain { display: grid; gap: var(--space-2); margin: 0; }
+
+.factor {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.impact { flex: none; font-weight: 600; color: var(--color-model-strong); white-space: nowrap; }
+
+.impact--neg { color: var(--color-text-muted); }
+
+.impact-target { font-family: var(--font-ui); font-weight: 400; color: var(--color-text-muted); }
+
+.context { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-4); }
+
+.context h3 { margin-bottom: var(--space-2); }
+
+.muted { color: var(--color-text-muted); }
+
+.cta { width: 100%; margin-top: var(--space-5); }

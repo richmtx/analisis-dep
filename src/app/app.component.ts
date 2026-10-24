@@ -1,12 +1,10 @@
-import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ShellComponent } from './layout/shell/shell.component';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  imports: [ShellComponent],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `<app-shell />`,
 })
-export class AppComponent {
-  title = 'analisis-dep';
-}
+export class AppComponent {}

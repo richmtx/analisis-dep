@@ -1,0 +1,32 @@
+@let ev = event();
+<article class="card" [class.is-selected]="selected()">
+  <time class="time mono" [attr.datetime]="ev.startTime">{{ ev.startTime | date: 'HH:mm' }}</time>
+
+  <h3 class="teams">
+    <button
+      type="button"
+      class="hit"
+      [attr.aria-pressed]="selected()"
+      (click)="eventSelect.emit(ev.id)"
+    >
+      {{ ev.home.name }} <span class="vs">vs</span> {{ ev.away.name }}
+    </button>
+  </h3>
+
+  <p class="meta">{{ ev.venue }} · {{ ev.surface }}</p>
+
+  <p
+    class="edge"
+    [class.edge--similar]="edge()?.level === 'similar'"
+    [class.edge--notable]="edge()?.level === 'notable'"
+  >
+    <span class="visually-hidden">Mayor diferencia entre modelo y mercado: </span>
+    <span class="mono">{{ edgeLabel() }}</span>
+  </p>
+
+  <div class="outcomes">
+    @for (o of outcomes(); track o.outcome) {
+      <app-probability-bar [label]="o.label" [model]="o.model" [market]="o.market" />
+    }
+  </div>
+</article>
