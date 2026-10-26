@@ -8,7 +8,7 @@
       <h2 class="title">{{ ev.home.name }} <span class="vs">vs</span> {{ ev.away.name }}</h2>
       <p class="meta">
         <time class="mono" [attr.datetime]="ev.startTime">{{ ev.startTime | mxTime }}</time>
-        <span class="muted">hora de México</span>
+        <span class="muted">&nbsp;· hora de México</span>
         · {{ ev.venue ?? 'Estadio: Sin datos' }} · {{ ev.surface ?? 'Superficie: Sin datos' }}
       </p>
     </header>
