@@ -1,10 +1,10 @@
-import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { EventAnalysis, SportEvent } from '../../../../core/models';
 import { outcomeLabel, outcomeLongLabel, signed } from '../../../../core/utils/edge';
 import { FormChipComponent } from '../../../../shared/components/form-chip/form-chip.component';
 import { IndicatorCardComponent } from '../../../../shared/components/indicator-card/indicator-card.component';
 import { ProbabilityBarComponent } from '../../../../shared/components/probability-bar/probability-bar.component';
+import { MxTimePipe } from '../../../../shared/pipes/mx-time.pipe';
 import { PctPipe } from '../../../../shared/pipes/pct.pipe';
 
 interface Indicator {
@@ -14,7 +14,7 @@ interface Indicator {
 
 @Component({
   selector: 'app-analysis-panel',
-  imports: [DatePipe, PctPipe, ProbabilityBarComponent, IndicatorCardComponent, FormChipComponent],
+  imports: [MxTimePipe, PctPipe, ProbabilityBarComponent, IndicatorCardComponent, FormChipComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './analysis-panel.component.html',
   styleUrl: './analysis-panel.component.css',
@@ -59,10 +59,11 @@ export class AnalysisPanelComponent {
       .map((f) => ({ ...f, target: outcomeLabel(f.outcome, ev) }));
   });
 
+  /** null cuando no hay fuente de bajas: la plantilla muestra "Sin datos". */
   protected readonly absences = computed(() => {
     const ev = this.event();
     const a = this.analysis();
-    if (!ev || !a) return [];
+    if (!ev || !a?.absences) return null;
     return a.absences.map((b) => ({ ...b, team: b.side === 'home' ? ev.home.name : ev.away.name }));
   });
 }

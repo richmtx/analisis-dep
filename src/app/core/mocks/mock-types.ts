@@ -1,6 +1,6 @@
 import { EventAnalysis, SportEvent, SportId } from '../models';
 
-/** Evento simulado: la hora se combina con la fecha pedida en el servicio. */
+/** Evento simulado: la hora (en hora de México) se combina con la fecha pedida en el servicio. */
 export type MockEvent = Omit<SportEvent, 'startTime'> & { time: string };
 
 export interface MockBoard {

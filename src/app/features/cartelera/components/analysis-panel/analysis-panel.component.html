@@ -7,8 +7,9 @@
       <p class="section-title">Análisis del evento</p>
       <h2 class="title">{{ ev.home.name }} <span class="vs">vs</span> {{ ev.away.name }}</h2>
       <p class="meta">
-        <time class="mono" [attr.datetime]="ev.startTime">{{ ev.startTime | date: 'HH:mm' }}</time>
-        · {{ ev.venue }} · {{ ev.surface }}
+        <time class="mono" [attr.datetime]="ev.startTime">{{ ev.startTime | mxTime }}</time>
+        <span class="muted">hora de México</span>
+        · {{ ev.venue ?? 'Estadio: Sin datos' }} · {{ ev.surface ?? 'Superficie: Sin datos' }}
       </p>
     </header>
 
@@ -94,25 +95,32 @@
       <div class="block context">
         <section aria-labelledby="ap-abs">
           <h3 id="ap-abs" class="section-title">Bajas confirmadas</h3>
-          @if (absences().length) {
-            <ul class="plain" role="list">
-              @for (b of absences(); track b.player + b.team) {
-                <li><strong>{{ b.team }}:</strong> {{ b.player }} <span class="muted">· {{ b.reason }}</span></li>
-              }
-            </ul>
+          @if (absences(); as abs) {
+            @if (abs.length) {
+              <ul class="plain" role="list">
+                @for (b of abs; track b.side + b.playerId) {
+                  <li><strong>{{ b.team }}:</strong> {{ b.playerName }} <span class="muted">· {{ b.reason }}</span></li>
+                }
+              </ul>
+            } @else {
+              <p class="muted">Sin bajas confirmadas.</p>
+            }
           } @else {
-            <p class="muted">Sin bajas confirmadas.</p>
+            <p class="muted">Sin datos</p>
           }
         </section>
         <section aria-labelledby="ap-weather">
           <h3 id="ap-weather" class="section-title">Clima al inicio</h3>
-          @if (a.weather; as w) {
+          @let w = a.weather;
+          @if (w === 'indoor') {
+            <p class="muted">Recinto techado: sin efecto del clima.</p>
+          } @else if (w) {
             <p>
               {{ w.condition }} · <span class="mono">{{ w.temperatureC }} °C</span><br />
               <span class="muted">Viento <span class="mono">{{ w.windKmh }} km/h</span> · lluvia <span class="mono">{{ w.precipitationChance | pct }}</span></span>
             </p>
           } @else {
-            <p class="muted">Recinto techado: sin efecto del clima.</p>
+            <p class="muted">Sin datos</p>
           }
         </section>
       </div>

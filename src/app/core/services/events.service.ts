@@ -49,8 +49,16 @@ export class EventsService {
       events: mock.events.slice(0, mock.events.length - dropLast).map(({ time, ...event }) => ({
         ...event,
         id: `${event.id}@${date}`,
-        startTime: `${date}T${time}:00`,
+        startTime: mexicoTimeToUtcIso(date, time),
       })),
     };
   }
+}
+
+/**
+ * Convierte la hora simulada (hora de México) al formato de API-Football: ISO en UTC.
+ * México no aplica horario de verano desde 2022, así que el desfase fijo es −06:00.
+ */
+function mexicoTimeToUtcIso(date: string, time: string): string {
+  return new Date(`${date}T${time}:00-06:00`).toISOString().replace('.000Z', '+00:00');
 }

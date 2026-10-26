@@ -1,12 +1,12 @@
-import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { SportEvent } from '../../../../core/models';
 import { edgeText, largestEdge, outcomeLabel } from '../../../../core/utils/edge';
 import { ProbabilityBarComponent } from '../../../../shared/components/probability-bar/probability-bar.component';
+import { MxTimePipe } from '../../../../shared/pipes/mx-time.pipe';
 
 @Component({
   selector: 'app-event-card',
-  imports: [DatePipe, ProbabilityBarComponent],
+  imports: [MxTimePipe, ProbabilityBarComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './event-card.component.html',
   styleUrl: './event-card.component.css',

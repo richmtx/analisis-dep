@@ -19,7 +19,7 @@ export const FOOTBALL_BOARD: MockBoard = {
     {
       id: 'fut-2', sport: 'futbol', time: '15:30',
       home: team('C'), away: team('D'),
-      venue: 'Estadio del Norte', surface: 'Césped híbrido',
+      venue: 'Estadio del Norte', surface: null,
       probabilities: [
         { outcome: 'home', model: 0.38, market: 0.39 },
         { outcome: 'draw', model: 0.3, market: 0.29 },
@@ -39,7 +39,7 @@ export const FOOTBALL_BOARD: MockBoard = {
     {
       id: 'fut-4', sport: 'futbol', time: '19:00',
       home: team('G'), away: team('H'),
-      venue: 'Arena Sur', surface: 'Césped natural',
+      venue: 'Arena Sur', surface: null,
       probabilities: [
         { outcome: 'home', model: 0.61, market: 0.63 },
         { outcome: 'draw', model: 0.22, market: 0.21 },
@@ -89,8 +89,8 @@ export const FOOTBALL_ANALYSES: MockAnalysis[] = [
       { description: 'Visitante con dos días menos de descanso', impact: 1.2, outcome: 'home' },
     ],
     absences: [
-      { side: 'away', player: 'Delantero titular (n.º 9)', reason: 'Lesión muscular' },
-      { side: 'home', player: 'Lateral izquierdo (n.º 3)', reason: 'Suspensión' },
+      { side: 'away', playerId: 'jug-1', playerName: 'Delantero titular (n.º 9)', reason: 'Lesión muscular' },
+      { side: 'home', playerId: 'jug-2', playerName: 'Lateral izquierdo (n.º 3)', reason: 'Suspensión' },
     ],
     weather: { condition: 'Despejado', temperatureC: 22, windKmh: 9, precipitationChance: 0.05 },
   },
@@ -115,8 +115,9 @@ export const FOOTBALL_ANALYSES: MockAnalysis[] = [
       { description: 'Local con mejor eficacia a balón parado', impact: 0.9, outcome: 'home' },
       { description: 'Visitante con mejor posesión en campo rival', impact: 0.7, outcome: 'away' },
     ],
-    absences: [],
-    weather: { condition: 'Nublado', temperatureC: 17, windKmh: 14, precipitationChance: 0.25 },
+    // Sin fuente de bajas ni de clima: la interfaz muestra "Sin datos".
+    absences: null,
+    weather: null,
   },
   {
     eventId: 'fut-3', confidenceLevel: 0.8,
@@ -139,7 +140,7 @@ export const FOOTBALL_ANALYSES: MockAnalysis[] = [
       { description: 'Local recibe 1.8 goles por partido en casa', impact: 1.5, outcome: 'away' },
       { description: 'La superficie artificial favorece al local', impact: -0.8, outcome: 'away' },
     ],
-    absences: [{ side: 'home', player: 'Mediocampista central (n.º 8)', reason: 'Lesión de rodilla' }],
+    absences: [{ side: 'home', playerId: 'jug-3', playerName: 'Mediocampista central (n.º 8)', reason: 'Lesión de rodilla' }],
     weather: { condition: 'Lluvia ligera', temperatureC: 14, windKmh: 18, precipitationChance: 0.6 },
   },
   {
@@ -163,7 +164,7 @@ export const FOOTBALL_ANALYSES: MockAnalysis[] = [
       { description: 'Rotación prevista por partido entre semana', impact: -1.9, outcome: 'home' },
       { description: 'Portero suplente con menos minutos esta temporada', impact: -1.2, outcome: 'home' },
     ],
-    absences: [{ side: 'home', player: 'Portero titular (n.º 1)', reason: 'Molestias en el hombro' }],
+    absences: [{ side: 'home', playerId: 'jug-4', playerName: 'Portero titular (n.º 1)', reason: 'Molestias en el hombro' }],
     weather: { condition: 'Despejado', temperatureC: 19, windKmh: 6, precipitationChance: 0 },
   },
   {
@@ -188,9 +189,9 @@ export const FOOTBALL_ANALYSES: MockAnalysis[] = [
       { description: 'Visitante con la defensa menos goleada del torneo', impact: 1.4, outcome: 'away' },
     ],
     absences: [
-      { side: 'home', player: 'Defensa central (n.º 4)', reason: 'Suspensión' },
-      { side: 'home', player: 'Defensa central (n.º 5)', reason: 'Lesión' },
-      { side: 'home', player: 'Lateral derecho (n.º 2)', reason: 'Lesión' },
+      { side: 'home', playerId: 'jug-5', playerName: 'Defensa central (n.º 4)', reason: 'Suspensión' },
+      { side: 'home', playerId: 'jug-6', playerName: 'Defensa central (n.º 5)', reason: 'Lesión' },
+      { side: 'home', playerId: 'jug-7', playerName: 'Lateral derecho (n.º 2)', reason: 'Lesión' },
     ],
     weather: { condition: 'Viento moderado', temperatureC: 16, windKmh: 27, precipitationChance: 0.15 },
   },

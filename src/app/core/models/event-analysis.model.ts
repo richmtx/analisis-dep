@@ -19,7 +19,10 @@ export interface PropositionProbability {
 
 export interface Absence {
   side: 'home' | 'away';
-  player: string;
+  /** Identificador del jugador (en fútbol, String(player.id) de API-Football). Nunca el nombre. */
+  playerId: string;
+  /** Solo para mostrar. */
+  playerName: string;
   reason: string;
 }
 
@@ -40,7 +43,11 @@ export interface EventAnalysis {
   likelyScores: ScoreProbability[];
   form: TeamForm;
   keyFactors: KeyFactor[];
-  absences: Absence[];
-  /** null en recintos techados. */
-  weather: Weather | null;
+  /**
+   * Bajas confirmadas. null = no hay fuente de datos ("Sin datos");
+   * [] = hay fuente y no reporta bajas.
+   */
+  absences: Absence[] | null;
+  /** 'indoor' en recintos techados; null = no hay fuente de datos ("Sin datos"). */
+  weather: Weather | 'indoor' | null;
 }

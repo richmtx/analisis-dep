@@ -2,7 +2,7 @@ import { computed, inject, Injectable, signal } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { DailyBoard, EventAnalysis, SportId, SportSummary } from '../models';
 import { EventsService } from '../services/events.service';
-import { addDays, toIsoDate } from '../utils/date';
+import { addDays, todayInMexico } from '../utils/date';
 
 /**
  * Estado de la cartelera con signals: fecha, deporte activo y evento seleccionado.
@@ -15,7 +15,8 @@ export class BoardStore {
   private boardSub?: Subscription;
   private analysisSub?: Subscription;
 
-  readonly today = toIsoDate(new Date());
+  /** Hoy en hora de México, no en la zona del navegador ni del servidor. */
+  readonly today = todayInMexico();
   readonly date = signal(this.today);
   readonly sport = signal<SportId>('futbol');
   readonly selectedEventId = signal<string | null>(null);

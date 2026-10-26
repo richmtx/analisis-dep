@@ -11,12 +11,17 @@ export interface Competitor {
 export interface SportEvent {
   id: string;
   sport: SportId;
-  /** Fecha y hora de inicio en ISO 8601 con zona horaria. */
+  /**
+   * Inicio en ISO 8601 con zona horaria; API-Football lo entrega en UTC
+   * ("2025-05-26T01:00:00+00:00"). Se muestra siempre en America/Mexico_City.
+   */
   startTime: string;
   home: Competitor;
   away: Competitor;
-  venue: string;
-  surface: string;
+  /** Estadio. null si la API aún no lo tiene; la interfaz muestra "Sin datos". */
+  venue: string | null;
+  /** Tipo de superficie. API-Football no la ofrece: null muestra "Sin datos". */
+  surface: string | null;
   probabilities: OutcomeProbability[];
 }
 

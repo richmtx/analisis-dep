@@ -1,6 +1,6 @@
 @let ev = event();
 <article class="card" [class.is-selected]="selected()">
-  <time class="time mono" [attr.datetime]="ev.startTime">{{ ev.startTime | date: 'HH:mm' }}</time>
+  <time class="time mono" [attr.datetime]="ev.startTime">{{ ev.startTime | mxTime }}</time>
 
   <h3 class="teams">
     <button
@@ -13,7 +13,9 @@
     </button>
   </h3>
 
-  <p class="meta">{{ ev.venue }} · {{ ev.surface }}</p>
+  <p class="meta">
+    {{ ev.venue ?? 'Estadio: Sin datos' }} · {{ ev.surface ?? 'Superficie: Sin datos' }}
+  </p>
 
   <p
     class="edge"

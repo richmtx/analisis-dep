@@ -102,7 +102,7 @@ export const OTHER_ANALYSES: MockAnalysis[] = [
       { description: 'Abridor local con mejor efectividad reciente', impact: 2.3, outcome: 'home' },
       { description: 'Bullpen visitante con alta carga de lanzamientos', impact: 1.1, outcome: 'home' },
     ],
-    absences: [{ side: 'away', player: 'Campocorto titular', reason: 'Lista de lesionados' }],
+    absences: [{ side: 'away', playerId: 'jug-8', playerName: 'Campocorto titular', reason: 'Lista de lesionados' }],
     weather: { condition: 'Despejado', temperatureC: 26, windKmh: 12, precipitationChance: 0.05 },
   },
   {
@@ -141,7 +141,7 @@ export const OTHER_ANALYSES: MockAnalysis[] = [
       { description: 'Línea ofensiva local con menos capturas permitidas', impact: 2.5, outcome: 'home' },
       { description: 'Visitante viaja tres husos horarios', impact: 1.3, outcome: 'home' },
     ],
-    absences: [{ side: 'away', player: 'Receptor abierto titular', reason: 'Conmoción' }],
+    absences: [{ side: 'away', playerId: 'jug-9', playerName: 'Receptor abierto titular', reason: 'Conmoción' }],
     weather: { condition: 'Despejado', temperatureC: 18, windKmh: 10, precipitationChance: 0 },
   },
   {
@@ -156,7 +156,7 @@ export const OTHER_ANALYSES: MockAnalysis[] = [
     form: { home: ['W', 'W', 'L', 'W', 'L'], away: ['W', 'L', 'W', 'L', 'W'] },
     keyFactors: [{ description: 'Equipos muy parejos en eficiencia por jugada', impact: 0.4, outcome: 'away' }],
     absences: [],
-    weather: null,
+    weather: 'indoor',
   },
   {
     eventId: 'ame-3', confidenceLevel: 0.8,
@@ -172,7 +172,7 @@ export const OTHER_ANALYSES: MockAnalysis[] = [
       { description: 'Mariscal visitante en racha de pases completos', impact: 2.0, outcome: 'away' },
       { description: 'Viento lateral fuerte reduce el juego aéreo', impact: -0.8, outcome: 'away' },
     ],
-    absences: [{ side: 'home', player: 'Esquinero titular', reason: 'Lesión de tobillo' }],
+    absences: [{ side: 'home', playerId: 'jug-10', playerName: 'Esquinero titular', reason: 'Lesión de tobillo' }],
     weather: { condition: 'Viento fuerte', temperatureC: 12, windKmh: 34, precipitationChance: 0.3 },
   },
   {
@@ -194,6 +194,6 @@ export const OTHER_ANALYSES: MockAnalysis[] = [
       { description: 'Peleador B con mejor resistencia en rounds finales', impact: 2.4, outcome: 'away' },
     ],
     absences: [],
-    weather: null,
+    weather: 'indoor',
   },
 ];
