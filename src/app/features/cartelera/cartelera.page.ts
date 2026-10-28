@@ -25,6 +25,13 @@ export class CarteleraPage {
     return Math.max(0, Math.round((this.store.boardReceivedAt() - Date.parse(board.updatedAt)) / 60_000));
   });
 
+  /** Sin panel cuando falla la carga o el día no tiene partidos: la lista ocupa todo el ancho. */
+  protected readonly showPanel = computed(() => {
+    if (this.store.boardError()) return false;
+    const board = this.store.board();
+    return !board || board.events.length > 0;
+  });
+
   protected onSelect(eventId: string): void {
     this.store.selectEvent(eventId);
     this.revealPanelOnNarrowScreens();

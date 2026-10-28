@@ -1,6 +1,13 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { EventAnalysis, SportEvent } from '../../../../core/models';
-import { outcomeLabel, outcomeLongLabel, signed } from '../../../../core/utils/edge';
+import {
+  hasMarket,
+  hasModel,
+  modelIssueText,
+  outcomeLabel,
+  outcomeLongLabel,
+  signed,
+} from '../../../../core/utils/edge';
 import { FormChipComponent } from '../../../../shared/components/form-chip/form-chip.component';
 import { IndicatorCardComponent } from '../../../../shared/components/indicator-card/indicator-card.component';
 import { ProbabilityBarComponent } from '../../../../shared/components/probability-bar/probability-bar.component';
@@ -23,8 +30,28 @@ export class AnalysisPanelComponent {
   readonly event = input.required<SportEvent | null>();
   readonly analysis = input.required<EventAnalysis | null>();
   readonly loading = input(false);
+  readonly error = input<string | null>(null);
+  readonly retry = output<void>();
 
   protected readonly signed = signed;
+
+  protected readonly modelOk = computed(() => hasModel(this.event()?.probabilities ?? []));
+  protected readonly marketOk = computed(() => hasMarket(this.event()?.probabilities ?? []));
+  protected readonly hasIntervals = computed(() => !!this.analysis()?.intervals?.length && this.modelOk());
+
+  /** Motivo en lenguaje claro si el modelo no predijo este partido. */
+  protected readonly issue = computed(() => {
+    const error = this.analysis()?.modelError ?? this.event()?.modelError;
+    return error ? modelIssueText(error) : null;
+  });
+
+  /** Probabilidades del modelo Elo (secundario) en porcentaje entero. */
+  protected readonly elo = computed(() => {
+    const elo = this.analysis()?.elo;
+    if (!elo) return null;
+    const pct = (v: number) => Math.round(v * 100);
+    return { home: pct(elo.home), draw: pct(elo.draw), away: pct(elo.away) };
+  });
 
   protected readonly outcomes = computed(() => {
     const ev = this.event();
@@ -53,7 +80,7 @@ export class AnalysisPanelComponent {
   protected readonly factors = computed(() => {
     const ev = this.event();
     const a = this.analysis();
-    if (!ev || !a) return [];
+    if (!ev || !a?.keyFactors) return [];
     return [...a.keyFactors]
       .sort((x, y) => Math.abs(y.impact) - Math.abs(x.impact))
       .map((f) => ({ ...f, target: outcomeLabel(f.outcome, ev) }));

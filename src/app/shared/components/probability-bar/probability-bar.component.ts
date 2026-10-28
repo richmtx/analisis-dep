@@ -4,6 +4,7 @@ import { PctPipe } from '../../pipes/pct.pipe';
 /**
  * Barra doble modelo vs mercado. La del modelo es más gruesa y la del mercado
  * más delgada, así se distinguen por forma además de por color.
+ * Si falta alguno de los dos valores (null) solo se dibuja la barra disponible.
  */
 @Component({
   selector: 'app-probability-bar',
@@ -13,19 +14,27 @@ import { PctPipe } from '../../pipes/pct.pipe';
     <div class="row" aria-hidden="true">
       <span class="label">{{ label() }}</span>
       <span class="values mono">
-        <span class="v v--model"><i class="swatch swatch--model"></i>{{ model() | pct }}</span>
-        <span class="v v--market"><i class="swatch swatch--market"></i>{{ market() | pct }}</span>
+        @if (model() != null) {
+          <span class="v v--model"><i class="swatch swatch--model"></i>{{ model() | pct }}</span>
+        }
+        @if (market() != null) {
+          <span class="v v--market"><i class="swatch swatch--market"></i>{{ market() | pct }}</span>
+        }
       </span>
     </div>
-    <div class="track track--model" aria-hidden="true">
-      <span class="fill fill--model" [style.width.%]="modelWidth()"></span>
-      @if (interval(); as ci) {
-        <span class="ci" [style.left.%]="ci.left" [style.width.%]="ci.width"></span>
-      }
-    </div>
-    <div class="track track--market" aria-hidden="true">
-      <span class="fill fill--market" [style.width.%]="marketWidth()"></span>
-    </div>
+    @if (model() != null) {
+      <div class="track track--model" aria-hidden="true">
+        <span class="fill fill--model" [style.width.%]="modelWidth()"></span>
+        @if (interval(); as ci) {
+          <span class="ci" [style.left.%]="ci.left" [style.width.%]="ci.width"></span>
+        }
+      </div>
+    }
+    @if (market() != null) {
+      <div class="track track--market" aria-hidden="true">
+        <span class="fill fill--market" [style.width.%]="marketWidth()"></span>
+      </div>
+    }
     @if (intervalText(); as text) {
       <span class="ci-text mono" aria-hidden="true">{{ text }}</span>
     }
@@ -55,33 +64,39 @@ import { PctPipe } from '../../pipes/pct.pipe';
 })
 export class ProbabilityBarComponent {
   readonly label = input.required<string>();
-  /** Probabilidad del modelo, 0 a 1. */
-  readonly model = input.required<number>();
-  /** Probabilidad del mercado sin margen, 0 a 1. */
-  readonly market = input.required<number>();
+  /** Probabilidad del modelo, 0 a 1. null = sin predicción. */
+  readonly model = input.required<number | null>();
+  /** Probabilidad del mercado sin margen, 0 a 1. null = sin cuota. */
+  readonly market = input.required<number | null>();
   /** Intervalo de confianza opcional del modelo. */
   readonly ci = input<{ low: number; high: number } | null>(null);
   readonly ciLevel = input(0.8);
 
-  protected readonly modelWidth = computed(() => clamp(this.model()) * 100);
-  protected readonly marketWidth = computed(() => clamp(this.market()) * 100);
+  protected readonly modelWidth = computed(() => clamp(this.model() ?? 0) * 100);
+  protected readonly marketWidth = computed(() => clamp(this.market() ?? 0) * 100);
 
   protected readonly interval = computed(() => {
     const ci = this.ci();
-    if (!ci) return null;
+    if (!ci || this.model() == null) return null;
     const low = clamp(ci.low);
     return { left: low * 100, width: (clamp(ci.high) - low) * 100 };
   });
 
   protected readonly intervalText = computed(() => {
     const ci = this.ci();
-    if (!ci) return null;
+    if (!ci || this.model() == null) return null;
     return `IC ${Math.round(this.ciLevel() * 100)}%: ${pct(ci.low)}–${pct(ci.high)}%`;
   });
 
   protected readonly srText = computed(() => {
-    const base = `${this.label()}: modelo ${pct(this.model())} %, mercado ${pct(this.market())} %`;
-    const ci = this.ci();
+    const model = this.model();
+    const market = this.market();
+    const base = [
+      this.label(),
+      model != null ? `modelo ${pct(model)} %` : 'sin predicción del modelo',
+      market != null ? `mercado ${pct(market)} %` : 'sin cuota de mercado',
+    ].join(', ');
+    const ci = this.interval() ? this.ci() : null;
     return ci ? `${base}, intervalo de confianza del modelo entre ${pct(ci.low)} y ${pct(ci.high)} %` : base;
   });
 }

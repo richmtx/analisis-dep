@@ -1,19 +1,26 @@
-import { OutcomeKey, OutcomeProbability, SportEvent } from '../models';
+import { ModelIssue, OutcomeKey, OutcomeProbability, SportEvent } from '../models';
 
 /** Por debajo de este valor (en puntos) el modelo se considera alineado con el mercado. */
 export const SIMILAR_THRESHOLD = 2;
-/** Desde este valor (en puntos) la diferencia se resalta. */
-export const NOTABLE_THRESHOLD = 4;
 
+/**
+ * Texto de ayuda de la etiqueta de diferencia. El mercado (Pinnacle al cierre) predice
+ * mejor que el modelo, así que una diferencia es un desacuerdo, no una oportunidad.
+ */
+export const EDGE_HELP =
+  'El mercado suele ser más preciso que el modelo. Una diferencia indica desacuerdo, no una oportunidad.';
+
+/** Diferencia entre modelo y mercado para un resultado. Siempre se muestra con estilo neutro. */
 export interface Edge {
   outcome: OutcomeKey;
   /** Modelo menos mercado, en puntos porcentuales enteros. */
   points: number;
-  level: 'similar' | 'moderate' | 'notable';
+  similar: boolean;
 }
 
-/** Diferencia en puntos entre modelo y mercado para un resultado. */
-export function edgePoints(p: OutcomeProbability): number {
+/** Diferencia en puntos entre modelo y mercado; null si falta alguno de los dos. */
+export function edgePoints(p: OutcomeProbability): number | null {
+  if (p.model == null || p.market == null) return null;
   return Math.round((p.model - p.market) * 100);
 }
 
@@ -22,15 +29,17 @@ export function largestEdge(probabilities: OutcomeProbability[]): Edge | null {
   let best: Edge | null = null;
   for (const p of probabilities) {
     const points = edgePoints(p);
+    if (points == null) continue;
     if (!best || Math.abs(points) > Math.abs(best.points)) {
-      best = { outcome: p.outcome, points, level: 'similar' };
+      best = { outcome: p.outcome, points, similar: false };
     }
   }
-  if (!best) return null;
-  const abs = Math.abs(best.points);
-  best.level = abs < SIMILAR_THRESHOLD ? 'similar' : abs >= NOTABLE_THRESHOLD ? 'notable' : 'moderate';
+  if (best) best.similar = Math.abs(best.points) < SIMILAR_THRESHOLD;
   return best;
 }
+
+export const hasModel = (probabilities: OutcomeProbability[]) => probabilities.some((p) => p.model != null);
+export const hasMarket = (probabilities: OutcomeProbability[]) => probabilities.some((p) => p.market != null);
 
 export function outcomeLabel(outcome: OutcomeKey, event: Pick<SportEvent, 'home' | 'away'>): string {
   if (outcome === 'draw') return 'Empate';
@@ -50,7 +59,20 @@ export function signed(value: number, decimals = 0): string {
   return abs;
 }
 
+/** "Modelo +6 pts vs mercado · Gana A". */
 export function edgeText(edge: Edge, event: Pick<SportEvent, 'home' | 'away'>): string {
-  if (edge.level === 'similar') return 'Similar al mercado';
-  return `${signed(edge.points)} pts · ${outcomeLabel(edge.outcome, event)}`;
+  if (edge.similar) return 'Modelo similar al mercado';
+  return `Modelo ${signed(edge.points)} pts vs mercado · ${outcomeLabel(edge.outcome, event)}`;
+}
+
+const ISSUE_TEXT: Record<string, string> = {
+  insufficient_history: 'Historial insuficiente: algún equipo tiene pocos partidos previos para estimar.',
+  not_found: 'El modelo no tiene registrado este partido.',
+  unsupported_competition: 'El modelo no cubre esta competencia.',
+  model_error: 'El modelo tuvo un error al calcular este partido.',
+};
+
+/** Motivo en lenguaje claro de por qué no hay predicción. */
+export function modelIssueText(issue: ModelIssue): string {
+  return ISSUE_TEXT[issue.code] ?? 'El modelo no pudo calcular este partido.';
 }

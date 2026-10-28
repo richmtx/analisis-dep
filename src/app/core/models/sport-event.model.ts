@@ -1,4 +1,4 @@
-import { OutcomeProbability } from './outcome.model';
+import { ModelIssue, OutcomeProbability } from './outcome.model';
 import { SportId } from './sport.model';
 
 export interface Competitor {
@@ -23,6 +23,8 @@ export interface SportEvent {
   /** Tipo de superficie. API-Football no la ofrece: null muestra "Sin datos". */
   surface: string | null;
   probabilities: OutcomeProbability[];
+  /** null si hay predicción o si el modelo entero no está disponible. */
+  modelError: ModelIssue | null;
 }
 
 /** Cartelera de un deporte para un día. */
@@ -31,8 +33,14 @@ export interface DailyBoard {
   date: string;
   sport: SportId;
   competition: string;
+  /** Vacío cuando el día no tiene partidos. */
   round: string;
   /** Última actualización de los datos, ISO 8601. */
   updatedAt: string;
   events: SportEvent[];
+  /** false si el servicio de modelos no respondió: los partidos llegan sin predicción. */
+  modelAvailable: boolean;
+  modelVersion: string | null;
+  /** Detalle técnico de por qué no está disponible el modelo. */
+  modelUnavailableReason: string | null;
 }

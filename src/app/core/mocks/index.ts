@@ -13,3 +13,5 @@ export const MOCK_BOARDS: Record<SportId, MockBoard> = {
 };
 
 export const MOCK_ANALYSES: MockAnalysis[] = [...FOOTBALL_ANALYSES, ...OTHER_ANALYSES];
+
+export { MockEventsService, provideMockEvents } from './mock-events.service';

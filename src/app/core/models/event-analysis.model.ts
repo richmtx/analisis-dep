@@ -1,6 +1,6 @@
 import { TeamForm } from './form-result.model';
 import { KeyFactor } from './key-factor.model';
-import { ConfidenceInterval } from './outcome.model';
+import { ConfidenceInterval, ModelIssue } from './outcome.model';
 import { ScoreProbability } from './score-probability.model';
 
 /** Marcador esperado: goles, carreras o puntos según el deporte. */
@@ -35,14 +35,16 @@ export interface Weather {
 
 export interface EventAnalysis {
   eventId: string;
-  /** Nivel de confianza de los intervalos (0.8 = 80 %). */
-  confidenceLevel: number;
-  intervals: ConfidenceInterval[];
+  /** Nivel de confianza de los intervalos (0.8 = 80 %). null mientras no haya intervalos. */
+  confidenceLevel: number | null;
+  /** null = el modelo aún no calcula intervalos: se oculta el recuadro. */
+  intervals: ConfidenceInterval[] | null;
   expected: ExpectedScore | null;
   propositions: PropositionProbability[];
   likelyScores: ScoreProbability[];
   form: TeamForm;
-  keyFactors: KeyFactor[];
+  /** null = no hay fuente: se oculta la sección. */
+  keyFactors: KeyFactor[] | null;
   /**
    * Bajas confirmadas. null = no hay fuente de datos ("Sin datos");
    * [] = hay fuente y no reporta bajas.
@@ -50,4 +52,15 @@ export interface EventAnalysis {
   absences: Absence[] | null;
   /** 'indoor' en recintos techados; null = no hay fuente de datos ("Sin datos"). */
   weather: Weather | 'indoor' | null;
+  /** Probabilidades del modelo Elo (secundario). null si no hay predicción. */
+  elo: EloProbabilities | null;
+  modelVersion: string;
+  /** El servicio respondió pero no pudo predecir este partido. */
+  modelError: ModelIssue | null;
+}
+
+export interface EloProbabilities {
+  home: number;
+  draw: number;
+  away: number;
 }

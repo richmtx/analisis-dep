@@ -9,5 +9,8 @@ export interface Sport {
 /** Resumen de un deporte para una fecha: alimenta las pestañas. */
 export interface SportSummary {
   sport: Sport;
-  eventCount: number;
+  /** false = la pestaña se muestra deshabilitada ("Próximamente"). */
+  available: boolean;
+  /** null cuando no aplica (deporte no disponible o cartelera aún sin cargar). */
+  eventCount: number | null;
 }

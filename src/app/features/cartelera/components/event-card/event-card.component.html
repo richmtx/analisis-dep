@@ -17,18 +17,39 @@
     {{ ev.venue ?? 'Estadio: Sin datos' }} · {{ ev.surface ?? 'Superficie: Sin datos' }}
   </p>
 
-  <p
-    class="edge"
-    [class.edge--similar]="edge()?.level === 'similar'"
-    [class.edge--notable]="edge()?.level === 'notable'"
-  >
-    <span class="visually-hidden">Mayor diferencia entre modelo y mercado: </span>
-    <span class="mono">{{ edgeLabel() }}</span>
-  </p>
-
-  <div class="outcomes">
-    @for (o of outcomes(); track o.outcome) {
-      <app-probability-bar [label]="o.label" [model]="o.model" [market]="o.market" />
+  <div class="edge">
+    @if (!modelOk()) {
+      <span class="pill">Sin predicción</span>
+    } @else if (!marketOk()) {
+      <span class="pill">Sin cuota de mercado</span>
+    } @else if (edgeLabel()) {
+      <span class="pill mono">{{ edgeLabel() }}</span>
+      <span class="help">
+        <button
+          type="button"
+          class="help-btn"
+          aria-label="Qué significa la diferencia entre modelo y mercado"
+          [attr.aria-describedby]="tipId()"
+          (keydown.escape)="blur($event)"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8v.01" />
+          </svg>
+        </button>
+        <span class="tip" role="tooltip" [id]="tipId()">{{ help }}</span>
+      </span>
     }
   </div>
+
+  @if (issue(); as reason) {
+    <p class="issue">{{ reason }}</p>
+  }
+
+  @if (modelOk() || marketOk()) {
+    <div class="outcomes">
+      @for (o of outcomes(); track o.outcome) {
+        <app-probability-bar [label]="o.label" [model]="o.model" [market]="o.market" />
+      }
+    </div>
+  }
 </article>

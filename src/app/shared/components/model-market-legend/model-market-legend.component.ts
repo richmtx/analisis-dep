@@ -8,7 +8,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   template: `
     <span class="item" role="listitem"><i class="swatch swatch--model"></i>Modelo</span>
     <span class="item" role="listitem">
-      <i class="swatch swatch--market"></i>Mercado <span class="muted">(cuota de cierre sin margen)</span>
+      <i class="swatch swatch--market"></i>Mercado <span class="muted">(Pinnacle al cierre, sin margen)</span>
     </span>
   `,
   styles: `

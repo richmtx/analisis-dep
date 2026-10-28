@@ -1,5 +1,12 @@
 <h1 class="visually-hidden">Cartelera del día</h1>
 
+<p class="historic">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5M12 7v5l3 2" />
+  </svg>
+  Datos históricos · {{ store.seasonLabel }}
+</p>
+
 <div class="toolbar">
   <app-sport-tabs
     [sports]="store.sports()"
@@ -9,22 +16,27 @@
   <app-model-market-legend />
 </div>
 
-<div class="layout">
-  <section class="list" aria-labelledby="board-title">
+<div class="layout" [class.layout--single]="!showPanel()">
+  <section class="list" aria-labelledby="board-title" [attr.aria-busy]="store.boardLoading()">
     <app-event-list
       [board]="store.board()"
-      [loading]="store.boardLoading()"
+      [error]="store.boardError()"
       [selectedId]="store.selectedEventId()"
       [minutesAgo]="minutesAgo()"
       (eventSelect)="onSelect($event)"
+      (retry)="store.retryBoard()"
     />
   </section>
 
-  <aside #panel class="panel" aria-label="Análisis del evento seleccionado">
-    <app-analysis-panel
-      [event]="store.selectedEvent()"
-      [analysis]="store.analysis()"
-      [loading]="store.analysisLoading()"
-    />
-  </aside>
+  @if (showPanel()) {
+    <aside #panel class="panel" aria-label="Análisis del partido seleccionado">
+      <app-analysis-panel
+        [event]="store.selectedEvent()"
+        [analysis]="store.analysis()"
+        [loading]="store.analysisLoading() || store.boardLoading()"
+        [error]="store.analysisError()"
+        (retry)="store.retryAnalysis()"
+      />
+    </aside>
+  }
 </div>

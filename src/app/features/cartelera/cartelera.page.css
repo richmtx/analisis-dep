@@ -1,5 +1,22 @@
 :host { display: block; }
 
+.historic {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+  padding: 4px 12px;
+  /* Neutra a propósito: el ámbar ya significa "mercado". */
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.historic svg { flex: none; width: 16px; height: 16px; }
+
 .toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -25,4 +42,6 @@
     grid-template-columns: minmax(0, 1.7fr) minmax(340px, 1fr);
     gap: var(--space-5);
   }
+
+  .layout--single { grid-template-columns: minmax(0, 1fr); }
 }
