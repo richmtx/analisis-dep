@@ -14,7 +14,8 @@
   </h3>
 
   <p class="meta">
-    {{ ev.venue ?? 'Estadio: Sin datos' }} · {{ ev.surface ?? 'Superficie: Sin datos' }}
+    <!-- Sin superficie solo se muestra el estadio; el panel de análisis sí indica "Sin datos". -->
+    {{ ev.venue ?? 'Estadio: Sin datos' }}@if (ev.surface) { · {{ ev.surface }}}
   </p>
 
   <div class="edge">

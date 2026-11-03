@@ -1,23 +1,64 @@
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, ElementRef, inject, PLATFORM_ID, viewChild } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  effect,
+  ElementRef,
+  inject,
+  PLATFORM_ID,
+  untracked,
+  viewChild,
+} from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, Router } from '@angular/router';
 import { BoardStore } from '../../core/state/board.store';
 import { ModelMarketLegendComponent } from '../../shared/components/model-market-legend/model-market-legend.component';
 import { AnalysisPanelComponent } from './components/analysis-panel/analysis-panel.component';
 import { EventListComponent } from './components/event-list/event-list.component';
+import { LeagueSelectComponent } from './components/league-select/league-select.component';
 import { SportTabsComponent } from './components/sport-tabs/sport-tabs.component';
 
 @Component({
   selector: 'app-cartelera-page',
-  imports: [SportTabsComponent, ModelMarketLegendComponent, EventListComponent, AnalysisPanelComponent],
+  imports: [SportTabsComponent, LeagueSelectComponent, ModelMarketLegendComponent, EventListComponent, AnalysisPanelComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './cartelera.page.html',
   styleUrl: './cartelera.page.css',
 })
 export class CarteleraPage {
   protected readonly store = inject(BoardStore);
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly document = inject(DOCUMENT);
   private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
+
+  constructor() {
+    // URL → estado: ?liga=39&fecha=2025-05-25 (también al usar atrás/adelante del navegador).
+    // Se suscribe en el constructor para que el servidor ya pida los datos del primer render.
+    this.route.queryParamMap
+      .pipe(takeUntilDestroyed())
+      .subscribe((params) => this.store.applyRoute(params.get('liga'), params.get('fecha')));
+
+    // Estado → URL, solo en el navegador y cuando liga y fecha ya están resueltas
+    // (por ejemplo, tras saltar al día con partidos más cercano).
+    effect(() => {
+      if (!this.isBrowser || !this.store.ready()) return;
+      const liga = String(this.store.leagueId());
+      const fecha = this.store.date();
+      untracked(() => {
+        const current = this.route.snapshot.queryParamMap;
+        if (current.get('liga') === liga && current.get('fecha') === fecha) return;
+        this.router.navigate([], {
+          relativeTo: this.route,
+          queryParams: { liga, fecha },
+          queryParamsHandling: 'merge',
+          replaceUrl: true,
+        });
+      });
+    });
+  }
 
   protected readonly minutesAgo = computed(() => {
     const board = this.store.board();

@@ -54,7 +54,8 @@ export interface EventAnalysis {
   weather: Weather | 'indoor' | null;
   /** Probabilidades del modelo Elo (secundario). null si no hay predicción. */
   elo: EloProbabilities | null;
-  modelVersion: string;
+  /** null si el backend no informa la versión del modelo. */
+  modelVersion: string | null;
   /** El servicio respondió pero no pudo predecir este partido. */
   modelError: ModelIssue | null;
 }

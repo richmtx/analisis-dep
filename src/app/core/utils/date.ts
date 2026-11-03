@@ -35,3 +35,30 @@ export function addDays(isoDate: string, days: number): string {
   const [y, m, d] = isoDate.split('-').map(Number);
   return new Date(Date.UTC(y, m - 1, d + days)).toISOString().slice(0, 10);
 }
+
+/** ¿Es una fecha YYYY-MM-DD válida? */
+export function isIsoDate(value: string | null | undefined): value is string {
+  if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  return addDays(value, 0) === value;
+}
+
+/** Días distintos (YYYY-MM-DD, hora de México) de una lista de instantes, en orden. */
+export function uniqueMexicoDates(instants: string[]): string[] {
+  return [...new Set(instants.map(toMexicoDate))].sort();
+}
+
+/**
+ * Día de `days` (ordenados) más cercano a `target`. Si `target` está en la lista, es él mismo;
+ * en empate gana el posterior. null si la lista está vacía.
+ */
+export function nearestDate(days: readonly string[], target: string): string | null {
+  if (!days.length) return null;
+  const t = Date.parse(target);
+  let best = days[0];
+  for (const day of days) {
+    const diff = Math.abs(Date.parse(day) - t);
+    const bestDiff = Math.abs(Date.parse(best) - t);
+    if (diff < bestDiff || (diff === bestDiff && day > best)) best = day;
+  }
+  return best;
+}

@@ -2,7 +2,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { DailyBoard, EventAnalysis, Sport, SportId } from '../models';
+import { DailyBoard, EventAnalysis, FixtureSummary, League, Sport, SportId } from '../models';
 
 /** Deportes de la plataforma. Por ahora solo Fútbol tiene datos. */
 export const SPORTS: (Sport & { available: boolean })[] = [
@@ -21,9 +21,20 @@ export class EventsService {
   private readonly http = inject(HttpClient);
   private readonly baseUrl = environment.apiUrl;
 
-  /** Cartelera de un día (YYYY-MM-DD en hora de México). Solo hay datos de fútbol (Liga MX). */
-  getBoard(_sport: SportId, date: string): Observable<DailyBoard> {
-    const params = new HttpParams().set('league', environment.leagueId).set('date', date);
+  /** Catálogo de ligas con datos. */
+  getLeagues(): Observable<League[]> {
+    return this.http.get<League[]>(`${this.baseUrl}/leagues`);
+  }
+
+  /** Calendario de una liga en una temporada: de aquí salen los días con partidos. */
+  getFixtures(leagueId: number, season: number): Observable<FixtureSummary[]> {
+    const params = new HttpParams().set('league', leagueId).set('season', season);
+    return this.http.get<FixtureSummary[]>(`${this.baseUrl}/fixtures`, { params });
+  }
+
+  /** Cartelera de una liga en un día (YYYY-MM-DD en hora de México). Solo hay datos de fútbol. */
+  getBoard(_sport: SportId, leagueId: number, date: string): Observable<DailyBoard> {
+    const params = new HttpParams().set('league', leagueId).set('date', date);
     return this.http.get<DailyBoard>(`${this.baseUrl}/board`, { params });
   }
 

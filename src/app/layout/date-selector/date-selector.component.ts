@@ -3,7 +3,8 @@ import { BoardStore } from '../../core/state/board.store';
 
 /**
  * Fecha de la cartelera: día anterior, selector nativo y día siguiente.
- * Limitado a la temporada con datos (min/max del entorno).
+ * Las flechas saltan al día anterior o siguiente con partidos de la liga activa;
+ * el calendario se limita a la temporada de esa liga.
  */
 @Component({
   selector: 'app-date-selector',
@@ -13,9 +14,10 @@ import { BoardStore } from '../../core/state/board.store';
     <button
       type="button"
       class="icon-btn"
-      aria-label="Día anterior"
+      aria-label="Día anterior con partidos"
+      [attr.title]="store.prevMatchDay() ? 'Día anterior con partidos' : null"
       [disabled]="!store.canGoBack()"
-      (click)="store.shiftDate(-1)"
+      (click)="store.stepMatchDay(-1)"
     >
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="m15 6-6 6 6 6" />
@@ -27,17 +29,19 @@ import { BoardStore } from '../../core/state/board.store';
       id="board-date"
       class="date mono"
       type="date"
-      [min]="store.minDate"
-      [max]="store.maxDate"
+      [min]="store.minDate()"
+      [max]="store.maxDate()"
       [value]="store.date()"
+      [disabled]="!store.ready()"
       (change)="onPick(picker)"
     />
     <button
       type="button"
       class="icon-btn"
-      aria-label="Día siguiente"
+      aria-label="Día siguiente con partidos"
+      [attr.title]="store.nextMatchDay() ? 'Día siguiente con partidos' : null"
       [disabled]="!store.canGoForward()"
-      (click)="store.shiftDate(1)"
+      (click)="store.stepMatchDay(1)"
     >
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="m9 6 6 6-6 6" />
@@ -54,7 +58,8 @@ import { BoardStore } from '../../core/state/board.store';
       cursor: pointer;
       transition: border-color var(--duration) var(--ease);
     }
-    .date:hover { border-color: var(--color-border-strong); }
+    .date:hover:not(:disabled) { border-color: var(--color-border-strong); }
+    .date:disabled { opacity: 0.6; cursor: progress; }
     .date::-webkit-calendar-picker-indicator { cursor: pointer; }
     .icon-btn:disabled { opacity: 0.4; cursor: not-allowed; }
     .icon-btn:disabled:hover { background: var(--color-surface); border-color: var(--color-border); }

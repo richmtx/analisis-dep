@@ -26,6 +26,7 @@ import { EventCardComponent } from '../event-card/event-card.component';
             <span class="mono">{{ b.events.length }}</span> {{ b.events.length === 1 ? 'partido' : 'partidos' }}
             <span aria-hidden="true">·</span>
             actualizado hace <span class="mono">{{ minutesAgo() }}</span> min
+            <span class="tz"><span aria-hidden="true">· </span>horas en hora de México</span>
           </p>
         }
       </header>
@@ -52,8 +53,8 @@ import { EventCardComponent } from '../event-card/event-card.component';
           <svg class="state-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="3.5" y="5" width="17" height="15" rx="2" /><path d="M3.5 10h17M8 3v4M16 3v4" />
           </svg>
-          <p class="state-title">No hay partidos de Liga MX este día</p>
-          <p class="state-text">Cambia de día con las flechas o con el selector de fecha.</p>
+          <p class="state-title">No hay partidos de {{ b.competition }} este día</p>
+          <p class="state-text">Las flechas de la fecha saltan al día anterior o siguiente con partidos de esta liga.</p>
         </div>
       }
     } @else {

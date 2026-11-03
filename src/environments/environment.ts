@@ -5,14 +5,13 @@
 export const environment = {
   /** URL base del backend analisis-dep-api. */
   apiUrl: 'http://localhost:3000/api',
-  /** Liga MX en API-Football. */
-  leagueId: 262,
+  /** Liga por defecto (Liga MX en API-Football). */
+  defaultLeagueId: 262,
   /**
-   * El plan gratuito de la API solo cubre la temporada 2024 (julio de 2024 a mayo de 2025).
-   * La cartelera abre en este día y la navegación se limita a ese rango.
+   * El plan gratuito de la API solo cubre la temporada 2024 (2024/25 en Europa).
+   * Las fechas de cada liga salen de su calendario (GET /api/fixtures).
    */
+  season: 2024,
+  /** Día con el que abre la cartelera; si la liga no juega ese día, se usa el día con partidos más cercano. */
   defaultDate: '2025-05-25',
-  seasonStart: '2024-07-01',
-  seasonEnd: '2025-05-31',
-  seasonLabel: 'Liga MX 2024',
 };
