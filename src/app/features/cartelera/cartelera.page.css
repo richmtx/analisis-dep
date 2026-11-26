@@ -17,21 +17,19 @@
 
 .historic svg { flex: none; width: 16px; height: 16px; }
 
+/* La barra usa las mismas columnas que .layout: las pestañas miden exactamente lo que la
+   columna de partidos y la leyenda queda sobre el panel de análisis. */
 .toolbar {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3) var(--space-4);
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3) var(--space-6);
   margin-bottom: var(--space-4);
 }
 
-.league { width: 280px; min-width: 0; max-width: 100%; }
-
-/* En pantallas angostas el selector ocupa su propia fila completa: nunca desborda. */
-@media (max-width: 479px) {
-  .league { width: 100%; }
-}
+/* Si no caben, las pestañas se desplazan dentro de su propio contenedor: nunca generan
+   scroll horizontal en la página. */
+.league { min-width: 0; }
 
 .layout {
   display: grid;
@@ -51,4 +49,11 @@
   }
 
   .layout--single { grid-template-columns: minmax(0, 1fr); }
+
+  .toolbar:not(.toolbar--single) {
+    grid-template-columns: minmax(0, 1.7fr) minmax(340px, 1fr);
+    column-gap: var(--space-5);
+  }
+
+  .toolbar:not(.toolbar--single) .legend { justify-self: end; }
 }

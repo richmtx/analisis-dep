@@ -7,18 +7,20 @@
   Datos históricos@if (store.seasonLabel(); as label) { · {{ label }}}
 </p>
 
-<div class="toolbar">
-  <app-league-select
+<div class="toolbar" [class.toolbar--single]="!showPanel()">
+  <app-league-tabs
     class="league"
     [leagues]="store.leagues()"
     [activeId]="store.leagueId()"
+    [loading]="store.calendarLoading()"
+    controls="league-panel"
     (leagueChange)="store.setLeague($event)"
   />
-  <app-model-market-legend />
+  <app-model-market-legend class="legend" />
 </div>
 
 <div class="layout" [class.layout--single]="!showPanel()">
-  <section class="list" aria-labelledby="board-title" [attr.aria-busy]="store.boardLoading()">
+  <section id="league-panel" class="list" role="tabpanel" aria-labelledby="board-title" [attr.aria-busy]="store.boardLoading()">
     <app-event-list
       [board]="store.board()"
       [error]="store.boardError()"

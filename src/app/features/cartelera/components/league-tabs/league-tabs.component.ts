@@ -1,0 +1,211 @@
+import {
+  afterRenderEffect,
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  input,
+  output,
+  signal,
+  untracked,
+  viewChild,
+} from '@angular/core';
+import { League } from '../../../../core/models';
+
+/**
+ * Pestañas de liga, siempre visibles (patrón "tabs" de ARIA con activación manual):
+ * flechas izquierda/derecha e Inicio/Fin mueven el foco; Enter o Espacio eligen la liga.
+ * Solo la pestaña con foco está en el orden de tabulación (tabindex itinerante).
+ * En pantallas angostas la fila se desplaza dentro de su propio contenedor.
+ */
+@Component({
+  selector: 'app-league-tabs',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    @let list = leagues();
+    @if (!list?.length && loading()) {
+      <span class="visually-hidden" role="status">Cargando ligas…</span>
+    }
+    <div #scroller class="scroller">
+      <div class="tablist" role="tablist" aria-label="Liga" (keydown)="onKeydown($event)">
+        @if (list?.length) {
+          @for (league of list; track league.apiFootballId; let i = $index) {
+            <button
+              type="button"
+              class="tab"
+              role="tab"
+              [id]="tabId(league.apiFootballId)"
+              [attr.aria-selected]="league.apiFootballId === activeId()"
+              [attr.aria-controls]="controls()"
+              [attr.tabindex]="i === focusIndex() ? 0 : -1"
+              [class.is-active]="league.apiFootballId === activeId()"
+              (focus)="focusIndex.set(i)"
+              (click)="choose(league)"
+            >
+              @if (league.logo) {
+                <img class="logo" [src]="league.logo" alt="" width="20" height="20" loading="lazy" />
+              }
+              <span class="text">
+                <span class="name">{{ league.name }}</span>
+                <span class="country">{{ league.country }}</span>
+              </span>
+            </button>
+          }
+        } @else if (loading()) {
+          @for (i of skeleton; track i) {
+            <span class="tab tab--skeleton" aria-hidden="true">
+              <span class="bone bone--name"></span>
+              <span class="bone bone--country"></span>
+            </span>
+          }
+        }
+      </div>
+    </div>
+  `,
+  styles: `
+    :host { display: block; min-width: 0; max-width: 100%; }
+
+    .scroller {
+      position: relative;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x proximity;
+      scrollbar-width: thin;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      background: var(--color-surface);
+    }
+
+    /* Seis columnas iguales que llenan el contenedor. Si el ancho no alcanza, cada columna
+       conserva el ancho de la pestaña más larga y la fila se desplaza en el contenedor. */
+    .tablist {
+      display: grid; grid-auto-flow: column; grid-auto-columns: 1fr;
+      gap: var(--space-1);
+      width: max-content; min-width: 100%;
+      padding: var(--space-1);
+    }
+
+    .tab {
+      position: relative;
+      flex: none;
+      display: flex; align-items: center; justify-content: center; gap: var(--space-2);
+      min-height: var(--touch-min); min-width: var(--touch-min);
+      padding: 6px var(--space-3) 8px;
+      border: 0; border-radius: var(--radius-sm);
+      background: transparent; color: var(--color-text-muted);
+      text-align: center; white-space: nowrap;
+      cursor: pointer;
+      scroll-snap-align: start;
+      transition: background-color var(--duration) var(--ease), color var(--duration) var(--ease),
+        box-shadow var(--duration) var(--ease);
+    }
+    .tab:hover { background: var(--color-surface-muted); color: var(--color-text); }
+    .tab:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
+
+    /* Activa: borde de acento, barra inferior y texto en negrita (no depende solo del color). */
+    .tab.is-active {
+      background: var(--color-surface);
+      color: var(--color-text);
+      box-shadow: inset 0 0 0 1.5px var(--color-accent);
+    }
+    .tab.is-active::after {
+      content: '';
+      position: absolute; left: var(--space-3); right: var(--space-3); bottom: 3px;
+      height: 3px; border-radius: var(--radius-pill);
+      background: var(--color-accent);
+    }
+    .tab.is-active:hover { background: var(--color-surface); }
+
+    .text { display: grid; justify-items: center; line-height: 1.2; }
+    .name { font-size: var(--text-sm); font-weight: 500; }
+    .is-active .name { font-weight: 700; }
+    .country { font-size: var(--text-xs); color: var(--color-text-muted); }
+    .logo { flex: none; width: 20px; height: 20px; object-fit: contain; }
+
+    .tab--skeleton { display: grid; align-content: center; justify-items: center; gap: 6px; min-width: 112px; cursor: default; }
+    .tab--skeleton:hover { background: transparent; }
+    .bone {
+      display: block; height: 10px; border-radius: var(--radius-pill);
+      background: var(--color-track);
+      animation: pulse 1.4s ease-in-out infinite;
+    }
+    .bone--name { width: 80%; height: 12px; }
+    .bone--country { width: 50%; }
+    @keyframes pulse { 50% { opacity: 0.45; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tab { transition: none; }
+      .bone { animation: none; }
+    }
+  `,
+})
+export class LeagueTabsComponent {
+  /** Ligas en el orden que entrega GET /api/leagues; null mientras cargan. */
+  readonly leagues = input.required<League[] | null>();
+  readonly activeId = input.required<number>();
+  /** true mientras se carga el catálogo: muestra pestañas de carga. */
+  readonly loading = input(false);
+  /** Id del panel que controlan las pestañas (la lista de partidos). */
+  readonly controls = input<string | null>(null);
+  readonly leagueChange = output<number>();
+
+  /** Pestaña que recibe el foco con Tab (tabindex itinerante). */
+  protected readonly focusIndex = signal(0);
+  protected readonly skeleton = [1, 2, 3, 4, 5, 6];
+
+  private readonly scroller = viewChild.required<ElementRef<HTMLElement>>('scroller');
+
+  constructor() {
+    // Al cargar o cambiar de liga: la pestaña activa recibe el tabindex y queda a la vista.
+    afterRenderEffect(() => {
+      const leagues = this.leagues() ?? [];
+      const index = leagues.findIndex((l) => l.apiFootballId === this.activeId());
+      if (index < 0) return;
+      untracked(() => {
+        this.focusIndex.set(index);
+        this.revealTab(index);
+      });
+    });
+  }
+
+  protected tabId(leagueId: number): string {
+    return `league-tab-${leagueId}`;
+  }
+
+  protected choose(league: League): void {
+    if (league.apiFootballId !== this.activeId()) this.leagueChange.emit(league.apiFootballId);
+  }
+
+  protected onKeydown(event: KeyboardEvent): void {
+    const count = this.leagues()?.length ?? 0;
+    if (!count) return;
+    let target: number;
+    switch (event.key) {
+      case 'ArrowRight': target = (this.focusIndex() + 1) % count; break;
+      case 'ArrowLeft': target = (this.focusIndex() - 1 + count) % count; break;
+      case 'Home': target = 0; break;
+      case 'End': target = count - 1; break;
+      default: return;
+    }
+    event.preventDefault();
+    this.focusIndex.set(target);
+    const tab = this.tabAt(target);
+    tab?.focus({ preventScroll: true });
+    this.revealTab(target);
+  }
+
+  private tabAt(index: number): HTMLElement | null {
+    return this.scroller().nativeElement.querySelectorAll<HTMLElement>('[role="tab"]')[index] ?? null;
+  }
+
+  /** Desplaza solo el contenedor de pestañas (nunca la página) para mostrar la pestaña. */
+  private revealTab(index: number): void {
+    const scroller = this.scroller().nativeElement;
+    const tab = this.tabAt(index);
+    if (!tab || scroller.scrollWidth <= scroller.clientWidth) return;
+    const margin = 24;
+    const left = tab.offsetLeft - margin;
+    const right = tab.offsetLeft + tab.offsetWidth + margin - scroller.clientWidth;
+    if (scroller.scrollLeft > left) scroller.scrollLeft = left;
+    else if (scroller.scrollLeft < right) scroller.scrollLeft = right;
+  }
+}

@@ -17,11 +17,11 @@ import { updatedAgoText } from '../../core/utils/date';
 import { ModelMarketLegendComponent } from '../../shared/components/model-market-legend/model-market-legend.component';
 import { AnalysisPanelComponent } from './components/analysis-panel/analysis-panel.component';
 import { EventListComponent } from './components/event-list/event-list.component';
-import { LeagueSelectComponent } from './components/league-select/league-select.component';
+import { LeagueTabsComponent } from './components/league-tabs/league-tabs.component';
 
 @Component({
   selector: 'app-cartelera-page',
-  imports: [LeagueSelectComponent, ModelMarketLegendComponent, EventListComponent, AnalysisPanelComponent],
+  imports: [LeagueTabsComponent, ModelMarketLegendComponent, EventListComponent, AnalysisPanelComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './cartelera.page.html',
   styleUrl: './cartelera.page.css',

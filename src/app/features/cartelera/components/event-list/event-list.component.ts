@@ -24,9 +24,10 @@ import { EventCardComponent } from '../event-card/event-card.component';
         @if (b.events.length) {
           <p class="meta">
             <span class="mono">{{ b.events.length }}</span> {{ b.events.length === 1 ? 'partido' : 'partidos' }}
-            <span aria-hidden="true">·</span>
+            <!-- Los espacios van dentro del separador: Angular elimina los nodos de solo espacios entre etiquetas. -->
+            <span aria-hidden="true"> · </span>
             <time [attr.datetime]="b.updatedAt">{{ updatedText() }}</time>
-            <span class="tz"><span aria-hidden="true">· </span>horas en hora de México</span>
+            <span class="tz"><span aria-hidden="true"> · </span>horas en hora de México</span>
           </p>
         }
       </header>
