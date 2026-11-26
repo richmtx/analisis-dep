@@ -13,15 +13,15 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { BoardStore } from '../../core/state/board.store';
+import { updatedAgoText } from '../../core/utils/date';
 import { ModelMarketLegendComponent } from '../../shared/components/model-market-legend/model-market-legend.component';
 import { AnalysisPanelComponent } from './components/analysis-panel/analysis-panel.component';
 import { EventListComponent } from './components/event-list/event-list.component';
 import { LeagueSelectComponent } from './components/league-select/league-select.component';
-import { SportTabsComponent } from './components/sport-tabs/sport-tabs.component';
 
 @Component({
   selector: 'app-cartelera-page',
-  imports: [SportTabsComponent, LeagueSelectComponent, ModelMarketLegendComponent, EventListComponent, AnalysisPanelComponent],
+  imports: [LeagueSelectComponent, ModelMarketLegendComponent, EventListComponent, AnalysisPanelComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './cartelera.page.html',
   styleUrl: './cartelera.page.css',
@@ -60,10 +60,9 @@ export class CarteleraPage {
     });
   }
 
-  protected readonly minutesAgo = computed(() => {
+  protected readonly updatedText = computed(() => {
     const board = this.store.board();
-    if (!board) return 0;
-    return Math.max(0, Math.round((this.store.boardReceivedAt() - Date.parse(board.updatedAt)) / 60_000));
+    return board ? updatedAgoText(board.updatedAt, this.store.boardReceivedAt()) : '';
   });
 
   /** Sin panel cuando falla la carga o el día no tiene partidos: la lista ocupa todo el ancho. */

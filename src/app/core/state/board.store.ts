@@ -2,8 +2,8 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { map, Observable, of, Subscription, switchMap, tap } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { DailyBoard, EventAnalysis, League, SportId, SportSummary } from '../models';
-import { EventsService, SPORTS } from '../services/events.service';
+import { DailyBoard, EventAnalysis, League } from '../models';
+import { EventsService } from '../services/events.service';
 import { isIsoDate, nearestDate, uniqueMexicoDates } from '../utils/date';
 
 /**
@@ -19,7 +19,7 @@ export function seasonName(league: League, season: number): string {
 }
 
 /**
- * Estado de la cartelera con signals: liga, fecha, deporte activo y evento seleccionado.
+ * Estado de la cartelera con signals: liga, fecha y evento seleccionado.
  * La página llama a `applyRoute()` con los parámetros de la URL. Las cargas se disparan
  * desde los métodos (no desde effects) para que el primer render, en servidor y en
  * cliente, ya tenga datos y la hidratación coincida.
@@ -47,7 +47,6 @@ export class BoardStore {
   readonly ready = signal(false);
 
   readonly date = signal(environment.defaultDate);
-  readonly sport = signal<SportId>('futbol');
   readonly selectedEventId = signal<string | null>(null);
 
   readonly board = signal<DailyBoard | null>(null);
@@ -57,7 +56,7 @@ export class BoardStore {
   /** Mensaje para el usuario si falló la carga; null si no hay error. */
   readonly boardError = signal<string | null>(null);
   readonly analysisError = signal<string | null>(null);
-  /** Momento en que se recibió la cartelera, para calcular "actualizado hace X min". */
+  /** Momento en que se recibió la cartelera, para calcular "actualizado hace…". */
   readonly boardReceivedAt = signal(Date.now());
 
   readonly league = computed(() => this.leagues()?.find((l) => l.apiFootballId === this.leagueId()) ?? null);
@@ -87,15 +86,6 @@ export class BoardStore {
   readonly canGoBack = computed(() => this.ready() && this.prevMatchDay() !== null);
   readonly canGoForward = computed(() => this.ready() && this.nextMatchDay() !== null);
 
-  readonly sports = computed<SportSummary[]>(() => {
-    const board = this.board();
-    return SPORTS.map(({ available, ...sport }) => ({
-      sport,
-      available,
-      eventCount: available && board?.sport === sport.id ? board.events.length : null,
-    }));
-  });
-
   readonly selectedEvent = computed(() => {
     const id = this.selectedEventId();
     return this.board()?.events.find((e) => e.id === id) ?? null;
@@ -116,12 +106,6 @@ export class BoardStore {
     if (leagueId === this.leagueId() && this.ready()) return;
     // Conserva la fecha: si la nueva liga no juega ese día, select() salta al más cercano.
     this.select(leagueId, this.date());
-  }
-
-  setSport(sport: SportId): void {
-    if (sport === this.sport() || !SPORTS.find((s) => s.id === sport)?.available) return;
-    this.sport.set(sport);
-    this.loadBoard();
   }
 
   /** Salta al día con partidos anterior (-1) o siguiente (+1). */
@@ -217,7 +201,7 @@ export class BoardStore {
     this.selectedEventId.set(null);
     this.loadAnalysis();
 
-    this.boardSub = this.api.getBoard(this.sport(), this.leagueId(), this.date()).subscribe({
+    this.boardSub = this.api.getBoard(this.leagueId(), this.date()).subscribe({
       next: (board) => {
         this.board.set(board);
         this.boardReceivedAt.set(Date.now());

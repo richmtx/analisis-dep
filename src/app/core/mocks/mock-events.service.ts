@@ -1,8 +1,8 @@
 import { Injectable, Provider } from '@angular/core';
 import { Observable, of, throwError } from 'rxjs';
-import { DailyBoard, EventAnalysis, FixtureSummary, League, SportId } from '../models';
+import { DailyBoard, EventAnalysis, FixtureSummary, League } from '../models';
 import { EventsService } from '../services/events.service';
-import { MOCK_ANALYSES, MOCK_BOARDS } from './index';
+import { MOCK_ANALYSES, MOCK_BOARD } from './football.mock';
 
 /** Versión simulada de EventsService para pruebas: no hace peticiones HTTP. */
 @Injectable()
@@ -16,18 +16,16 @@ export class MockEventsService implements Pick<EventsService, 'getLeagues' | 'ge
     return of([{ id: 1, kickoffAt: '2025-05-26T01:00:00.000Z', status: 'FT' }]);
   }
 
-  getBoard(sport: SportId, _leagueId: number, date: string): Observable<DailyBoard> {
-    const mock = MOCK_BOARDS[sport];
+  getBoard(_leagueId: number, date: string): Observable<DailyBoard> {
     return of({
       date,
-      sport,
-      competition: mock.competition,
-      round: mock.round,
-      updatedAt: new Date(Date.now() - mock.updatedMinutesAgo * 60_000).toISOString(),
+      competition: MOCK_BOARD.competition,
+      round: MOCK_BOARD.round,
+      updatedAt: new Date(Date.now() - MOCK_BOARD.updatedMinutesAgo * 60_000).toISOString(),
       modelAvailable: true,
       modelVersion: 'mock',
       modelUnavailableReason: null,
-      events: mock.events.map(({ time, ...event }) => ({
+      events: MOCK_BOARD.events.map(({ time, ...event }) => ({
         ...event,
         startTime: new Date(`${date}T${time}:00-06:00`).toISOString(),
         modelError: null,

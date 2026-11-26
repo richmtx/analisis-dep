@@ -1,13 +1,12 @@
 import { MockAnalysis, MockBoard, team } from './mock-types';
 
-export const FOOTBALL_BOARD: MockBoard = {
-  sport: 'futbol',
+export const MOCK_BOARD: MockBoard = {
   competition: 'Liga Genérica',
   round: 'Jornada 12',
   updatedMinutesAgo: 6,
   events: [
     {
-      id: 'fut-1', sport: 'futbol', time: '13:00',
+      id: 'fut-1', time: '13:00',
       home: team('A'), away: team('B'),
       venue: 'Estadio Central', surface: 'Césped natural',
       probabilities: [
@@ -17,7 +16,7 @@ export const FOOTBALL_BOARD: MockBoard = {
       ],
     },
     {
-      id: 'fut-2', sport: 'futbol', time: '15:30',
+      id: 'fut-2', time: '15:30',
       home: team('C'), away: team('D'),
       venue: 'Estadio del Norte', surface: null,
       probabilities: [
@@ -27,7 +26,7 @@ export const FOOTBALL_BOARD: MockBoard = {
       ],
     },
     {
-      id: 'fut-3', sport: 'futbol', time: '17:00',
+      id: 'fut-3', time: '17:00',
       home: team('E'), away: team('F'),
       venue: 'Estadio Ribera', surface: 'Césped artificial',
       probabilities: [
@@ -37,7 +36,7 @@ export const FOOTBALL_BOARD: MockBoard = {
       ],
     },
     {
-      id: 'fut-4', sport: 'futbol', time: '19:00',
+      id: 'fut-4', time: '19:00',
       home: team('G'), away: team('H'),
       venue: 'Arena Sur', surface: null,
       probabilities: [
@@ -47,7 +46,7 @@ export const FOOTBALL_BOARD: MockBoard = {
       ],
     },
     {
-      id: 'fut-5', sport: 'futbol', time: '21:00',
+      id: 'fut-5', time: '21:00',
       home: team('I'), away: team('J'),
       venue: 'Estadio Lagos', surface: 'Césped natural',
       probabilities: [
@@ -65,7 +64,7 @@ const props = (over: number, btts: number) => [
   { id: 'btts', label: 'Ambos anotan', probability: btts },
 ];
 
-export const FOOTBALL_ANALYSES: MockAnalysis[] = [
+export const MOCK_ANALYSES: MockAnalysis[] = [
   {
     eventId: 'fut-1', confidenceLevel: 0.8,
     intervals: [

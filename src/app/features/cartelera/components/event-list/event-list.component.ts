@@ -25,7 +25,7 @@ import { EventCardComponent } from '../event-card/event-card.component';
           <p class="meta">
             <span class="mono">{{ b.events.length }}</span> {{ b.events.length === 1 ? 'partido' : 'partidos' }}
             <span aria-hidden="true">·</span>
-            actualizado hace <span class="mono">{{ minutesAgo() }}</span> min
+            <time [attr.datetime]="b.updatedAt">{{ updatedText() }}</time>
             <span class="tz"><span aria-hidden="true">· </span>horas en hora de México</span>
           </p>
         }
@@ -116,7 +116,8 @@ export class EventListComponent {
   readonly board = input.required<DailyBoard | null>();
   readonly error = input<string | null>(null);
   readonly selectedId = input<string | null>(null);
-  readonly minutesAgo = input(0);
+  /** "actualizado hace 5 min", "actualizado el 2 nov 2026"… */
+  readonly updatedText = input('');
   readonly eventSelect = output<string>();
   readonly retry = output<void>();
 

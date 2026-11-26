@@ -1,5 +1,4 @@
 import { ModelIssue, OutcomeProbability } from './outcome.model';
-import { SportId } from './sport.model';
 
 export interface Competitor {
   id: string;
@@ -10,7 +9,6 @@ export interface Competitor {
 
 export interface SportEvent {
   id: string;
-  sport: SportId;
   /**
    * Inicio en ISO 8601 con zona horaria; API-Football lo entrega en UTC
    * ("2025-05-26T01:00:00+00:00"). Se muestra siempre en America/Mexico_City.
@@ -27,11 +25,10 @@ export interface SportEvent {
   modelError: ModelIssue | null;
 }
 
-/** Cartelera de un deporte para un día. */
+/** Cartelera de una liga de fútbol para un día. */
 export interface DailyBoard {
   /** Fecha en formato YYYY-MM-DD. */
   date: string;
-  sport: SportId;
   competition: string;
   /** Vacío cuando el día no tiene partidos. */
   round: string;

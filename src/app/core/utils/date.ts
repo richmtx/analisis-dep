@@ -62,3 +62,30 @@ export function nearestDate(days: readonly string[], target: string): string | n
   }
   return best;
 }
+
+const shortDateFormat = new Intl.DateTimeFormat('es-MX', {
+  timeZone: APP_TIME_ZONE,
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+});
+
+/** "2 nov 2026" en hora de México (sin el punto de abreviatura que agregan algunos motores). */
+export function toShortMexicoDate(value: Date | string): string {
+  return shortDateFormat.format(typeof value === 'string' ? new Date(value) : value).replace(/\./g, '');
+}
+
+/**
+ * Antigüedad legible de una actualización: "actualizado hace 5 min", "hace 3 h", "hace 2 días";
+ * a partir de 30 días, la fecha: "actualizado el 2 nov 2026".
+ */
+export function updatedAgoText(updatedAt: string, now: number): string {
+  const minutes = Math.max(0, Math.floor((now - Date.parse(updatedAt)) / 60_000));
+  if (minutes < 1) return 'actualizado hace un momento';
+  if (minutes < 60) return `actualizado hace ${minutes} min`;
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return `actualizado hace ${hours} h`;
+  const days = Math.floor(hours / 24);
+  if (days < 30) return `actualizado hace ${days} ${days === 1 ? 'día' : 'días'}`;
+  return `actualizado el ${toShortMexicoDate(updatedAt)}`;
+}

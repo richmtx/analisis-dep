@@ -1,4 +1,4 @@
-/** Resultado posible de un evento. En deportes sin empate solo hay 'home' y 'away'. */
+/** Resultado posible de un partido: local, empate o visitante. */
 export type OutcomeKey = 'home' | 'draw' | 'away';
 
 /**

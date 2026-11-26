@@ -3,7 +3,7 @@ import { KeyFactor } from './key-factor.model';
 import { ConfidenceInterval, ModelIssue } from './outcome.model';
 import { ScoreProbability } from './score-probability.model';
 
-/** Marcador esperado: goles, carreras o puntos según el deporte. */
+/** Goles esperados de cada equipo. */
 export interface ExpectedScore {
   label: string;
   home: number;
@@ -50,7 +50,7 @@ export interface EventAnalysis {
    * [] = hay fuente y no reporta bajas.
    */
   absences: Absence[] | null;
-  /** 'indoor' en recintos techados; null = no hay fuente de datos ("Sin datos"). */
+  /** 'indoor' en estadios techados; null = no hay fuente de datos ("Sin datos"). */
   weather: Weather | 'indoor' | null;
   /** Probabilidades del modelo Elo (secundario). null si no hay predicción. */
   elo: EloProbabilities | null;

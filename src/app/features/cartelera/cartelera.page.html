@@ -8,21 +8,12 @@
 </p>
 
 <div class="toolbar">
-  <div class="filters">
-    <app-sport-tabs
-      [sports]="store.sports()"
-      [active]="store.sport()"
-      (sportChange)="store.setSport($event)"
-    />
-    @if (store.sport() === 'futbol') {
-      <app-league-select
-        class="league"
-        [leagues]="store.leagues()"
-        [activeId]="store.leagueId()"
-        (leagueChange)="store.setLeague($event)"
-      />
-    }
-  </div>
+  <app-league-select
+    class="league"
+    [leagues]="store.leagues()"
+    [activeId]="store.leagueId()"
+    (leagueChange)="store.setLeague($event)"
+  />
   <app-model-market-legend />
 </div>
 
@@ -32,7 +23,7 @@
       [board]="store.board()"
       [error]="store.boardError()"
       [selectedId]="store.selectedEventId()"
-      [minutesAgo]="minutesAgo()"
+      [updatedText]="updatedText()"
       (eventSelect)="onSelect($event)"
       (retry)="store.retryBoard()"
     />

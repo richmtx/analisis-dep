@@ -1,4 +1,3 @@
-export * from './sport.model';
 export * from './outcome.model';
 export * from './sport-event.model';
 export * from './form-result.model';
