@@ -61,12 +61,27 @@ import { EventCardComponent } from '../event-card/event-card.component';
     } @else {
       <h2 id="board-title" class="visually-hidden">Partidos</h2>
       <p class="visually-hidden" role="status">Cargando partidos…</p>
+      <!-- Cabecera y tarjetas fantasma con las mismas medidas que las reales: no hay salto al llegar los datos. -->
+      <div class="head" aria-hidden="true">
+        <span class="sk-line sk-line--h2"><span class="bone" style="width: 14em"></span></span>
+        <span class="sk-line sk-line--meta"><span class="bone" style="width: 22em"></span></span>
+      </div>
       <ul class="list" role="list" aria-hidden="true">
         @for (i of skeleton; track i) {
-          <li class="surface skeleton">
-            <span class="bone bone--title"></span>
-            <span class="bone bone--meta"></span>
-            <span class="bone-row"><span class="bone"></span><span class="bone"></span><span class="bone"></span></span>
+          <li class="sk-card">
+            <span class="sk-time sk-line"><span class="bone" style="width: 3.2em"></span></span>
+            <span class="sk-teams sk-line"><span class="bone" style="width: 16em"></span></span>
+            <span class="sk-meta sk-line"><span class="bone" style="width: 9em"></span></span>
+            <span class="sk-edge"><span class="bone sk-pill"></span><span class="bone sk-help"></span></span>
+            <span class="sk-outcomes">
+              @for (o of outcomes; track o) {
+                <span class="sk-outcome">
+                  <span class="sk-line sk-label"><span class="bone" style="width: 60%"></span></span>
+                  <span class="sk-track sk-track--model"></span>
+                  <span class="sk-track sk-track--market"></span>
+                </span>
+              }
+            </span>
           </li>
         }
       </ul>
@@ -100,16 +115,60 @@ import { EventCardComponent } from '../event-card/event-card.component';
     .state-text { max-width: 44ch; font-size: var(--text-sm); color: var(--color-text-muted); }
     .state .btn { margin-top: var(--space-2); }
 
-    .skeleton { display: grid; gap: var(--space-3); padding: var(--space-4); min-height: 148px; }
+    /* ---------- Esqueleto: replica la cuadrícula, rellenos y altos de línea de app-event-card ---------- */
+    .sk-line { display: block; line-height: 1.5; }
+    .sk-line .bone { display: inline-block; max-width: 100%; height: 0.8em; vertical-align: middle; }
+    .sk-line--h2 { font-size: var(--text-lg); }
+    .sk-line--meta { font-size: var(--text-sm); }
+    .sk-card {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      /* Incluye la fila vacía de "sin predicción" ('issue'): su hueco también cuenta en el alto. */
+      grid-template-areas: 'time edge' 'teams teams' 'meta meta' 'issue issue' 'outcomes outcomes';
+      gap: var(--space-1) var(--space-4);
+      padding: var(--space-4);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+    }
+    .sk-time { grid-area: time; align-self: center; font-size: var(--text-sm); }
+    .sk-teams { grid-area: teams; font-size: var(--text-md); }
+    .sk-meta { grid-area: meta; font-size: var(--text-sm); }
+    .sk-edge {
+      grid-area: edge; justify-self: end; align-self: center;
+      display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: var(--space-1);
+    }
+    /* Píldora "Modelo ±N pts vs mercado": 3 px + línea de 13 px × 1.5 + 3 px + bordes. */
+    .sk-pill { width: 15em; max-width: 40vw; height: calc(var(--text-xs) * 1.5 + 8px); }
+    /* Botón de ayuda (32 px con −6 px de margen arriba y abajo). */
+    .sk-help { width: 20px; height: 20px; }
+    .sk-outcomes {
+      grid-area: outcomes;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+      gap: var(--space-3) var(--space-4); margin-top: var(--space-3);
+    }
+    .sk-outcome { display: grid; gap: 4px; font-size: var(--text-sm); }
+    /* En tarjetas angostas las etiquetas ("Gana MUN", "Empate") ocupan dos líneas. */
+    .sk-label { min-height: 3em; }
+    .sk-track { display: block; border-radius: var(--radius-pill); background: var(--color-track); }
+    .sk-track--model { height: var(--bar-model); }
+    .sk-track--market { height: var(--bar-market); }
+    @media (min-width: 640px) {
+      .sk-card {
+        grid-template-columns: 52px minmax(0, 1fr) auto;
+        grid-template-areas: 'time teams edge' 'time meta edge' '. issue issue' '. outcomes outcomes';
+      }
+      .sk-time { align-self: start; padding-top: 2px; }
+      /* Como en la tarjeta real (max-width 300 px), el botón de ayuda pasa debajo de la píldora. */
+      .sk-edge { flex-direction: column; align-items: flex-end; }
+      .sk-label { min-height: 0; }
+    }
     .bone {
-      display: block; height: 12px; border-radius: var(--radius-pill);
+      display: block; border-radius: var(--radius-pill);
       background: var(--color-track);
       animation: pulse 1.4s ease-in-out infinite;
     }
-    .bone--title { width: 55%; height: 16px; }
-    .bone--meta { width: 35%; }
-    .bone-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); margin-top: var(--space-2); }
-    .bone-row .bone { height: 10px; }
+    @media (prefers-reduced-motion: reduce) { .bone { animation: none; } }
     @keyframes pulse { 50% { opacity: 0.45; } }
   `,
 })
@@ -123,4 +182,5 @@ export class EventListComponent {
   readonly retry = output<void>();
 
   protected readonly skeleton = [1, 2, 3];
+  protected readonly outcomes = [1, 2, 3];
 }

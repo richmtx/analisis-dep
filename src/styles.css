@@ -89,7 +89,9 @@
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; }
+/* Reserva siempre el espacio de la barra vertical: el ancho no cambia si la página
+   se acorta o se alarga (por ejemplo, mientras carga otra liga). */
+html { -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; }
 
 body {
   margin: 0;

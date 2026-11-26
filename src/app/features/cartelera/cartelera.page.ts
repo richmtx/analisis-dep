@@ -65,6 +65,9 @@ export class CarteleraPage {
     return board ? updatedAgoText(board.updatedAt, this.store.boardReceivedAt()) : '';
   });
 
+  /** Hay una cartelera anterior en pantalla mientras se carga la nueva (liga o fecha). */
+  protected readonly stale = computed(() => this.store.boardLoading() && this.store.board() !== null);
+
   /** Sin panel cuando falla la carga o el día no tiene partidos: la lista ocupa todo el ancho. */
   protected readonly showPanel = computed(() => {
     if (this.store.boardError()) return false;

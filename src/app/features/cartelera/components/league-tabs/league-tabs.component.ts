@@ -45,16 +45,19 @@ import { League } from '../../../../core/models';
                 <img class="logo" [src]="league.logo" alt="" width="20" height="20" loading="lazy" />
               }
               <span class="text">
-                <span class="name">{{ league.name }}</span>
+                <span class="name" [attr.data-text]="league.name">{{ league.name }}</span>
                 <span class="country">{{ league.country }}</span>
               </span>
             </button>
           }
         } @else if (loading()) {
           @for (i of skeleton; track i) {
+            <!-- Misma estructura de texto que una pestaña real: mide exactamente lo mismo. -->
             <span class="tab tab--skeleton" aria-hidden="true">
-              <span class="bone bone--name"></span>
-              <span class="bone bone--country"></span>
+              <span class="text">
+                <span class="name"><span class="bone bone--name"></span></span>
+                <span class="country"><span class="bone bone--country"></span></span>
+              </span>
             </span>
           }
         }
@@ -116,20 +119,29 @@ import { League } from '../../../../core/models';
     .tab.is-active:hover { background: var(--color-surface); }
 
     .text { display: grid; justify-items: center; line-height: 1.2; }
-    .name { font-size: var(--text-sm); font-weight: 500; }
+    .name { display: inline-grid; justify-items: center; font-size: var(--text-sm); font-weight: 500; }
+    /* Copia invisible en negrita: reserva su ancho para que la pestaña no cambie de tamaño al activarse. */
+    .name::after {
+      content: attr(data-text);
+      height: 0; overflow: hidden; visibility: hidden;
+      font-weight: 700;
+    }
     .is-active .name { font-weight: 700; }
     .country { font-size: var(--text-xs); color: var(--color-text-muted); }
     .logo { flex: none; width: 20px; height: 20px; object-fit: contain; }
 
-    .tab--skeleton { display: grid; align-content: center; justify-items: center; gap: 6px; min-width: 112px; cursor: default; }
+    .tab--skeleton { min-width: 112px; cursor: default; }
     .tab--skeleton:hover { background: transparent; }
+    .tab--skeleton .text { width: 100%; }
+    /* Bloque con línea de texto (no cuadrícula): conserva el alto de línea de una pestaña real. */
+    .tab--skeleton .name { display: block; text-align: center; }
     .bone {
-      display: block; height: 10px; border-radius: var(--radius-pill);
+      display: inline-block; height: 0.8em; vertical-align: middle; border-radius: var(--radius-pill);
       background: var(--color-track);
       animation: pulse 1.4s ease-in-out infinite;
     }
-    .bone--name { width: 80%; height: 12px; }
-    .bone--country { width: 50%; }
+    .bone--name { width: 6em; }
+    .bone--country { width: 4em; }
     @keyframes pulse { 50% { opacity: 0.45; } }
 
     @media (prefers-reduced-motion: reduce) {

@@ -82,3 +82,28 @@
 .elo { font-size: var(--text-xs); color: var(--color-text-muted); }
 
 .error { justify-items: start; }
+
+/* ---------- Esqueleto de primera carga: mismas clases de bloque y altos de línea que el panel real ---------- */
+.sk-line { display: block; line-height: 1.5; }
+.sk-line.title { line-height: 1.25; }
+.sk-line .bone { display: inline-block; max-width: 100%; height: 0.8em; vertical-align: middle; }
+.sk-bar { display: grid; gap: 4px; }
+.sk-track { display: block; border-radius: var(--radius-pill); background: var(--color-track); }
+.sk-track--model { height: var(--bar-model); }
+.sk-track--market { height: var(--bar-market); }
+.sk-box { display: block; border-radius: var(--radius-md); background: var(--color-track); }
+/* Alturas tomadas del panel real: tarjeta de indicador, marcador probable, bloque de forma y botón. */
+.sk-box--indicator { height: 72px; }
+.sk-box--score { height: 74.5px; }
+.sk-box--form { height: 95.5px; }
+.sk-bar-row { min-height: 21.5px; }
+.sk-pair { display: grid; gap: var(--space-2); }
+.sk-cta { display: block; height: var(--touch-min); margin-top: var(--space-5); border-radius: var(--radius-md); }
+.bone {
+  border-radius: var(--radius-pill);
+  background: var(--color-track);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+.sk-box { animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: 0.45; } }
+@media (prefers-reduced-motion: reduce) { .bone, .sk-box { animation: none; } }

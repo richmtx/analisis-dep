@@ -157,12 +157,57 @@
 
     <button type="button" class="btn btn--primary cta">Ver análisis completo</button>
   </div>
+} @else if (loading()) {
+  <!-- Primera carga: panel fantasma con la estructura y medidas del análisis real. -->
+  <div class="panel surface" aria-busy="true">
+    <p class="visually-hidden" role="status">Cargando análisis…</p>
+    <div class="sk" aria-hidden="true">
+      <div class="head">
+        <span class="sk-line section-title"><span class="bone" style="width: 12em"></span></span>
+        <span class="sk-line title"><span class="bone" style="width: 75%"></span></span>
+        <span class="sk-line meta"><span class="bone" style="width: 85%"></span></span>
+      </div>
+      <div class="block">
+        <span class="sk-line section-title"><span class="bone" style="width: 13em"></span></span>
+        <div class="bars">
+          @for (i of [1, 2, 3]; track i) {
+            <span class="sk-bar">
+              <span class="sk-line sk-bar-row"><span class="bone" style="width: 55%"></span></span>
+              <span class="sk-track sk-track--model"></span>
+              <span class="sk-track sk-track--market"></span>
+            </span>
+          }
+        </div>
+        <span class="sk-line elo"><span class="bone" style="width: 12em"></span></span>
+      </div>
+      <div class="block">
+        <div class="indicators">
+          @for (i of [1, 2, 3]; track i) { <span class="sk-box sk-box--indicator"></span> }
+        </div>
+      </div>
+      <div class="block">
+        <span class="sk-line section-title"><span class="bone" style="width: 14em"></span></span>
+        <div class="scores">
+          @for (i of [1, 2, 3, 4]; track i) { <span class="sk-box sk-box--score"></span> }
+        </div>
+      </div>
+      <div class="block">
+        <span class="sk-line section-title"><span class="bone" style="width: 10em"></span></span>
+        <span class="sk-box sk-box--form"></span>
+      </div>
+      <div class="block context">
+        @for (i of [1, 2]; track i) {
+          <span class="sk-pair">
+            <span class="sk-line section-title"><span class="bone" style="width: 5em"></span></span>
+            <span class="sk-line"><span class="bone" style="width: 9em"></span></span>
+          </span>
+        }
+      </div>
+      <span class="bone sk-cta"></span>
+    </div>
+  </div>
 } @else {
-  <div class="panel surface empty" [attr.aria-busy]="loading()">
-    @if (loading()) {
-      <p class="muted" role="status">Cargando análisis…</p>
-    } @else {
-      <p class="muted">Selecciona un partido de la lista para ver su análisis.</p>
-    }
+  <div class="panel surface empty">
+    <p class="muted">Selecciona un partido de la lista para ver su análisis.</p>
   </div>
 }
