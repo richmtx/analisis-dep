@@ -3,13 +3,15 @@ import { ChangeDetectionStrategy, Component, computed, effect, inject, PLATFORM_
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { LeagueTabsComponent } from '../cartelera/components/league-tabs/league-tabs.component';
-import { JournalListComponent } from './components/journal-list/journal-list.component';
+import { JournalGroup } from '../../core/models';
+import { JournalListComponent, journalSectionTitleId } from './components/journal-list/journal-list.component';
 import { JournalSummaryComponent } from './components/journal-summary/journal-summary.component';
-import { JournalStore } from './journal.store';
+import { JOURNAL_GROUPS, JournalStore } from './journal.store';
 
 /**
  * Bitácora: pronósticos guardados antes de cada partido, su resultado y cómo les fue
- * frente al mercado. Liga, temporada y página van en la URL.
+ * frente al mercado, en dos secciones: "Próximos" y "Terminados", cada una con su paginación.
+ * Liga, temporada y la página de cada sección van en la URL.
  */
 @Component({
   selector: 'app-bitacora-page',
@@ -25,28 +27,34 @@ export class BitacoraPage {
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly document = inject(DOCUMENT);
 
-  protected readonly skeletonRows = [1, 2, 3, 4];
+  protected readonly groups = JOURNAL_GROUPS;
 
   constructor() {
-    // URL → estado: ?liga=39|todas&temporada=2026|todas&pagina=2 (también con atrás/adelante).
+    // URL → estado: ?liga=39|todas&temporada=2026|todas&proximos=2&terminados=3 (también con atrás/adelante).
     // Se suscribe en el constructor para que el servidor ya pida los datos del primer render.
     this.route.queryParamMap
       .pipe(takeUntilDestroyed())
-      .subscribe((p) => this.store.applyRoute(p.get('liga'), p.get('temporada'), p.get('pagina')));
+      .subscribe((p) =>
+        this.store.applyRoute(p.get('liga'), p.get('temporada'), p.get('proximos'), p.get('terminados')),
+      );
 
-    // Estado → URL, solo en el navegador.
+    // Estado → URL, solo en el navegador. Las páginas solo aparecen desde la 2.
     effect(() => {
       if (!this.isBrowser || !this.store.ready()) return;
-      const { league, season, page } = this.store.filters();
-      const liga = league == null ? 'todas' : String(league);
-      const temporada = season == null ? 'todas' : String(season);
-      const pagina = page > 1 ? String(page) : null;
+      const { league, season, upcoming, finished } = this.store.filters();
+      const params: Record<string, string | null> = {
+        liga: league == null ? 'todas' : String(league),
+        temporada: season == null ? 'todas' : String(season),
+        proximos: upcoming > 1 ? String(upcoming) : null,
+        terminados: finished > 1 ? String(finished) : null,
+      };
       untracked(() => {
         const q = this.route.snapshot.queryParamMap;
-        if (q.get('liga') === liga && q.get('temporada') === temporada && q.get('pagina') === pagina) return;
+        if (Object.entries(params).every(([key, value]) => q.get(key) === value) && !q.has('pagina')) return;
         this.router.navigate([], {
           relativeTo: this.route,
-          queryParams: { liga, temporada, pagina },
+          // pagina: parámetro anterior a las dos secciones; se quita si llega en un enlace viejo.
+          queryParams: { ...params, pagina: null },
           queryParamsHandling: 'merge',
           replaceUrl: true,
         });
@@ -76,11 +84,11 @@ export class BitacoraPage {
     this.store.setSeason(select.value === 'todas' ? null : Number(select.value));
   }
 
-  protected goToPage(page: number): void {
-    this.store.setPage(page);
-    // Si el inicio de la lista quedó arriba de la vista, la lleva a él.
+  protected goToPage(group: JournalGroup, page: number): void {
+    this.store.setPage(group, page);
+    // Si el inicio de la sección quedó arriba de la vista, la lleva a él.
     const win = this.document.defaultView;
-    const target = this.document.getElementById('journal-list-title');
+    const target = this.document.getElementById(journalSectionTitleId(group));
     if (!this.isBrowser || !win || !target || target.getBoundingClientRect().top >= 0) return;
     const reduce = win.matchMedia('(prefers-reduced-motion: reduce)').matches;
     target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });

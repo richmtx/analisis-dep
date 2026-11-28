@@ -81,7 +81,7 @@ export class MockEventsService
   /** Bitácora vacía. */
   getJournal(query: JournalQuery): Observable<JournalPage> {
     return of({
-      filters: { league: query.league, season: query.season },
+      filters: { league: query.league, season: query.season, group: query.group },
       summary: {
         forecasts: 0,
         finished: 0,
@@ -99,7 +99,7 @@ export class MockEventsService
       page: query.page,
       pageSize: query.pageSize,
       total: 0,
-      totalPages: 0,
+      totalPages: 1,
       items: [],
     });
   }

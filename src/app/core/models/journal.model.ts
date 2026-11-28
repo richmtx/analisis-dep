@@ -21,6 +21,13 @@ export interface MatchMetrics {
  */
 export type MetricsGroup = 'finished' | 'pending' | 'excluded';
 
+/**
+ * Sección de la bitácora (parámetro group de GET /api/journal).
+ * upcoming: pendientes, del que empieza más pronto al más lejano; los aplazados al final.
+ * finished: terminados y excluidos, del más reciente al más antiguo.
+ */
+export type JournalGroup = 'upcoming' | 'finished';
+
 /** Pronóstico previo de la bitácora (GET /api/journal). */
 export interface JournalEntry {
   fixtureId: string;
@@ -82,12 +89,13 @@ export interface JournalSummary {
 }
 
 export interface JournalPage {
-  filters: { league: number | null; season: number | null };
+  filters: { league: number | null; season: number | null; group?: JournalGroup | null };
   summary: JournalSummary;
   page: number;
   pageSize: number;
+  /** Total del grupo pedido (no de todo lo filtrado). */
   total: number;
   totalPages: number;
-  /** Del partido más reciente al más antiguo. */
+  /** En el orden del grupo pedido. */
   items: JournalEntry[];
 }

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { JournalEntry, JournalPage, OutcomeKey, Probs } from '../../../../core/models';
+import { JournalEntry, JournalGroup, JournalPage, OutcomeKey, Probs } from '../../../../core/models';
 import { scoreText } from '../../../../core/utils/match-status';
 import { MatchStatusComponent } from '../../../../shared/components/match-status/match-status.component';
 import { MxCompactDateTimePipe } from '../../../../shared/pipes/mx-compact-date-time.pipe';
@@ -34,8 +34,9 @@ interface EntryView {
 }
 
 /**
- * Lista de pronósticos, del más reciente al más antiguo, con paginación.
- * En pantallas anchas es una tabla; en angostas, tarjetas (sin scroll horizontal).
+ * Una sección de la bitácora ("Próximos" o "Terminados") con su contador, su paginación y sus
+ * estados de carga, error y vacío. En pantallas anchas es una tabla; en angostas, tarjetas
+ * (sin scroll horizontal).
  */
 @Component({
   selector: 'app-journal-list',
@@ -45,16 +46,27 @@ interface EntryView {
   styleUrl: './journal-list.component.css',
 })
 export class JournalListComponent {
-  readonly page = input.required<JournalPage>();
+  readonly group = input.required<JournalGroup>();
+  /** null mientras llega la primera página (muestra el esqueleto). */
+  readonly page = input.required<JournalPage | null>();
+  readonly loading = input(false);
+  readonly error = input<string | null>(null);
+  /** "Premier League · 2026/27". */
   readonly scope = input('');
-  readonly where = input('en esta liga');
   readonly pageChange = output<number>();
+  readonly retry = output<void>();
 
-  protected readonly entries = computed(() => this.page().items.map(toView));
+  protected readonly skeleton = [1, 2, 3];
+  protected readonly title = computed(() => (this.group() === 'finished' ? 'Terminados' : 'Próximos'));
+  /** Id del encabezado; la página lo usa para llevar la vista al inicio de la sección. */
+  protected readonly titleId = computed(() => journalSectionTitleId(this.group()));
+  /** Contenido anterior en pantalla mientras llega la página nueva. */
+  protected readonly stale = computed(() => this.loading() && this.page() !== null);
+  protected readonly entries = computed(() => (this.page()?.items ?? []).map(toView));
+}
 
-  protected goToPage(page: number): void {
-    this.pageChange.emit(page);
-  }
+export function journalSectionTitleId(group: JournalGroup): string {
+  return `journal-${group}-title`;
 }
 
 function cells(p: Probs, result: OutcomeKey | null): ProbCell[] {

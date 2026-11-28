@@ -2,12 +2,14 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { DailyBoard, EventAnalysis, JournalPage, League, SeasonView } from '../models';
+import { DailyBoard, EventAnalysis, JournalGroup, JournalPage, League, SeasonView } from '../models';
 
 /** Filtros de la bitácora: null = todas las ligas o todas las temporadas. */
 export interface JournalQuery {
   league: number | null;
   season: number | null;
+  /** Sección: próximos o terminados. */
+  group: JournalGroup;
   page: number;
   pageSize: number;
 }
@@ -41,9 +43,9 @@ export class EventsService {
     return this.http.get<EventAnalysis>(`${this.baseUrl}/fixtures/${encodeURIComponent(eventId)}/analysis`);
   }
 
-  /** Bitácora de pronósticos previos, del partido más reciente al más antiguo. */
+  /** Una sección de la bitácora de pronósticos previos; el resumen cubre todo lo filtrado. */
   getJournal(query: JournalQuery): Observable<JournalPage> {
-    let params = new HttpParams().set('page', query.page).set('pageSize', query.pageSize);
+    let params = new HttpParams().set('group', query.group).set('page', query.page).set('pageSize', query.pageSize);
     if (query.league != null) params = params.set('league', query.league);
     if (query.season != null) params = params.set('season', query.season);
     return this.http.get<JournalPage>(`${this.baseUrl}/journal`, { params });

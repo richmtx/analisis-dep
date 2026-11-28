@@ -40,31 +40,30 @@
 </div>
 
 <div id="journal-panel" class="panel" role="tabpanel" aria-labelledby="journal-summary-title" [attr.aria-busy]="store.loading()">
-  @if (store.stale()) {
-    <div class="stale-status">
-      <p class="stale-pill" role="status"><span class="spinner" aria-hidden="true"></span>Cargando pronósticos…</p>
+  @if (store.error(); as message) {
+    <h2 id="journal-summary-title" class="visually-hidden">Resumen</h2>
+    <div class="surface state" role="alert">
+      <svg class="state-icon state-icon--error" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3 2.5 20h19L12 3Z" /><path d="M12 10v4M12 17v.01" />
+      </svg>
+      <p class="state-title">No se pudo cargar la bitácora</p>
+      <p class="state-text">{{ message }}</p>
+      <button type="button" class="btn btn--ghost" (click)="store.retry()">Reintentar</button>
     </div>
-  }
-
-  <div class="stale-target" [class.is-stale]="store.stale()" [inert]="store.stale()">
-    @let data = store.data();
-    @if (store.error(); as message) {
-      <h2 id="journal-summary-title" class="visually-hidden">Resumen</h2>
-      <div class="surface state" role="alert">
-        <svg class="state-icon state-icon--error" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 3 2.5 20h19L12 3Z" /><path d="M12 10v4M12 17v.01" />
-        </svg>
-        <p class="state-title">No se pudo cargar la bitácora</p>
-        <p class="state-text">{{ message }}</p>
-        <button type="button" class="btn btn--ghost" (click)="store.retry()">Reintentar</button>
-      </div>
-    } @else if (data) {
-      <app-journal-summary [summary]="data.summary" [scope]="scopeLabel()" [where]="scopeWhere()" />
-      <app-journal-list [page]="data" [scope]="scopeLabel()" [where]="scopeWhere()" (pageChange)="goToPage($event)" />
+  } @else {
+    <!-- El resumen cubre todo lo filtrado; cambia solo con la liga o la temporada. -->
+    @if (store.summary(); as summary) {
+      <app-journal-summary
+        class="stale-target"
+        [class.is-stale]="store.summaryStale()"
+        [inert]="store.summaryStale()"
+        [summary]="summary"
+        [scope]="scopeLabel()"
+        [where]="scopeWhere()"
+      />
     } @else {
-      <!-- Primera carga: esqueleto con la forma del resumen y de la lista. -->
       <h2 id="journal-summary-title" class="visually-hidden">Resumen</h2>
-      <p class="visually-hidden" role="status">Cargando bitácora…</p>
+      <p class="visually-hidden" role="status">Cargando resumen…</p>
       <div class="surface sk-summary" aria-hidden="true">
         <span class="bone" style="width: 8em; height: 1.1em"></span>
         <div class="sk-counts">
@@ -72,10 +71,19 @@
         </div>
         <span class="sk-box sk-metrics"></span>
       </div>
-      <div class="sk-list" aria-hidden="true">
-        <span class="bone" style="width: 7em; height: 1.1em"></span>
-        @for (i of skeletonRows; track i) { <span class="sk-box sk-row"></span> }
-      </div>
     }
-  </div>
+
+    @for (group of groups; track group) {
+      @let section = store.section(group);
+      <app-journal-list
+        [group]="group"
+        [page]="section.data()"
+        [loading]="section.loading()"
+        [error]="section.error()"
+        [scope]="scopeLabel()"
+        (pageChange)="goToPage(group, $event)"
+        (retry)="store.retry(group)"
+      />
+    }
+  }
 </div>

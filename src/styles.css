@@ -207,6 +207,25 @@ button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation
   border-radius: var(--radius-xs); background: var(--color-surface-muted); font-weight: 700;
 }
 
+/* Carga sin saltos: el contenido anterior se atenúa (solo opacidad) mientras llega el nuevo. */
+.stale-target { transition: opacity var(--duration) var(--ease); }
+.stale-target.is-stale { opacity: 0.45; }
+.spinner {
+  display: inline-block; flex: none; width: 14px; height: 14px;
+  border: 2px solid var(--color-track); border-top-color: var(--color-accent); border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation: none; border-top-color: var(--color-text-muted); } }
+
+/* Paginación (anteriores / página N de M / siguientes). */
+.pager { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-top: var(--space-2); }
+.pager .btn { padding: 0 var(--space-4); }
+.pager .btn svg { width: 18px; height: 18px; }
+.pager .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.pager .btn:disabled:hover { background: var(--color-surface); }
+.pager-status { font-size: var(--text-sm); color: var(--color-text-muted); }
+
 /* Estados vacíos y de error (icono, título, texto y acción). */
 .state {
   display: grid; justify-items: center; gap: var(--space-2);

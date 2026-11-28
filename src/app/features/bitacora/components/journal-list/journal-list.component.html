@@ -1,198 +1,234 @@
 @let data = page();
-<section class="list-section" aria-labelledby="journal-list-title">
+@let finished = group() === 'finished';
+<section class="list-section" [attr.aria-labelledby]="titleId()" [attr.aria-busy]="loading()">
   <header class="list-head">
-    <h2 id="journal-list-title">Pronósticos</h2>
-    @if (data.total) {
-      <p class="meta">
-        <span class="mono">{{ data.total }}</span> {{ data.total === 1 ? 'pronóstico' : 'pronósticos' }}<span aria-hidden="true"> · </span>del más reciente al más antiguo
-      </p>
+    <h2 [id]="titleId()">
+      {{ title() }}
+      @if (data) {
+        <span class="count mono">{{ data.total }}<span class="visually-hidden"> {{ data.total === 1 ? 'pronóstico' : 'pronósticos' }}</span></span>
+      }
+    </h2>
+    @if (stale()) {
+      <p class="meta loading-note" role="status"><span class="spinner" aria-hidden="true"></span>Cargando…</p>
+    } @else if (data?.total) {
+      <p class="meta">{{ finished ? 'Del más reciente al más antiguo' : 'Del que empieza más pronto al más lejano' }}</p>
     }
   </header>
 
-  @if (!data.total) {
-    <div class="surface state">
-      <svg class="state-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1Z" />
+  @if (error(); as message) {
+    <div class="surface state" role="alert">
+      <svg class="state-icon state-icon--error" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3 2.5 20h19L12 3Z" /><path d="M12 10v4M12 17v.01" />
       </svg>
-      <p class="state-title">Todavía no hay pronósticos guardados {{ where() }}</p>
-      <p class="state-text">Los pronósticos se guardan antes de cada partido de la temporada actual.</p>
+      <p class="state-title">No se pudo cargar {{ finished ? 'Terminados' : 'Próximos' }}</p>
+      <p class="state-text">{{ message }}</p>
+      <button type="button" class="btn btn--ghost" (click)="retry.emit()">Reintentar</button>
+    </div>
+  } @else if (!data) {
+    <p class="visually-hidden" role="status">Cargando {{ title() }}…</p>
+    <div class="sk" aria-hidden="true">
+      @for (i of skeleton; track i) { <span class="sk-row"></span> }
+    </div>
+  } @else if (!data.total) {
+    <div class="surface state stale-target" [class.is-stale]="stale()">
+      <svg class="state-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        @if (finished) {
+          <path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6" />
+        } @else {
+          <rect x="3.5" y="5" width="17" height="15" rx="2" /><path d="M3.5 10h17M8 3v4M16 3v4" />
+        }
+      </svg>
+      <p class="state-title">{{ finished ? 'Todavía no hay pronósticos terminados' : 'No hay pronósticos próximos' }}</p>
+      <p class="state-text">
+        {{ finished
+          ? 'Aparecerán aquí con su resultado y su log loss cuando terminen los partidos pronosticados.'
+          : 'Los pronósticos se guardan antes de cada partido de la temporada actual.' }}
+      </p>
     </div>
   } @else {
-    <p class="legend">
-      <span><abbr title="Gana local">L</abbr> = gana local · <abbr title="Empate">E</abbr> = empate · <abbr title="Gana visitante">V</abbr> = gana visitante.</span>
-      <span><b class="p hit mono">40%</b> = lo que pasó.</span>
-      <span>Log loss: menor es mejor.</span>
-    </p>
+    <div class="stale-target content" [class.is-stale]="stale()" [inert]="stale()">
+      <p class="legend">
+        <span><abbr title="Gana local">L</abbr> = gana local · <abbr title="Empate">E</abbr> = empate · <abbr title="Gana visitante">V</abbr> = gana visitante.</span>
+        @if (finished) {
+          <span><b class="p hit mono">40%</b> = lo que pasó.</span>
+          <span>Log loss: menor es mejor.</span>
+        }
+      </p>
 
-    <!-- Pantallas anchas: tabla. -->
-    <div class="table-view">
-      <table class="entries">
-        <caption class="visually-hidden">Pronósticos de {{ scope() }}, del más reciente al más antiguo</caption>
-        <thead>
-          <tr>
-            <th scope="col" class="c-match">Partido</th>
-            <th scope="col" class="c-time">Pronóstico</th>
-            <th scope="col" class="c-probs"><i class="swatch swatch--model" aria-hidden="true"></i> Modelo <span class="th-note">L · E · V</span></th>
-            <th scope="col" class="c-probs"><i class="swatch swatch--market" aria-hidden="true"></i> Mercado <span class="th-note">L · E · V</span></th>
-            <th scope="col" class="c-result">Resultado</th>
-            <th scope="col" class="c-loss">Log loss</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (v of entries(); track v.id) {
-            @let e = v.entry;
+      <!-- Pantallas anchas: tabla. -->
+      <div class="table-view">
+        <table class="entries">
+          <caption class="visually-hidden">{{ title() }}: pronósticos de {{ scope() }}</caption>
+          <thead>
             <tr>
-              <td class="c-match">
-                <time class="when mono" [attr.datetime]="e.kickoffAt">{{ e.kickoffAt | mxCompactDateTime }}</time>
-                <span class="teams">{{ e.home.name }} <span class="vs">vs</span> {{ e.away.name }}</span>
-                <span class="sub">{{ v.competition }}</span>
-              </td>
-              <td class="c-time">
-                <time class="mono" [attr.datetime]="e.forecastAt">{{ e.forecastAt | mxCompactDateTime }}</time>
-              </td>
-              <td class="c-probs">
-                <span class="trio mono" aria-hidden="true">
-                  @for (c of v.model; track c.outcome) { <span class="p" [class.hit]="c.hit">{{ c.pct }}</span> }
-                </span>
-                <span class="visually-hidden">{{ v.modelSr }}</span>
-              </td>
-              <td class="c-probs">
-                @if (v.market) {
-                  <span class="trio mono" aria-hidden="true">
-                    @for (c of v.market; track c.outcome) { <span class="p" [class.hit]="c.hit">{{ c.pct }}</span> }
-                  </span>
-                  <span class="visually-hidden">{{ v.marketSr }}</span>
-                  <span class="sub">
-                    {{ v.marketLabel }}@if (e.marketCapturedAt) { · <time class="mono" [attr.datetime]="e.marketCapturedAt">{{ e.marketCapturedAt | mxCompactDateTime }}</time>}
-                  </span>
-                  @if (e.market?.capturedAfterForecast) {
-                    <span class="after">Mercado capturado después del pronóstico</span>
-                  }
-                } @else {
-                  <span class="sub">Sin captura de mercado</span>
-                }
-              </td>
-              <td class="c-result">
-                @if (e.status.state === 'scheduled') {
-                  <span class="sub">{{ e.status.label }}</span>
-                } @else {
-                  <app-match-status [status]="e.status" />
-                }
-                @if (v.score) {
-                  <span class="match-score mono" aria-hidden="true">{{ v.score }}</span>
-                  <span class="visually-hidden">{{ v.scoreSr }}</span>
-                }
-                @if (v.resultText) { <span class="sub">{{ v.resultText }}</span> }
-                @if (e.metricsGroup === 'excluded') { <span class="sub">No cuenta en las métricas</span> }
-              </td>
-              <td class="c-loss">
-                @if (v.metrics; as m) {
-                  <span class="loss mono"><span class="who">Modelo</span> {{ m.model }}</span>
-                  <span class="loss mono"><span class="who">Mercado</span> {{ m.market ?? '—' }}</span>
-                  @if (v.closerText) { <span class="closer">{{ v.closerText }}</span> }
-                } @else {
-                  <span class="sub">—</span>
-                }
-              </td>
+              <th scope="col" class="c-match">Partido</th>
+              <th scope="col" class="c-time">Pronóstico</th>
+              <th scope="col" class="c-probs"><i class="swatch swatch--model" aria-hidden="true"></i> Modelo <span class="th-note">L · E · V</span></th>
+              <th scope="col" class="c-probs"><i class="swatch swatch--market" aria-hidden="true"></i> Mercado <span class="th-note">L · E · V</span></th>
+              <th scope="col" class="c-result">{{ finished ? 'Resultado' : 'Estado' }}</th>
+              @if (finished) {
+                <th scope="col" class="c-loss">Log loss</th>
+              }
             </tr>
-          }
-        </tbody>
-      </table>
-    </div>
-
-    <!-- Pantallas angostas: tarjetas. -->
-    <ul class="card-view" role="list">
-      @for (v of entries(); track v.id) {
-        @let e = v.entry;
-        <li class="surface entry">
-          <div class="entry-top">
-            <time class="when mono" [attr.datetime]="e.kickoffAt">{{ e.kickoffAt | mxCompactDateTime }}</time>
-            @if (e.status.state === 'scheduled') {
-              <span class="sub">{{ e.status.label }}</span>
-            } @else {
-              <app-match-status [status]="e.status" />
-            }
-          </div>
-          <p class="teams">
-            @if (v.score) {
-              {{ e.home.name }} <span class="match-score mono" aria-hidden="true">{{ v.score }}</span><span class="visually-hidden">{{ v.scoreSr }}</span> {{ e.away.name }}
-            } @else {
-              {{ e.home.name }} <span class="vs">vs</span> {{ e.away.name }}
-            }
-          </p>
-          <p class="sub">{{ v.competition }}@if (v.resultText) { · {{ v.resultText }}}</p>
-
-          <table class="mini">
-            <caption class="visually-hidden">Probabilidades de {{ e.home.name }} contra {{ e.away.name }}</caption>
-            <thead>
+          </thead>
+          <tbody>
+            @for (v of entries(); track v.id) {
+              @let e = v.entry;
               <tr>
-                <td></td>
-                <th scope="col"><abbr title="Gana local">L</abbr></th>
-                <th scope="col"><abbr title="Empate">E</abbr></th>
-                <th scope="col"><abbr title="Gana visitante">V</abbr></th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row"><i class="swatch swatch--model" aria-hidden="true"></i> Modelo</th>
-                @for (c of v.model; track c.outcome) { <td class="mono"><span class="p" [class.hit]="c.hit">{{ c.pct }}</span></td> }
-              </tr>
-              <tr>
-                <th scope="row"><i class="swatch swatch--market" aria-hidden="true"></i> Mercado</th>
-                @if (v.market) {
-                  @for (c of v.market; track c.outcome) { <td class="mono"><span class="p" [class.hit]="c.hit">{{ c.pct }}</span></td> }
-                } @else {
-                  <td colspan="3" class="muted">Sin captura</td>
+                <td class="c-match">
+                  <time class="when mono" [attr.datetime]="e.kickoffAt">{{ e.kickoffAt | mxCompactDateTime }}</time>
+                  <span class="teams">{{ e.home.name }} <span class="vs">vs</span> {{ e.away.name }}</span>
+                  <span class="sub">{{ v.competition }}</span>
+                </td>
+                <td class="c-time">
+                  <time class="mono" [attr.datetime]="e.forecastAt">{{ e.forecastAt | mxCompactDateTime }}</time>
+                </td>
+                <td class="c-probs">
+                  <span class="trio mono" aria-hidden="true">
+                    @for (c of v.model; track c.outcome) { <span class="p" [class.hit]="c.hit">{{ c.pct }}</span> }
+                  </span>
+                  <span class="visually-hidden">{{ v.modelSr }}</span>
+                </td>
+                <td class="c-probs">
+                  @if (v.market) {
+                    <span class="trio mono" aria-hidden="true">
+                      @for (c of v.market; track c.outcome) { <span class="p" [class.hit]="c.hit">{{ c.pct }}</span> }
+                    </span>
+                    <span class="visually-hidden">{{ v.marketSr }}</span>
+                    <span class="sub">
+                      {{ v.marketLabel }}@if (e.marketCapturedAt) { · <time class="mono" [attr.datetime]="e.marketCapturedAt">{{ e.marketCapturedAt | mxCompactDateTime }}</time>}
+                    </span>
+                    @if (e.market?.capturedAfterForecast) {
+                      <span class="tag">Mercado capturado después del pronóstico</span>
+                    }
+                  } @else {
+                    <span class="sub">Sin captura de mercado</span>
+                  }
+                </td>
+                <td class="c-result">
+                  @if (e.status.state === 'scheduled') {
+                    <span class="sub">{{ e.status.label }}</span>
+                  } @else {
+                    <app-match-status [status]="e.status" />
+                  }
+                  @if (v.score) {
+                    <span class="match-score mono" aria-hidden="true">{{ v.score }}</span>
+                    <span class="visually-hidden">{{ v.scoreSr }}</span>
+                  }
+                  @if (v.resultText) { <span class="sub">{{ v.resultText }}</span> }
+                  @if (e.metricsGroup === 'excluded') { <span class="tag">No cuenta en las métricas</span> }
+                </td>
+                @if (finished) {
+                  <td class="c-loss">
+                    @if (v.metrics; as m) {
+                      <span class="loss mono"><span class="who">Modelo</span> {{ m.model }}</span>
+                      <span class="loss mono"><span class="who">Mercado</span> {{ m.market ?? '—' }}</span>
+                      @if (v.closerText) { <span class="closer">{{ v.closerText }}</span> }
+                    } @else {
+                      <span class="sub">—</span>
+                    }
+                  </td>
                 }
               </tr>
-            </tbody>
-          </table>
+            }
+          </tbody>
+        </table>
+      </div>
 
-          <dl class="facts">
-            <div>
-              <dt>Pronóstico</dt>
-              <dd><time class="mono" [attr.datetime]="e.forecastAt">{{ e.forecastAt | mxCompactDateTime }}</time></dd>
+      <!-- Pantallas angostas: tarjetas. -->
+      <ul class="card-view" role="list">
+        @for (v of entries(); track v.id) {
+          @let e = v.entry;
+          <li class="surface entry">
+            <div class="entry-top">
+              <time class="when mono" [attr.datetime]="e.kickoffAt">{{ e.kickoffAt | mxCompactDateTime }}</time>
+              @if (e.status.state === 'scheduled') {
+                <span class="sub">{{ e.status.label }}</span>
+              } @else {
+                <app-match-status [status]="e.status" />
+              }
             </div>
-            @if (v.market) {
-              <div>
-                <dt>Mercado</dt>
-                <dd>
-                  {{ v.marketLabel }}@if (e.marketCapturedAt) { · <time class="mono" [attr.datetime]="e.marketCapturedAt">{{ e.marketCapturedAt | mxCompactDateTime }}</time>}
-                  @if (e.market?.capturedAfterForecast) { <span class="after">Mercado capturado después del pronóstico</span> }
-                </dd>
-              </div>
-            }
-            @if (v.metrics; as m) {
-              <div>
-                <dt>Log loss</dt>
-                <dd>
-                  <span class="mono">Modelo {{ m.model }} · Mercado {{ m.market ?? '—' }}</span>
-                  @if (v.closerText) { <span class="closer">{{ v.closerText }}</span> }
-                </dd>
-              </div>
-            } @else if (e.metricsGroup === 'excluded') {
-              <div>
-                <dt>Métricas</dt>
-                <dd>No cuenta en las métricas</dd>
-              </div>
-            }
-          </dl>
-        </li>
-      }
-    </ul>
+            <p class="teams">
+              @if (v.score) {
+                {{ e.home.name }} <span class="match-score mono" aria-hidden="true">{{ v.score }}</span><span class="visually-hidden">{{ v.scoreSr }}</span> {{ e.away.name }}
+              } @else {
+                {{ e.home.name }} <span class="vs">vs</span> {{ e.away.name }}
+              }
+            </p>
+            <p class="sub">{{ v.competition }}@if (v.resultText) { · {{ v.resultText }}}</p>
 
-    @if (data.totalPages > 1) {
-      <nav class="pager" aria-label="Páginas de la bitácora">
-        <button type="button" class="btn btn--ghost" [disabled]="data.page <= 1" (click)="goToPage(data.page - 1)">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg>
-          Anteriores
-        </button>
-        <p class="pager-status" aria-live="polite">Página <span class="mono">{{ data.page }}</span> de <span class="mono">{{ data.totalPages }}</span></p>
-        <button type="button" class="btn btn--ghost" [disabled]="data.page >= data.totalPages" (click)="goToPage(data.page + 1)">
-          Siguientes
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
-        </button>
-      </nav>
-    }
+            <table class="mini">
+              <caption class="visually-hidden">Probabilidades de {{ e.home.name }} contra {{ e.away.name }}</caption>
+              <thead>
+                <tr>
+                  <td></td>
+                  <th scope="col"><abbr title="Gana local">L</abbr></th>
+                  <th scope="col"><abbr title="Empate">E</abbr></th>
+                  <th scope="col"><abbr title="Gana visitante">V</abbr></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><i class="swatch swatch--model" aria-hidden="true"></i> Modelo</th>
+                  @for (c of v.model; track c.outcome) { <td class="mono"><span class="p" [class.hit]="c.hit">{{ c.pct }}</span></td> }
+                </tr>
+                <tr>
+                  <th scope="row"><i class="swatch swatch--market" aria-hidden="true"></i> Mercado</th>
+                  @if (v.market) {
+                    @for (c of v.market; track c.outcome) { <td class="mono"><span class="p" [class.hit]="c.hit">{{ c.pct }}</span></td> }
+                  } @else {
+                    <td colspan="3" class="muted">Sin captura</td>
+                  }
+                </tr>
+              </tbody>
+            </table>
+
+            <dl class="facts">
+              <div>
+                <dt>Pronóstico</dt>
+                <dd><time class="mono" [attr.datetime]="e.forecastAt">{{ e.forecastAt | mxCompactDateTime }}</time></dd>
+              </div>
+              @if (v.market) {
+                <div>
+                  <dt>Mercado</dt>
+                  <dd>
+                    {{ v.marketLabel }}@if (e.marketCapturedAt) { · <time class="mono" [attr.datetime]="e.marketCapturedAt">{{ e.marketCapturedAt | mxCompactDateTime }}</time>}
+                    @if (e.market?.capturedAfterForecast) { <span class="tag">Mercado capturado después del pronóstico</span> }
+                  </dd>
+                </div>
+              }
+              @if (v.metrics; as m) {
+                <div>
+                  <dt>Log loss</dt>
+                  <dd>
+                    <span class="mono">Modelo {{ m.model }} · Mercado {{ m.market ?? '—' }}</span>
+                    @if (v.closerText) { <span class="closer">{{ v.closerText }}</span> }
+                  </dd>
+                </div>
+              } @else if (e.metricsGroup === 'excluded') {
+                <div>
+                  <dt>Métricas</dt>
+                  <dd><span class="tag">No cuenta en las métricas</span></dd>
+                </div>
+              }
+            </dl>
+          </li>
+        }
+      </ul>
+
+      @if (data.totalPages > 1) {
+        <nav class="pager" [attr.aria-label]="'Páginas de ' + title()">
+          <button type="button" class="btn btn--ghost" [disabled]="data.page <= 1" (click)="pageChange.emit(data.page - 1)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg>
+            Anteriores
+          </button>
+          <p class="pager-status" aria-live="polite">Página <span class="mono">{{ data.page }}</span> de <span class="mono">{{ data.totalPages }}</span></p>
+          <button type="button" class="btn btn--ghost" [disabled]="data.page >= data.totalPages" (click)="pageChange.emit(data.page + 1)">
+            Siguientes
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+          </button>
+        </nav>
+      }
+    </div>
   }
 </section>
