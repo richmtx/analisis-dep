@@ -11,6 +11,17 @@ import {
 import { FormChipComponent } from '../../../../shared/components/form-chip/form-chip.component';
 import { IndicatorCardComponent } from '../../../../shared/components/indicator-card/indicator-card.component';
 import { ProbabilityBarComponent } from '../../../../shared/components/probability-bar/probability-bar.component';
+import {
+  forecastOrigin,
+  isOffState,
+  marketSourceText,
+  outcomeOf,
+  regulationNote,
+  scoreText,
+} from '../../../../core/utils/match-status';
+import { ForecastOriginComponent } from '../../../../shared/components/forecast-origin/forecast-origin.component';
+import { MatchStatusComponent } from '../../../../shared/components/match-status/match-status.component';
+import { MxDateTimePipe } from '../../../../shared/pipes/mx-date-time.pipe';
 import { MxTimePipe } from '../../../../shared/pipes/mx-time.pipe';
 import { PctPipe } from '../../../../shared/pipes/pct.pipe';
 
@@ -21,7 +32,16 @@ interface Indicator {
 
 @Component({
   selector: 'app-analysis-panel',
-  imports: [MxTimePipe, PctPipe, ProbabilityBarComponent, IndicatorCardComponent, FormChipComponent],
+  imports: [
+    MxTimePipe,
+    MxDateTimePipe,
+    PctPipe,
+    ProbabilityBarComponent,
+    IndicatorCardComponent,
+    FormChipComponent,
+    MatchStatusComponent,
+    ForecastOriginComponent,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './analysis-panel.component.html',
   styleUrl: './analysis-panel.component.css',
@@ -31,12 +51,52 @@ export class AnalysisPanelComponent {
   readonly analysis = input.required<EventAnalysis | null>();
   readonly loading = input(false);
   readonly error = input<string | null>(null);
+  /** Instante de referencia para "capturado hace…" (cuando llegó la cartelera). */
+  readonly now = input(0);
   readonly retry = output<void>();
 
   protected readonly signed = signed;
 
   protected readonly modelOk = computed(() => hasModel(this.event()?.probabilities ?? []));
   protected readonly marketOk = computed(() => hasMarket(this.event()?.probabilities ?? []));
+  protected readonly off = computed(() => {
+    const state = this.event()?.status.state;
+    return !!state && isOffState(state);
+  });
+  /** Origen de las probabilidades si el partido ya empezó; null si no. */
+  protected readonly origin = computed(() => {
+    const ev = this.event();
+    return ev ? forecastOrigin(ev.status.state, ev.hasPreMatchPrediction) : null;
+  });
+
+  protected readonly score = computed(() => {
+    const ev = this.event();
+    if (!ev?.score || ev.status.state === 'scheduled') return null;
+    return { text: scoreText(ev.score), home: ev.score.home, away: ev.score.away, note: regulationNote(ev.score) };
+  });
+
+  /** Resultado al minuto 90, solo en partidos terminados. */
+  protected readonly result = computed(() => {
+    const ev = this.event();
+    return ev?.status.state === 'finished' && ev.score ? outcomeOf(ev.score) : null;
+  });
+
+  /** Origen del mercado con su detalle: casas, captura y margen retirado. */
+  protected readonly market = computed(() => {
+    const source = this.analysis()?.marketSource ?? this.event()?.marketSource ?? null;
+    if (!source || !this.marketOk()) return null;
+    const parts: string[] = [];
+    if (source.kind === 'closing') parts.push('Cuota de cierre, justo antes del inicio');
+    else if (source.bookmakersCount > 1) parts.push(`Promedio de ${source.bookmakersCount} casas de apuestas`);
+    else parts.push('Última captura antes del inicio');
+    if (source.margin != null) parts.push(`margen de la casa retirado: ${(source.margin * 100).toFixed(1)} %`);
+    return {
+      text: marketSourceText(source, this.now() || Date.now()),
+      capturedAt: source.kind === 'snapshot' ? source.capturedAt : null,
+      detail: parts.join(' · '),
+    };
+  });
+
   protected readonly hasIntervals = computed(() => !!this.analysis()?.intervals?.length && this.modelOk());
 
   /** Motivo en lenguaje claro si el modelo no predijo este partido. */
@@ -61,6 +121,7 @@ export class AnalysisPanelComponent {
       ...p,
       label: outcomeLongLabel(p.outcome, ev),
       ci: intervals.find((i) => i.outcome === p.outcome) ?? null,
+      result: p.outcome === this.result(),
     }));
   });
 

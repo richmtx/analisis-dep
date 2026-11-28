@@ -1,0 +1,105 @@
+@let s = summary();
+<section class="surface summary" aria-labelledby="journal-summary-title">
+  <header class="summary-head">
+    <h2 id="journal-summary-title">Resumen</h2>
+    <p class="scope">{{ scope() }}</p>
+  </header>
+
+  <dl class="counts">
+    <div class="count">
+      <dt>Pronosticados</dt>
+      <dd class="mono">{{ s.forecasts }}</dd>
+    </div>
+    <div class="count">
+      <dt>Terminados</dt>
+      <dd class="mono">{{ s.finished }}</dd>
+    </div>
+    <div class="count">
+      <dt>Pendientes</dt>
+      <dd class="mono">{{ s.pending }}</dd>
+    </div>
+    @if (s.excluded) {
+      <div class="count">
+        <dt>Sin evaluar</dt>
+        <dd class="mono">{{ s.excluded }}</dd>
+        <dd class="count-note">Suspendidos, cancelados o adjudicados</dd>
+      </div>
+    }
+  </dl>
+
+  @if (s.warning) {
+    <div class="warning" role="note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3 2.5 20h19L12 3Z" /><path d="M12 10v4M12 17v.01" />
+      </svg>
+      <div>
+        <p class="warning-title">Con pocos partidos estos números todavía no son concluyentes.</p>
+        <p class="warning-text">
+          Hay <span class="mono">{{ s.finished }}</span> {{ s.finished === 1 ? 'partido terminado' : 'partidos terminados' }}
+          con pronóstico previo; hacen falta al menos <span class="mono">100</span> para sacar conclusiones.
+        </p>
+      </div>
+    </div>
+  }
+
+  @if (s.finished === 0) {
+    <div class="empty-metrics">
+      <svg class="state-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6" />
+      </svg>
+      <p class="state-title">Todavía no hay pronósticos terminados {{ where() }}</p>
+      <p class="state-text">Las métricas aparecen cuando terminan los partidos pronosticados.</p>
+    </div>
+  } @else {
+    <div class="metrics-wrap">
+      <table class="metrics">
+        <caption class="visually-hidden">Modelo contra mercado en los partidos terminados</caption>
+        <thead>
+          <tr>
+            <th scope="col">Métrica</th>
+            <th scope="col"><i class="swatch swatch--model" aria-hidden="true"></i> Modelo</th>
+            <th scope="col"><i class="swatch swatch--market" aria-hidden="true"></i> Mercado</th>
+            <th scope="col">Diferencia <span class="th-note">modelo − mercado</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of metricRows(); track row.name) {
+            <tr>
+              <th scope="row">{{ row.name }} <span class="th-note">{{ row.direction }}</span></th>
+              <td class="mono">{{ row.model }}</td>
+              <td class="mono">{{ row.market }}</td>
+              <td>
+                <span class="mono">{{ row.diff }}</span>
+                @if (row.verdict) { <span class="verdict">{{ row.verdict }}</span> }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="note">{{ comparisonNote() }}</p>
+  }
+
+  <div class="howto">
+    <h3 class="section-title">Cómo leer estas cifras</h3>
+    <dl>
+      <div>
+        <dt>Log loss</dt>
+        <dd>Mide qué tanta probabilidad se le dio a lo que pasó; castiga mucho fallar con mucha seguridad. Menor es mejor.</dd>
+      </div>
+      <div>
+        <dt>Brier</dt>
+        <dd>Distancia entre las probabilidades y el resultado, de 0 (perfecto) a 2. Menor es mejor.</dd>
+      </div>
+      <div>
+        <dt>Diferencia</dt>
+        <dd>Modelo menos mercado. En log loss y Brier, un número negativo favorece al modelo; en acierto del favorito, uno positivo.</dd>
+      </div>
+      <div>
+        <dt>Acierto del favorito</dt>
+        <dd>Porcentaje de partidos en que pasó el resultado con mayor probabilidad.</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+

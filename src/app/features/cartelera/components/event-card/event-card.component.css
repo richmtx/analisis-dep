@@ -157,9 +157,15 @@
 .outcomes {
   grid-area: outcomes;
   display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+  min-width: 0;
+}
+
+.bars {
+  display: grid;
   grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
   gap: var(--space-3) var(--space-4);
-  margin-top: var(--space-3);
 }
 
 @media (min-width: 640px) {
@@ -176,3 +182,38 @@
   .time { align-self: start; padding-top: 2px; }
   .edge { max-width: 300px; }
 }
+
+/* ---------- Estado del partido ---------- */
+.match-score { margin: 0 0.35em; }
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-2);
+  row-gap: 2px;
+}
+
+/* El chip vacío (por jugar sin pronóstico guardado) no deja hueco. */
+.status:empty { display: none; }
+
+/* Aplazado, suspendido, cancelado o adjudicado: la tarjeta se atenúa un poco (además del texto). */
+.card.is-off { background: var(--color-surface-muted); }
+.card.is-off .teams { color: var(--color-text-muted); }
+
+.caption,
+.source {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.caption { font-weight: 600; }
+
+/* Título y marca de origen de las probabilidades de un partido ya empezado. */
+.origin {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2);
+  margin-bottom: calc(-1 * var(--space-1));
+}
+
+.source { display: flex; align-items: center; gap: 6px; margin-top: calc(-1 * var(--space-2)); }
+.source .swatch { width: 12px; }

@@ -107,3 +107,12 @@
 .sk-box { animation: pulse 1.4s ease-in-out infinite; }
 @keyframes pulse { 50% { opacity: 0.45; } }
 @media (prefers-reduced-motion: reduce) { .bone, .sk-box { animation: none; } }
+
+/* ---------- Estado, marcador y origen del mercado ---------- */
+.match-score { margin: 0 0.25em; font-weight: inherit; }
+
+.status-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); font-size: var(--text-xs); }
+
+.source { display: flex; align-items: baseline; gap: var(--space-2); font-size: var(--text-xs); line-height: 1.5; }
+.source .swatch { width: 12px; transform: translateY(-2px); }
+.source strong { font-weight: 600; }

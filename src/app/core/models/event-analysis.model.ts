@@ -1,6 +1,6 @@
 import { TeamForm } from './form-result.model';
 import { KeyFactor } from './key-factor.model';
-import { ConfidenceInterval, ModelIssue } from './outcome.model';
+import { ConfidenceInterval, MarketSource, ModelIssue } from './outcome.model';
 import { ScoreProbability } from './score-probability.model';
 
 /** Goles esperados de cada equipo. */
@@ -52,6 +52,8 @@ export interface EventAnalysis {
   absences: Absence[] | null;
   /** 'indoor' en estadios techados; null = no hay fuente de datos ("Sin datos"). */
   weather: Weather | 'indoor' | null;
+  /** Origen del mercado; null si no hay mercado. Puede faltar en datos simulados. */
+  marketSource?: MarketSource | null;
   /** Probabilidades del modelo Elo (secundario). null si no hay predicción. */
   elo: EloProbabilities | null;
   /** null si el backend no informa la versión del modelo. */

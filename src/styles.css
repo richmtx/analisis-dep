@@ -43,6 +43,10 @@
 
   --color-focus: #1d4ed8;
 
+  /* Partido en juego (siempre acompañado del texto "En juego"). */
+  --color-live: #b42318;
+  --color-live-soft: #fdeceb;
+
   /* Tipografía */
   --font-ui: 'Inter Tight', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
@@ -196,6 +200,23 @@ button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation
 }
 .icon-btn:hover { background: var(--color-surface-muted); border-color: var(--color-border-strong); }
 .icon-btn svg { width: 20px; height: 20px; }
+
+/* Marcador junto a los equipos ("3–1"). */
+.match-score {
+  display: inline-block; padding: 0 0.4em;
+  border-radius: var(--radius-xs); background: var(--color-surface-muted); font-weight: 700;
+}
+
+/* Estados vacíos y de error (icono, título, texto y acción). */
+.state {
+  display: grid; justify-items: center; gap: var(--space-2);
+  padding: var(--space-8) var(--space-5); text-align: center;
+}
+.state-icon { width: 32px; height: 32px; color: var(--color-text-muted); margin-bottom: var(--space-1); }
+.state-icon--error { color: var(--color-loss-text); }
+.state-title { font-weight: 600; }
+.state-text { max-width: 48ch; font-size: var(--text-sm); color: var(--color-text-muted); }
+.state .btn { margin-top: var(--space-2); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

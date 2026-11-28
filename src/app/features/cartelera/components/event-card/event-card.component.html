@@ -1,5 +1,6 @@
 @let ev = event();
-<article class="card" [class.is-selected]="selected()">
+@let sc = score();
+<article class="card" [class.is-selected]="selected()" [class.is-off]="off()">
   <time class="time mono" [attr.datetime]="ev.startTime">{{ ev.startTime | mxTime }}</time>
 
   <h3 class="teams">
@@ -9,17 +10,30 @@
       [attr.aria-pressed]="selected()"
       (click)="eventSelect.emit(ev.id)"
     >
-      {{ ev.home.name }} <span class="vs">vs</span> {{ ev.away.name }}
+      @if (sc) {
+        {{ ev.home.name }}
+        <span class="match-score mono" aria-hidden="true">{{ sc.text }}</span>
+        <span class="visually-hidden">{{ sc.home }} a {{ sc.away }}</span>
+        {{ ev.away.name }}
+      } @else {
+        {{ ev.home.name }} <span class="vs">vs</span> {{ ev.away.name }}
+      }
     </button>
   </h3>
 
   <p class="meta">
+    <app-match-status class="status" [status]="ev.status" [saved]="ev.hasPreMatchPrediction" />
+    @if (sc?.note; as note) {
+      <span class="mono">{{ note }}</span><span aria-hidden="true"> · </span>
+    }
     <!-- Sin superficie solo se muestra el estadio; el panel de análisis sí indica "Sin datos". -->
-    {{ ev.venue ?? 'Estadio: Sin datos' }}@if (ev.surface) { · {{ ev.surface }}}
+    <span>{{ ev.venue ?? 'Estadio: Sin datos' }}@if (ev.surface) { · {{ ev.surface }}}</span>
   </p>
 
   <div class="edge">
-    @if (!modelOk()) {
+    @if (off()) {
+      <!-- Sin pronóstico que comparar: el estado ya se muestra en texto. -->
+    } @else if (!modelOk()) {
       <span class="pill">Sin predicción</span>
     } @else if (!marketOk()) {
       <span class="pill">Sin cuota de mercado</span>
@@ -46,10 +60,21 @@
     <p class="issue">{{ reason }}</p>
   }
 
-  @if (modelOk() || marketOk()) {
+  @if (showBars()) {
     <div class="outcomes">
-      @for (o of outcomes(); track o.outcome) {
-        <app-probability-bar [label]="o.label" [model]="o.model" [market]="o.market" />
+      @if (origin(); as o) {
+        <div class="origin">
+          <p class="caption">{{ o.title }}</p>
+          <app-forecast-origin [kind]="o.kind" />
+        </div>
+      }
+      <div class="bars">
+        @for (o of outcomes(); track o.outcome) {
+          <app-probability-bar [label]="o.label" [model]="o.model" [market]="o.market" [result]="o.result" />
+        }
+      </div>
+      @if (marketText(); as text) {
+        <p class="source"><i class="swatch swatch--market" aria-hidden="true"></i>{{ text }}</p>
       }
     </div>
   }

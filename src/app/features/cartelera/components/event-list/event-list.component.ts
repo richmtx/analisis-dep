@@ -45,7 +45,7 @@ import { EventCardComponent } from '../event-card/event-card.component';
         <ul class="list" role="list">
           @for (ev of b.events; track ev.id) {
             <li>
-              <app-event-card [event]="ev" [selected]="ev.id === selectedId()" (eventSelect)="eventSelect.emit($event)" />
+              <app-event-card [event]="ev" [selected]="ev.id === selectedId()" [now]="now()" (eventSelect)="eventSelect.emit($event)" />
             </li>
           }
         </ul>
@@ -74,6 +74,7 @@ import { EventCardComponent } from '../event-card/event-card.component';
             <span class="sk-meta sk-line"><span class="bone" style="width: 9em"></span></span>
             <span class="sk-edge"><span class="bone sk-pill"></span><span class="bone sk-help"></span></span>
             <span class="sk-outcomes">
+              <span class="sk-bars">
               @for (o of outcomes; track o) {
                 <span class="sk-outcome">
                   <span class="sk-line sk-label"><span class="bone" style="width: 60%"></span></span>
@@ -81,6 +82,8 @@ import { EventCardComponent } from '../event-card/event-card.component';
                   <span class="sk-track sk-track--market"></span>
                 </span>
               }
+              </span>
+              <span class="sk-line sk-source"><span class="bone" style="width: 15em"></span></span>
             </span>
           </li>
         }
@@ -142,14 +145,13 @@ import { EventCardComponent } from '../event-card/event-card.component';
     .sk-pill { width: 15em; max-width: 40vw; height: calc(var(--text-xs) * 1.5 + 8px); }
     /* Botón de ayuda (32 px con −6 px de margen arriba y abajo). */
     .sk-help { width: 20px; height: 20px; }
-    .sk-outcomes {
-      grid-area: outcomes;
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
-      gap: var(--space-3) var(--space-4); margin-top: var(--space-3);
-    }
+    .sk-outcomes { grid-area: outcomes; display: grid; gap: var(--space-3); margin-top: var(--space-3); }
+    .sk-bars { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: var(--space-3) var(--space-4); }
     .sk-outcome { display: grid; gap: 4px; font-size: var(--text-sm); }
     /* En tarjetas angostas las etiquetas ("Gana MUN", "Empate") ocupan dos líneas. */
     .sk-label { min-height: 3em; }
+    /* Línea "Mercado: Pinnacle · capturado hace…" bajo las barras. */
+    .sk-source { font-size: var(--text-xs); margin-top: calc(-1 * var(--space-2)); }
     .sk-track { display: block; border-radius: var(--radius-pill); background: var(--color-track); }
     .sk-track--model { height: var(--bar-model); }
     .sk-track--market { height: var(--bar-market); }
@@ -178,6 +180,8 @@ export class EventListComponent {
   readonly selectedId = input<string | null>(null);
   /** "actualizado hace 5 min", "actualizado el 2 nov 2026"… */
   readonly updatedText = input('');
+  /** Instante de referencia para "capturado hace…". */
+  readonly now = input(0);
   readonly eventSelect = output<string>();
   readonly retry = output<void>();
 

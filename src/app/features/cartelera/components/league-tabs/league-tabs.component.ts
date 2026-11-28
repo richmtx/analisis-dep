@@ -2,6 +2,7 @@ import {
   afterRenderEffect,
   ChangeDetectionStrategy,
   Component,
+  computed,
   ElementRef,
   input,
   output,
@@ -28,6 +29,25 @@ import { League } from '../../../../core/models';
     <div #scroller class="scroller">
       <div class="tablist" role="tablist" aria-label="Liga" (keydown)="onKeydown($event)">
         @if (list?.length) {
+          @if (allLabel(); as label) {
+            <button
+              type="button"
+              class="tab"
+              role="tab"
+              [id]="tabId(null)"
+              [attr.aria-selected]="activeId() === null"
+              [attr.aria-controls]="controls()"
+              [attr.tabindex]="focusIndex() === 0 ? 0 : -1"
+              [class.is-active]="activeId() === null"
+              (focus)="focusIndex.set(0)"
+              (click)="chooseId(null)"
+            >
+              <span class="text">
+                <span class="name" [attr.data-text]="label">{{ label }}</span>
+                <span class="country">{{ list!.length }} ligas</span>
+              </span>
+            </button>
+          }
           @for (league of list; track league.apiFootballId; let i = $index) {
             <button
               type="button"
@@ -36,10 +56,10 @@ import { League } from '../../../../core/models';
               [id]="tabId(league.apiFootballId)"
               [attr.aria-selected]="league.apiFootballId === activeId()"
               [attr.aria-controls]="controls()"
-              [attr.tabindex]="i === focusIndex() ? 0 : -1"
+              [attr.tabindex]="i + offset() === focusIndex() ? 0 : -1"
               [class.is-active]="league.apiFootballId === activeId()"
-              (focus)="focusIndex.set(i)"
-              (click)="choose(league)"
+              (focus)="focusIndex.set(i + offset())"
+              (click)="chooseId(league.apiFootballId)"
             >
               @if (league.logo) {
                 <img class="logo" [src]="league.logo" alt="" width="20" height="20" loading="lazy" />
@@ -51,7 +71,7 @@ import { League } from '../../../../core/models';
             </button>
           }
         } @else if (loading()) {
-          @for (i of skeleton; track i) {
+          @for (i of skeleton(); track i) {
             <!-- Misma estructura de texto que una pestaña real: mide exactamente lo mismo. -->
             <span class="tab tab--skeleton" aria-hidden="true">
               <span class="text">
@@ -153,16 +173,22 @@ import { League } from '../../../../core/models';
 export class LeagueTabsComponent {
   /** Ligas en el orden que entrega GET /api/leagues; null mientras cargan. */
   readonly leagues = input.required<League[] | null>();
-  readonly activeId = input.required<number>();
+  /** Liga activa; null = la pestaña "Todas" (solo si hay allLabel). */
+  readonly activeId = input.required<number | null>();
+  /** Si se indica, agrega al inicio una pestaña con este texto para todas las ligas. */
+  readonly allLabel = input<string | null>(null);
   /** true mientras se carga el catálogo: muestra pestañas de carga. */
   readonly loading = input(false);
   /** Id del panel que controlan las pestañas (la lista de partidos). */
   readonly controls = input<string | null>(null);
-  readonly leagueChange = output<number>();
+  /** Liga elegida; null = "Todas". */
+  readonly leagueChange = output<number | null>();
 
   /** Pestaña que recibe el foco con Tab (tabindex itinerante). */
   protected readonly focusIndex = signal(0);
-  protected readonly skeleton = [1, 2, 3, 4, 5, 6];
+  /** Posición de la primera liga (1 si existe la pestaña "Todas"). */
+  protected readonly offset = computed(() => (this.allLabel() ? 1 : 0));
+  protected readonly skeleton = computed(() => Array.from({ length: 6 + this.offset() }, (_, i) => i));
 
   private readonly scroller = viewChild.required<ElementRef<HTMLElement>>('scroller');
 
@@ -170,8 +196,18 @@ export class LeagueTabsComponent {
     // Al cargar o cambiar de liga: la pestaña activa recibe el tabindex y queda a la vista.
     afterRenderEffect(() => {
       const leagues = this.leagues() ?? [];
-      const index = leagues.findIndex((l) => l.apiFootballId === this.activeId());
-      if (index < 0) return;
+      const active = this.activeId();
+      const offset = this.offset();
+      if (!leagues.length) return;
+      let index: number;
+      if (active === null) {
+        if (!offset) return;
+        index = 0;
+      } else {
+        const found = leagues.findIndex((l) => l.apiFootballId === active);
+        if (found < 0) return;
+        index = found + offset;
+      }
       untracked(() => {
         this.focusIndex.set(index);
         this.revealTab(index);
@@ -179,16 +215,16 @@ export class LeagueTabsComponent {
     });
   }
 
-  protected tabId(leagueId: number): string {
-    return `league-tab-${leagueId}`;
+  protected tabId(leagueId: number | null): string {
+    return `league-tab-${leagueId ?? 'all'}`;
   }
 
-  protected choose(league: League): void {
-    if (league.apiFootballId !== this.activeId()) this.leagueChange.emit(league.apiFootballId);
+  protected chooseId(leagueId: number | null): void {
+    if (leagueId !== this.activeId()) this.leagueChange.emit(leagueId);
   }
 
   protected onKeydown(event: KeyboardEvent): void {
-    const count = this.leagues()?.length ?? 0;
+    const count = (this.leagues()?.length ?? 0) + (this.leagues()?.length ? this.offset() : 0);
     if (!count) return;
     let target: number;
     switch (event.key) {

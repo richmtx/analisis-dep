@@ -2,10 +2,18 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { DailyBoard, EventAnalysis, FixtureSummary, League } from '../models';
+import { DailyBoard, EventAnalysis, JournalPage, League, SeasonView } from '../models';
+
+/** Filtros de la bitácora: null = todas las ligas o todas las temporadas. */
+export interface JournalQuery {
+  league: number | null;
+  season: number | null;
+  page: number;
+  pageSize: number;
+}
 
 /**
- * Fuente de datos de la cartelera: backend analisis-dep-api.
+ * Fuente de datos: backend analisis-dep-api.
  * En pruebas se reemplaza con `provideMockEvents()` (core/mocks).
  */
 @Injectable({ providedIn: 'root' })
@@ -13,15 +21,14 @@ export class EventsService {
   private readonly http = inject(HttpClient);
   private readonly baseUrl = environment.apiUrl;
 
-  /** Catálogo de ligas con datos. */
+  /** Catálogo de ligas con su temporada actual y su próximo día con partidos. */
   getLeagues(): Observable<League[]> {
     return this.http.get<League[]>(`${this.baseUrl}/leagues`);
   }
 
-  /** Calendario de una liga en una temporada: de aquí salen los días con partidos. */
-  getFixtures(leagueId: number, season: number): Observable<FixtureSummary[]> {
-    const params = new HttpParams().set('league', leagueId).set('season', season);
-    return this.http.get<FixtureSummary[]>(`${this.baseUrl}/fixtures`, { params });
+  /** Temporadas guardadas de una liga, con sus días con partidos. */
+  getSeasons(leagueId: number): Observable<SeasonView[]> {
+    return this.http.get<SeasonView[]>(`${this.baseUrl}/leagues/${leagueId}/seasons`);
   }
 
   /** Cartelera de una liga en un día (YYYY-MM-DD en hora de México). */
@@ -32,5 +39,13 @@ export class EventsService {
 
   getAnalysis(eventId: string): Observable<EventAnalysis> {
     return this.http.get<EventAnalysis>(`${this.baseUrl}/fixtures/${encodeURIComponent(eventId)}/analysis`);
+  }
+
+  /** Bitácora de pronósticos previos, del partido más reciente al más antiguo. */
+  getJournal(query: JournalQuery): Observable<JournalPage> {
+    let params = new HttpParams().set('page', query.page).set('pageSize', query.pageSize);
+    if (query.league != null) params = params.set('league', query.league);
+    if (query.season != null) params = params.set('season', query.season);
+    return this.http.get<JournalPage>(`${this.baseUrl}/journal`, { params });
   }
 }

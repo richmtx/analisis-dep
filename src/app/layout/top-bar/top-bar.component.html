@@ -24,6 +24,8 @@
       </ul>
     </nav>
 
-    <app-date-selector class="date" />
+    @if (showDate()) {
+      <app-date-selector class="date" />
+    }
   </div>
 </header>

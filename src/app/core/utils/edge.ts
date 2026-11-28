@@ -4,7 +4,7 @@ import { ModelIssue, OutcomeKey, OutcomeProbability, SportEvent } from '../model
 export const SIMILAR_THRESHOLD = 2;
 
 /**
- * Texto de ayuda de la etiqueta de diferencia. El mercado (Pinnacle al cierre) predice
+ * Texto de ayuda de la etiqueta de diferencia. El mercado (sin margen) suele predecir
  * mejor que el modelo, así que una diferencia es un desacuerdo, no una oportunidad.
  */
 export const EDGE_HELP =

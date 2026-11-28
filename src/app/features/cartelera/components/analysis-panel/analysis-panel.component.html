@@ -5,7 +5,19 @@
   <div class="panel surface" [attr.aria-busy]="loading()">
     <header class="head">
       <p class="section-title">Análisis del partido</p>
-      <h2 class="title">{{ ev.home.name }} <span class="vs">vs</span> {{ ev.away.name }}</h2>
+      <h2 class="title">
+        @if (score(); as sc) {
+          {{ ev.home.name }} <span class="match-score mono" aria-hidden="true">{{ sc.text }}</span><span class="visually-hidden">{{ sc.home }} a {{ sc.away }}</span> {{ ev.away.name }}
+        } @else {
+          {{ ev.home.name }} <span class="vs">vs</span> {{ ev.away.name }}
+        }
+      </h2>
+      @if (ev.status.state !== 'scheduled' || ev.hasPreMatchPrediction) {
+        <p class="status-row">
+          <app-match-status [status]="ev.status" [saved]="ev.hasPreMatchPrediction" />
+          @if (score()?.note; as note) { <span class="mono muted">{{ note }}</span> }
+        </p>
+      }
       <p class="meta">
         <time class="mono" [attr.datetime]="ev.startTime">{{ ev.startTime | mxTime }}</time>
         <span class="muted">&nbsp;· hora de México</span>
@@ -14,7 +26,15 @@
     </header>
 
     <section class="block" aria-labelledby="ap-prob">
-      <h3 id="ap-prob" class="section-title">Probabilidad estimada</h3>
+      <h3 id="ap-prob" class="section-title">{{ origin()?.title ?? 'Probabilidad estimada' }}</h3>
+      @if (origin(); as o) {
+        @if (!off()) { <app-forecast-origin [kind]="o.kind" /> }
+      }
+      @if (off()) {
+        <p class="status-line">
+          <strong>{{ ev.status.label }}</strong><span class="muted"> · sin probabilidades que mostrar para este partido.</span>
+        </p>
+      } @else {
       @if (!modelOk()) {
         <p class="status-line">
           <strong>Sin predicción</strong>@if (issue(); as reason) {<span class="muted"> · {{ reason }}</span>}
@@ -32,11 +52,23 @@
               [market]="o.market"
               [ci]="o.ci"
               [ciLevel]="a?.confidenceLevel ?? 0.8"
+              [result]="o.result"
             />
           }
         </div>
       }
-      @if (elo(); as e) {
+      @if (market(); as m) {
+        <p class="source">
+          <i class="swatch swatch--market" aria-hidden="true"></i>
+          <span>
+            <strong>Mercado: {{ m.text }}</strong>
+            @if (m.capturedAt) { <span class="muted">· <time class="mono" [attr.datetime]="m.capturedAt">{{ m.capturedAt | mxDateTime }}</time></span> }
+            <br /><span class="muted">{{ m.detail }}</span>
+          </span>
+        </p>
+      }
+      }
+      @if (!off() && elo(); as e) {
         <p class="elo mono">
           <span aria-hidden="true">Elo: {{ e.home }} % · {{ e.draw }} % · {{ e.away }} %</span>
           <span class="visually-hidden">

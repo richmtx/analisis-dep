@@ -35,7 +35,7 @@ export class CarteleraPage {
   private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
 
   constructor() {
-    // URL → estado: ?liga=39&fecha=2025-05-25 (también al usar atrás/adelante del navegador).
+    // URL → estado: ?liga=39&fecha=2026-11-28 (también al usar atrás/adelante del navegador).
     // Se suscribe en el constructor para que el servidor ya pida los datos del primer render.
     this.route.queryParamMap
       .pipe(takeUntilDestroyed())
@@ -74,6 +74,10 @@ export class CarteleraPage {
     const board = this.store.board();
     return !board || board.events.length > 0;
   });
+
+  protected onLeague(leagueId: number | null): void {
+    if (leagueId != null) this.store.setLeague(leagueId);
+  }
 
   protected onSelect(eventId: string): void {
     this.store.selectEvent(eventId);

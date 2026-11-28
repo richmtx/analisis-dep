@@ -1,7 +1,10 @@
 import { EventAnalysis, SportEvent } from '../models';
 
 /** Evento simulado: la hora (en hora de México) se combina con la fecha pedida en el servicio. */
-export type MockEvent = Omit<SportEvent, 'startTime' | 'modelError'> & { time: string };
+export type MockEvent = Omit<
+  SportEvent,
+  'startTime' | 'modelError' | 'marketSource' | 'status' | 'score' | 'hasPreMatchPrediction'
+> & { time: string };
 
 export interface MockBoard {
   competition: string;

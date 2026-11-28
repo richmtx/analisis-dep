@@ -42,9 +42,9 @@ export function isIsoDate(value: string | null | undefined): value is string {
   return addDays(value, 0) === value;
 }
 
-/** Días distintos (YYYY-MM-DD, hora de México) de una lista de instantes, en orden. */
-export function uniqueMexicoDates(instants: string[]): string[] {
-  return [...new Set(instants.map(toMexicoDate))].sort();
+/** Une listas de días YYYY-MM-DD sin repetidos y en orden ascendente. */
+export function mergeDays(lists: readonly (readonly string[])[]): string[] {
+  return [...new Set(lists.flat())].sort();
 }
 
 /**
@@ -76,16 +76,63 @@ export function toShortMexicoDate(value: Date | string): string {
 }
 
 /**
- * Antigüedad legible de una actualización: "actualizado hace 5 min", "hace 3 h", "hace 2 días";
- * a partir de 30 días, la fecha: "actualizado el 2 nov 2026".
+ * Antigüedad legible: "hace un momento", "hace 5 min", "hace 3 h", "hace 2 días";
+ * a partir de 30 días, la fecha: "el 2 nov 2026".
  */
-export function updatedAgoText(updatedAt: string, now: number): string {
-  const minutes = Math.max(0, Math.floor((now - Date.parse(updatedAt)) / 60_000));
-  if (minutes < 1) return 'actualizado hace un momento';
-  if (minutes < 60) return `actualizado hace ${minutes} min`;
+export function agoText(instant: string, now: number): string {
+  const minutes = Math.max(0, Math.floor((now - Date.parse(instant)) / 60_000));
+  if (minutes < 1) return 'hace un momento';
+  if (minutes < 60) return `hace ${minutes} min`;
   const hours = Math.floor(minutes / 60);
-  if (hours < 24) return `actualizado hace ${hours} h`;
+  if (hours < 24) return `hace ${hours} h`;
   const days = Math.floor(hours / 24);
-  if (days < 30) return `actualizado hace ${days} ${days === 1 ? 'día' : 'días'}`;
-  return `actualizado el ${toShortMexicoDate(updatedAt)}`;
+  if (days < 30) return `hace ${days} ${days === 1 ? 'día' : 'días'}`;
+  return `el ${toShortMexicoDate(instant)}`;
+}
+
+/** "actualizado hace 5 min", "actualizado el 2 nov 2026"… */
+export function updatedAgoText(updatedAt: string, now: number): string {
+  return `actualizado ${agoText(updatedAt, now)}`;
+}
+
+const dateTimeFormat = new Intl.DateTimeFormat('es-MX', {
+  timeZone: APP_TIME_ZONE,
+  weekday: 'short',
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+});
+
+/** "sáb 28 nov 2026" en hora de México (sin "de", puntos ni comas que agregan algunos motores). */
+export function toLongMexicoDate(value: Date | string): string {
+  const parts = dateTimeFormat.formatToParts(typeof value === 'string' ? new Date(value) : value);
+  const part = (type: Intl.DateTimeFormatPartTypes) =>
+    (parts.find((p) => p.type === type)?.value ?? '').replace(/[.,]/g, '');
+  return `${part('weekday')} ${part('day')} ${part('month')} ${part('year')}`;
+}
+
+/** "sáb 28 nov 2026 · 09:00" en hora de México. */
+export function toMexicoDateTime(value: Date | string): string {
+  return `${toLongMexicoDate(value)} · ${toMexicoTime(value)}`;
+}
+
+const compactFormat = new Intl.DateTimeFormat('es-MX', {
+  timeZone: APP_TIME_ZONE,
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+});
+
+/**
+ * Fecha y hora compactas en hora de México: "27 nov · 19:28"; con año solo si no es el
+ * año actual: "26 abr 2025 · 09:00".
+ */
+export function toCompactMexicoDateTime(value: Date | string, today = todayInMexico()): string {
+  const date = typeof value === 'string' ? new Date(value) : value;
+  const parts = compactFormat.formatToParts(date);
+  const part = (type: Intl.DateTimeFormatPartTypes) =>
+    (parts.find((p) => p.type === type)?.value ?? '').replace(/[.,]/g, '');
+  const year = part('year');
+  const day = `${part('day')} ${part('month')}${year === today.slice(0, 4) ? '' : ` ${year}`}`;
+  return `${day} · ${toMexicoTime(date)}`;
 }

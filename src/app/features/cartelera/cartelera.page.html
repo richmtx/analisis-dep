@@ -1,10 +1,22 @@
 <h1 class="visually-hidden">Cartelera del día</h1>
 
-<p class="historic">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5M12 7v5l3 2" />
-  </svg>
-  Datos históricos@if (store.seasonLabel(); as label) { · {{ label }}}
+<!-- La etiqueta siempre ocupa su lugar (aunque aún no se conozca la temporada): no mueve la página. -->
+@let badge = store.seasonBadge();
+<p class="season" [class.season--current]="badge?.current === true" aria-live="polite">
+  @if (badge?.current) {
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="3.5" y="5" width="17" height="15" rx="2" /><path d="M3.5 10h17M8 3v4M16 3v4" /><circle cx="12" cy="15" r="1.6" fill="currentColor" stroke="none" />
+    </svg>
+  } @else {
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5M12 7v5l3 2" />
+    </svg>
+  }
+  @if (badge) {
+    {{ badge.text }}
+  } @else {
+    <span class="season-bone" aria-hidden="true"></span><span class="visually-hidden">Cargando temporada…</span>
+  }
 </p>
 
 <div class="toolbar" [class.toolbar--single]="!showPanel()">
@@ -14,7 +26,7 @@
     [activeId]="store.leagueId()"
     [loading]="store.calendarLoading()"
     controls="league-panel"
-    (leagueChange)="store.setLeague($event)"
+    (leagueChange)="onLeague($event)"
   />
   <app-model-market-legend class="legend" />
 </div>
@@ -38,6 +50,7 @@
       [error]="store.boardError()"
       [selectedId]="store.selectedEventId()"
       [updatedText]="updatedText()"
+      [now]="store.boardReceivedAt()"
       (eventSelect)="onSelect($event)"
       (retry)="store.retryBoard()"
     />
@@ -53,6 +66,7 @@
         [analysis]="store.analysis()"
         [loading]="store.analysisLoading() || (store.boardLoading() && !stale())"
         [error]="store.analysisError()"
+        [now]="store.boardReceivedAt()"
         (retry)="store.retryAnalysis()"
       />
     </aside>

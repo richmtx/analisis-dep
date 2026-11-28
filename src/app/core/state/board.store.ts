@@ -1,21 +1,18 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { computed, inject, Injectable, signal } from '@angular/core';
-import { catchError, map, Observable, of, Subscription, switchMap, tap } from 'rxjs';
+import { catchError, map, of, Subscription, switchMap } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { DailyBoard, EventAnalysis, League } from '../models';
+import { DailyBoard, EventAnalysis, League, SeasonRef, SeasonView } from '../models';
 import { EventsService } from '../services/events.service';
-import { isIsoDate, nearestDate, uniqueMexicoDates } from '../utils/date';
+import { isIsoDate, mergeDays, nearestDate, todayInMexico } from '../utils/date';
+import { CatalogStore } from './catalog.store';
 
-/**
- * Ligas cuya temporada se nombra con un solo año (Apertura y Clausura: "Liga MX 2024").
- * Las demás usan el formato europeo ("Premier League 2024/25").
- */
-const SINGLE_YEAR_SEASON_CODES = new Set(['MX']);
-
-/** Nombre de la temporada: "2024" o "2024/25" según la liga. */
-export function seasonName(league: League, season: number): string {
-  if (SINGLE_YEAR_SEASON_CODES.has(league.code)) return String(season);
-  return `${season}/${String((season + 1) % 100).padStart(2, '0')}`;
+/** Etiqueta de temporada de la cartelera. */
+export interface SeasonBadge {
+  /** true = temporada actual; false = temporada pasada; null = la fecha cae entre temporadas. */
+  current: boolean | null;
+  /** "Temporada actual · Premier League 2026/27", "Datos históricos · Liga MX Apertura 2024"… */
+  text: string;
 }
 
 /**
@@ -30,26 +27,25 @@ export function seasonName(league: League, season: number): string {
 @Injectable({ providedIn: 'root' })
 export class BoardStore {
   private readonly api = inject(EventsService);
+  private readonly catalog = inject(CatalogStore);
   private selectionSub?: Subscription;
   private boardSub?: Subscription;
   private analysisSub?: Subscription;
-  /** Días con partidos por liga, para no volver a pedir el calendario. */
-  private readonly calendarCache = new Map<number, string[]>();
   /** Última selección pedida, para reintentarla si falló el catálogo o el calendario. */
-  private pending: { leagueId: number; date: string } | null = null;
+  private pending: { leagueId: number; date: string | null } | null = null;
 
-  readonly season = environment.season;
-
-  readonly leagues = signal<League[] | null>(null);
+  readonly leagues = this.catalog.leagues;
   readonly leagueId = signal(environment.defaultLeagueId);
-  /** Días (YYYY-MM-DD, hora de México) con partidos de la liga activa, en orden. */
-  readonly matchDays = signal<string[]>([]);
-  /** true mientras se cargan el catálogo de ligas o el calendario de la liga. */
+  /** Temporadas guardadas de la liga activa, de la más reciente a la más antigua. */
+  readonly seasons = signal<SeasonView[]>([]);
+  /** Días (YYYY-MM-DD, hora de México) con partidos de la liga activa en todas sus temporadas, en orden. */
+  readonly matchDays = computed(() => mergeDays(this.seasons().map((s) => s.matchDays)));
+  /** true mientras se cargan el catálogo de ligas o las temporadas de la liga. */
   readonly calendarLoading = signal(false);
   /** true cuando liga y fecha ya están resueltas (se pueden reflejar en la URL). */
   readonly ready = signal(false);
 
-  readonly date = signal(environment.defaultDate);
+  readonly date = signal(todayInMexico());
   readonly selectedEventId = signal<string | null>(null);
 
   readonly board = signal<DailyBoard | null>(null);
@@ -59,15 +55,32 @@ export class BoardStore {
   /** Mensaje para el usuario si falló la carga; null si no hay error. */
   readonly boardError = signal<string | null>(null);
   readonly analysisError = signal<string | null>(null);
-  /** Momento en que se recibió la cartelera, para calcular "actualizado hace…". */
+  /** Momento en que se recibió la cartelera: base de "actualizado hace…" y "capturado hace…". */
   readonly boardReceivedAt = signal(Date.now());
 
   readonly league = computed(() => this.leagues()?.find((l) => l.apiFootballId === this.leagueId()) ?? null);
 
-  /** "Premier League 2024/25" o "Liga MX 2024"; null mientras no se conoce la liga. */
-  readonly seasonLabel = computed(() => {
+  /**
+   * Temporada de la fecha activa. Con la cartelera de esa fecha ya cargada manda la del backend;
+   * mientras carga otra fecha se deduce de los días de cada temporada, así la etiqueta cambia al instante.
+   */
+  readonly season = computed<SeasonRef | null>(() => {
+    const date = this.date();
+    const board = this.board();
+    if (board && board.date === date && !this.boardLoading()) {
+      return board.season ? { ...board.season, isCurrent: board.season.isCurrent || board.isCurrentSeason } : null;
+    }
+    return seasonOfDate(this.seasons(), date);
+  });
+
+  /** "Temporada actual · Premier League 2026/27" o "Datos históricos · Premier League 2024/25". */
+  readonly seasonBadge = computed<SeasonBadge | null>(() => {
     const league = this.league();
-    return league ? `${league.name} ${seasonName(league, this.season)}` : null;
+    if (!league || !this.ready()) return null;
+    const season = this.season();
+    if (!season) return { current: null, text: `Entre temporadas · ${league.name}` };
+    const prefix = season.isCurrent ? 'Temporada actual' : 'Datos históricos';
+    return { current: season.isCurrent, text: `${prefix} · ${league.name} ${season.label}` };
   });
 
   /** Límites del selector de fecha: primer y último día con partidos de la liga. */
@@ -95,20 +108,21 @@ export class BoardStore {
   });
 
   /**
-   * Aplica los parámetros de la URL (?liga=39&fecha=2025-05-25). Un parámetro ausente
-   * o mal formado conserva el valor actual. No hace nada si ya coinciden.
+   * Aplica los parámetros de la URL (?liga=39&fecha=2026-11-28). Sin fecha (o mal formada)
+   * se abre el día de hoy si la liga juega, si no su próximo día con partidos.
+   * Una liga ausente o mal formada conserva la actual. No hace nada si ya coinciden.
    */
   applyRoute(liga: string | null, fecha: string | null): void {
     const leagueId = liga && /^\d+$/.test(liga) ? Number(liga) : this.leagueId();
-    const date = isIsoDate(fecha) ? fecha : this.date();
-    if (this.ready() && leagueId === this.leagueId() && date === this.date()) return;
+    const date = isIsoDate(fecha) ? fecha : null;
+    if (this.ready() && leagueId === this.leagueId() && (date === null || date === this.date())) return;
     this.select(leagueId, date);
   }
 
+  /** Cambia de liga: abre hoy si la liga juega, si no su próximo día con partidos. */
   setLeague(leagueId: number): void {
     if (leagueId === this.leagueId() && this.ready()) return;
-    // Conserva la fecha: si la nueva liga no juega ese día, select() salta al más cercano.
-    this.select(leagueId, this.date());
+    this.select(leagueId, null);
   }
 
   /** Salta al día con partidos anterior (-1) o siguiente (+1). */
@@ -118,8 +132,8 @@ export class BoardStore {
   }
 
   /**
-   * Cambia la fecha (YYYY-MM-DD) dentro de la temporada de la liga. Un día sin partidos
-   * elegido en el calendario se respeta (muestra el estado "sin partidos").
+   * Cambia la fecha (YYYY-MM-DD) dentro de las temporadas guardadas de la liga. Un día sin
+   * partidos elegido en el calendario se respeta (muestra el estado "sin partidos").
    */
   setDate(date: string): void {
     if (!this.ready() || !isIsoDate(date) || date < this.minDate() || date > this.maxDate()) return;
@@ -143,8 +157,11 @@ export class BoardStore {
     this.loadAnalysis();
   }
 
-  /** Resuelve liga y fecha (catálogo + calendario) y carga la cartelera. */
-  private select(leagueId: number, wantedDate: string): void {
+  /**
+   * Resuelve liga y fecha (catálogo + temporadas) y carga la cartelera.
+   * wantedDate null = día de apertura (hoy o el próximo con partidos).
+   */
+  private select(leagueId: number, wantedDate: string | null): void {
     this.selectionSub?.unsubscribe();
     this.boardSub?.unsubscribe();
     this.pending = { leagueId, date: wantedDate };
@@ -153,20 +170,24 @@ export class BoardStore {
     this.calendarLoading.set(true);
     this.boardError.set(null);
     this.boardLoading.set(true);
-    // Respuesta inmediata en el selector si la liga ya es conocida.
+    // Respuesta inmediata en las pestañas si la liga ya es conocida.
     if (this.leagues()?.some((l) => l.apiFootballId === leagueId)) this.leagueId.set(leagueId);
 
-    this.selectionSub = this.loadLeagues()
+    this.selectionSub = this.catalog
+      .loadLeagues()
       .pipe(
-        map((leagues) => resolveLeagueId(leagues, leagueId)),
-        switchMap((id) => this.loadMatchDays(id).pipe(map((days) => ({ id, days })))),
+        map((leagues) => resolveLeague(leagues, leagueId)),
+        switchMap((league) =>
+          this.catalog.loadSeasons(league.apiFootballId).pipe(map((seasons) => ({ league, seasons }))),
+        ),
       )
       .subscribe({
-        next: ({ id, days }) => {
+        next: ({ league, seasons }) => {
           this.pending = null;
-          this.leagueId.set(id);
-          this.matchDays.set(days);
-          this.date.set(nearestDate(days, wantedDate) ?? wantedDate);
+          this.leagueId.set(league.apiFootballId);
+          this.seasons.set(seasons);
+          const days = this.matchDays();
+          this.date.set(wantedDate ? (nearestDate(days, wantedDate) ?? wantedDate) : openingDay(days, league));
           this.calendarLoading.set(false);
           this.ready.set(true);
           this.loadBoard();
@@ -177,21 +198,6 @@ export class BoardStore {
           this.boardError.set(errorMessage(err, 'el calendario de la liga'));
         },
       });
-  }
-
-  private loadLeagues(): Observable<League[]> {
-    const cached = this.leagues();
-    if (cached) return of(cached);
-    return this.api.getLeagues().pipe(tap((leagues) => this.leagues.set(leagues)));
-  }
-
-  private loadMatchDays(leagueId: number): Observable<string[]> {
-    const cached = this.calendarCache.get(leagueId);
-    if (cached) return of(cached);
-    return this.api.getFixtures(leagueId, this.season).pipe(
-      map((fixtures) => uniqueMexicoDates(fixtures.map((f) => f.kickoffAt))),
-      tap((days) => this.calendarCache.set(leagueId, days)),
-    );
   }
 
   /**
@@ -269,14 +275,38 @@ export class BoardStore {
 }
 
 /** Liga pedida si existe en el catálogo; si no, la liga por defecto (o la primera). */
-function resolveLeagueId(leagues: League[], wanted: number): number {
-  if (leagues.some((l) => l.apiFootballId === wanted)) return wanted;
-  if (leagues.some((l) => l.apiFootballId === environment.defaultLeagueId)) return environment.defaultLeagueId;
-  return leagues[0]?.apiFootballId ?? environment.defaultLeagueId;
+function resolveLeague(leagues: League[], wanted: number): League {
+  const found =
+    leagues.find((l) => l.apiFootballId === wanted) ??
+    leagues.find((l) => l.apiFootballId === environment.defaultLeagueId) ??
+    leagues[0];
+  if (!found) throw new Error('El catálogo de ligas está vacío.');
+  return found;
+}
+
+/**
+ * Día con el que abre una liga: hoy si tiene partidos; si no, su próximo día con partidos
+ * (nextMatchDay del backend); si ya no le quedan partidos, el día guardado más cercano a hoy.
+ */
+export function openingDay(
+  days: readonly string[],
+  league: Pick<League, 'nextMatchDay'>,
+  today = todayInMexico(),
+): string {
+  if (days.includes(today)) return today;
+  const next = league.nextMatchDay?.date;
+  if (next && isIsoDate(next)) return next;
+  return days.find((d) => d > today) ?? nearestDate(days, today) ?? today;
+}
+
+/** Temporada cuyos días con partidos abarcan la fecha; null si cae entre temporadas. */
+function seasonOfDate(seasons: readonly SeasonView[], date: string): SeasonRef | null {
+  const season = seasons.find((s) => s.matchDays.length > 0 && s.matchDays[0] <= date && date <= s.matchDays.at(-1)!);
+  return season ? { year: season.year, label: season.label, isCurrent: season.isCurrent } : null;
 }
 
 /** Traduce un error HTTP a un mensaje claro. status 0 = el backend no respondió. */
-function errorMessage(err: unknown, what: string): string {
+export function errorMessage(err: unknown, what: string): string {
   if (err instanceof HttpErrorResponse) {
     if (err.status === 0) return 'No hay conexión con el servidor de datos. Revisa que el backend esté en marcha.';
     if (err.status === 404) return `No se encontró ${what} solicitado.`;

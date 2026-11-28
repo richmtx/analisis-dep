@@ -12,7 +12,15 @@ import { PctPipe } from '../../pipes/pct.pipe';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="row" aria-hidden="true">
-      <span class="label">{{ label() }}</span>
+      <span class="label">
+        {{ label() }}
+        @if (result()) {
+          <span class="result">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+            Resultado
+          </span>
+        }
+      </span>
       <span class="values mono">
         @if (model() != null) {
           <span class="v v--model"><i class="swatch swatch--model"></i>{{ model() | pct }}</span>
@@ -44,6 +52,14 @@ import { PctPipe } from '../../pipes/pct.pipe';
     :host { display: grid; gap: 4px; min-width: 0; }
     .row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
     .label { font-size: var(--text-sm); font-weight: 500; min-width: 0; overflow-wrap: anywhere; }
+    /* Lo que pasó en el partido: texto e icono, no solo color. */
+    .result {
+      display: inline-flex; align-items: center; gap: 3px; margin-left: 4px;
+      padding: 0 6px; border-radius: var(--radius-pill);
+      background: var(--color-text); color: var(--color-surface);
+      font-size: 0.6875rem; font-weight: 600; line-height: 1.6; white-space: nowrap; vertical-align: 1px;
+    }
+    .result svg { width: 10px; height: 10px; }
     .values { display: inline-flex; gap: 10px; font-size: var(--text-sm); white-space: nowrap; }
     .v { display: inline-flex; align-items: center; gap: 4px; }
     .v--model { color: var(--color-model-strong); font-weight: 600; }
@@ -71,6 +87,8 @@ export class ProbabilityBarComponent {
   /** Intervalo de confianza opcional del modelo. */
   readonly ci = input<{ low: number; high: number } | null>(null);
   readonly ciLevel = input(0.8);
+  /** true si este fue el resultado del partido (al minuto 90). */
+  readonly result = input(false);
 
   protected readonly modelWidth = computed(() => clamp(this.model() ?? 0) * 100);
   protected readonly marketWidth = computed(() => clamp(this.market() ?? 0) * 100);
@@ -97,7 +115,8 @@ export class ProbabilityBarComponent {
       market != null ? `mercado ${pct(market)} %` : 'sin cuota de mercado',
     ].join(', ');
     const ci = this.interval() ? this.ci() : null;
-    return ci ? `${base}, intervalo de confianza del modelo entre ${pct(ci.low)} y ${pct(ci.high)} %` : base;
+    const text = ci ? `${base}, intervalo de confianza del modelo entre ${pct(ci.low)} y ${pct(ci.high)} %` : base;
+    return this.result() ? `${text}. Fue el resultado del partido` : text;
   });
 }
 

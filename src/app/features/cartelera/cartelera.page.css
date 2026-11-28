@@ -1,12 +1,14 @@
 :host { display: block; }
 
-.historic {
+.season {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
+  min-height: 30px;
   margin-bottom: var(--space-3);
   padding: 4px 12px;
-  /* Neutra a propósito: el ámbar ya significa "mercado". */
+  /* Neutra a propósito: el ámbar ya significa "mercado". La temporada actual se distingue
+     por el icono, el texto y un borde de acento, no solo por el color. */
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-pill);
   background: var(--color-surface);
@@ -15,7 +17,15 @@
   font-weight: 600;
 }
 
-.historic svg { flex: none; width: 16px; height: 16px; }
+.season--current { border-color: var(--color-accent); }
+.season--current svg { color: var(--color-accent); }
+
+.season svg { flex: none; width: 16px; height: 16px; }
+
+.season-bone {
+  display: inline-block; width: 16em; height: 0.8em;
+  border-radius: var(--radius-pill); background: var(--color-track);
+}
 
 /* La barra usa las mismas columnas que .layout: las pestañas miden exactamente lo que la
    columna de partidos y la leyenda queda sobre el panel de análisis. */
