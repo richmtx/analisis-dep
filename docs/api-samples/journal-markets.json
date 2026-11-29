@@ -1,0 +1,2140 @@
+{
+  "filters": {
+    "league": null,
+    "season": null,
+    "market": null,
+    "group": "upcoming"
+  },
+  "page": 1,
+  "pageSize": 2,
+  "total": 6,
+  "totalPages": 3,
+  "items": [
+    {
+      "fixtureId": "6951",
+      "kickoffAt": "2026-11-30T01:07:00.000Z",
+      "league": {
+        "id": 262,
+        "name": "Liga MX"
+      },
+      "season": {
+        "year": 2026,
+        "label": "Apertura 2026"
+      },
+      "round": "Cuartos de final",
+      "home": {
+        "id": "9",
+        "name": "Guadalajara Chivas",
+        "shortName": "GDL"
+      },
+      "away": {
+        "id": "17",
+        "name": "CF Pachuca",
+        "shortName": "PAC"
+      },
+      "status": {
+        "code": "NS",
+        "state": "scheduled",
+        "label": "Por jugar"
+      },
+      "score": null,
+      "group": "upcoming",
+      "counts": {
+        "markets": 28,
+        "graded": 0,
+        "pending": 28,
+        "favoriteHits": 0
+      },
+      "markets": [
+        {
+          "market": "match_result",
+          "label": "Resultado del partido (1X2)",
+          "line": "",
+          "modelVersion": "elo-k15-ha20-reg0.25_dc-xi0.002-l2_10_t2023",
+          "capturedAt": "2026-11-28T00:53:51.563Z",
+          "earlierCaptures": 0,
+          "expected": null,
+          "status": "pending",
+          "pendingReason": "upcoming",
+          "pendingMessage": "El partido no ha empezado.",
+          "actual": null,
+          "favoriteSide": "home",
+          "favoriteHit": null,
+          "sides": [
+            {
+              "side": "home",
+              "label": "Local",
+              "probability": 0.4605720886445318,
+              "isFavorite": true,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "draw",
+              "label": "Empate",
+              "probability": 0.2758451561495192,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "away",
+              "label": "Visitante",
+              "probability": 0.2635827552059492,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            }
+          ]
+        },
+        {
+          "market": "goals_total",
+          "label": "Goles totales",
+          "line": "0.5",
+          "modelVersion": "elo-k15-ha20-reg0.25_dc-xi0.002-l2_10_t2023",
+          "capturedAt": "2026-11-29T23:04:30.242Z",
+          "earlierCaptures": 0,
+          "expected": 2.49954986994344,
+          "status": "pending",
+          "pendingReason": "upcoming",
+          "pendingMessage": "El partido no ha empezado.",
+          "actual": null,
+          "favoriteSide": "over",
+          "favoriteHit": null,
+          "sides": [
+            {
+              "side": "over",
+              "label": "Más de 0.5",
+              "probability": 0.9113544926504342,
+              "isFavorite": true,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "under",
+              "label": "Menos de 0.5",
+              "probability": 0.08864550734956578,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            }
+          ]
+        },
+        {
+          "market": "goals_total",
+          "label": "Goles totales",
+          "line": "1.5",
+          "modelVersion": "elo-k15-ha20-reg0.25_dc-xi0.002-l2_10_t2023",
+          "capturedAt": "2026-11-29T23:04:30.242Z",
+          "earlierCaptures": 0,
+          "expected": 2.49954986994344,
+          "status": "pending",
+          "pendingReason": "upcoming",
+          "pendingMessage": "El partido no ha empezado.",
+          "actual": null,
+          "favoriteSide": "over",
+          "favoriteHit": null,
+          "sides": [
+            {
+              "side": "over",
+              "label": "Más de 1.5",
+              "probability": 0.7191335127573699,
+              "isFavorite": true,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "under",
+              "label": "Menos de 1.5",
+              "probability": 0.2808664872426301,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            }
+          ]
+        },
+        {
+          "market": "goals_total",
+          "label": "Goles totales",
+          "line": "2.5",
+          "modelVersion": "elo-k15-ha20-reg0.25_dc-xi0.002-l2_10_t2023",
+          "capturedAt": "2026-11-29T23:04:30.242Z",
+          "earlierCaptures": 0,
+          "expected": 2.49954986994344,
+          "status": "pending",
+          "pendingReason": "upcoming",
+          "pendingMessage": "El partido no ha empezado.",
+          "actual": null,
+          "favoriteSide": "under",
+          "favoriteHit": null,
+          "sides": [
+            {
+              "side": "over",
+              "label": "Más de 2.5",
+              "probability": 0.45607117983866435,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "under",
+              "label": "Menos de 2.5",
+              "probability": 0.5439288201613357,
+              "isFavorite": true,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            }
+          ]
+        },
+        {
+          "market": "goals_total",
+          "label": "Goles totales",
+          "line": "3.5",
+          "modelVersion": "elo-k15-ha20-reg0.25_dc-xi0.002-l2_10_t2023",
+          "capturedAt": "2026-11-29T23:04:30.242Z",
+          "earlierCaptures": 0,
+          "expected": 2.49954986994344,
+          "status": "pending",
+          "pendingReason": "upcoming",
+          "pendingMessage": "El partido no ha empezado.",
+          "actual": null,
+          "favoriteSide": "under",
+          "favoriteHit": null,
+          "sides": [
+            {
+              "side": "over",
+              "label": "Más de 3.5",
+              "probability": 0.24232732451790434,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "under",
+              "label": "Menos de 3.5",
+              "probability": 0.7576726754820956,
+              "isFavorite": true,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            }
+          ]
+        },
+        {
+          "market": "goals_total",
+          "label": "Goles totales",
+          "line": "4.5",
+          "modelVersion": "elo-k15-ha20-reg0.25_dc-xi0.002-l2_10_t2023",
+          "capturedAt": "2026-11-29T23:04:30.242Z",
+          "earlierCaptures": 0,
+          "expected": 2.49954986994344,
+          "status": "pending",
+          "pendingReason": "upcoming",
+          "pendingMessage": "El partido no ha empezado.",
+          "actual": null,
+          "favoriteSide": "under",
+          "favoriteHit": null,
+          "sides": [
+            {
+              "side": "over",
+              "label": "Más de 4.5",
+              "probability": 0.10876146807585062,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "under",
+              "label": "Menos de 4.5",
+              "probability": 0.8912385319241493,
+              "isFavorite": true,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            }
+          ]
+        },
+        {
+          "market": "btts",
+          "label": "Ambos anotan",
+          "line": "",
+          "modelVersion": "elo-k15-ha20-reg0.25_dc-xi0.002-l2_10_t2023",
+          "capturedAt": "2026-11-29T23:04:30.242Z",
+          "earlierCaptures": 0,
+          "expected": null,
+          "status": "pending",
+          "pendingReason": "upcoming",
+          "pendingMessage": "El partido no ha empezado.",
+          "actual": null,
+          "favoriteSide": "yes",
+          "favoriteHit": null,
+          "sides": [
+            {
+              "side": "yes",
+              "label": "Sí",
+              "probability": 0.5032604733040859,
+              "isFavorite": true,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "no",
+              "label": "No",
+              "probability": 0.49673952669591415,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            }
+          ]
+        },
+        {
+          "market": "double_chance",
+          "label": "Doble oportunidad",
+          "line": "",
+          "modelVersion": "elo-k15-ha20-reg0.25_dc-xi0.002-l2_10_t2023",
+          "capturedAt": "2026-11-29T23:04:30.242Z",
+          "earlierCaptures": 0,
+          "expected": null,
+          "status": "pending",
+          "pendingReason": "upcoming",
+          "pendingMessage": "El partido no ha empezado.",
+          "actual": null,
+          "favoriteSide": "home_or_draw",
+          "favoriteHit": null,
+          "sides": [
+            {
+              "side": "home_or_draw",
+              "label": "Local o empate",
+              "probability": 0.7357089611074825,
+              "isFavorite": true,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "home_or_away",
+              "label": "Local o visitante",
+              "probability": 0.7238564472949083,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "draw_or_away",
+              "label": "Empate o visitante",
+              "probability": 0.5404345915976092,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            }
+          ]
+        },
+        {
+          "market": "clean_sheet_home",
+          "label": "Portería a cero del local",
+          "line": "",
+          "modelVersion": "elo-k15-ha20-reg0.25_dc-xi0.002-l2_10_t2023",
+          "capturedAt": "2026-11-29T23:04:30.242Z",
+          "earlierCaptures": 0,
+          "expected": null,
+          "status": "pending",
+          "pendingReason": "upcoming",
+          "pendingMessage": "El partido no ha empezado.",
+          "actual": null,
+          "favoriteSide": "no",
+          "favoriteHit": null,
+          "sides": [
+            {
+              "side": "yes",
+              "label": "Sí",
+              "probability": 0.3522485274037524,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "no",
+              "label": "No",
+              "probability": 0.6477514725962477,
+              "isFavorite": true,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            }
+          ]
+        },
+        {
+          "market": "clean_sheet_away",
+          "label": "Portería a cero del visitante",
+          "line": "",
+          "modelVersion": "elo-k15-ha20-reg0.25_dc-xi0.002-l2_10_t2023",
+          "capturedAt": "2026-11-29T23:04:30.242Z",
+          "earlierCaptures": 0,
+          "expected": null,
+          "status": "pending",
+          "pendingReason": "upcoming",
+          "pendingMessage": "El partido no ha empezado.",
+          "actual": null,
+          "favoriteSide": "no",
+          "favoriteHit": null,
+          "sides": [
+            {
+              "side": "yes",
+              "label": "Sí",
+              "probability": 0.23313650664172747,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "no",
+              "label": "No",
+              "probability": 0.7668634933582725,
+              "isFavorite": true,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            }
+          ]
+        },
+        {
+          "market": "correct_score",
+          "label": "Marcadores más probables",
+          "line": "",
+          "modelVersion": "elo-k15-ha20-reg0.25_dc-xi0.002-l2_10_t2023",
+          "capturedAt": "2026-11-29T23:04:30.242Z",
+          "earlierCaptures": 0,
+          "expected": null,
+          "status": "pending",
+          "pendingReason": "upcoming",
+          "pendingMessage": "El partido no ha empezado.",
+          "actual": null,
+          "favoriteSide": "1-1",
+          "favoriteHit": null,
+          "sides": [
+            {
+              "side": "1-1",
+              "label": "1-1",
+              "probability": 0.1312959196371902,
+              "isFavorite": true,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "1-0",
+              "label": "1-0",
+              "probability": 0.1130569057122322,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "2-1",
+              "label": "2-1",
+              "probability": 0.09084251634271992,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "0-0",
+              "label": "0-0",
+              "probability": 0.08864550734956578,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            }
+          ]
+        },
+        {
+          "market": "corners_home",
+          "label": "Córners del local",
+          "line": "3.5",
+          "modelVersion": "mk1-crn-team-l262-nb-xi0.002-r100_t2023-2024",
+          "capturedAt": "2026-11-29T23:04:30.242Z",
+          "earlierCaptures": 0,
+          "expected": 5.730996324886481,
+          "status": "pending",
+          "pendingReason": "upcoming",
+          "pendingMessage": "El partido no ha empezado.",
+          "actual": null,
+          "favoriteSide": "over",
+          "favoriteHit": null,
+          "sides": [
+            {
+              "side": "over",
+              "label": "Más de 3.5",
+              "probability": 0.7583178269788972,
+              "isFavorite": true,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "under",
+              "label": "Menos de 3.5",
+              "probability": 0.24168217302110284,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            }
+          ]
+        },
+        {
+          "market": "corners_home",
+          "label": "Córners del local",
+          "line": "4.5",
+          "modelVersion": "mk1-crn-team-l262-nb-xi0.002-r100_t2023-2024",
+          "capturedAt": "2026-11-29T23:04:30.242Z",
+          "earlierCaptures": 0,
+          "expected": 5.730996324886481,
+          "status": "pending",
+          "pendingReason": "upcoming",
+          "pendingMessage": "El partido no ha empezado.",
+          "actual": null,
+          "favoriteSide": "over",
+          "favoriteHit": null,
+          "sides": [
+            {
+              "side": "over",
+              "label": "Más de 4.5",
+              "probability": 0.6222758632767365,
+              "isFavorite": true,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "under",
+              "label": "Menos de 4.5",
+              "probability": 0.37772413672326355,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            }
+          ]
+        },
+        {
+          "market": "corners_home",
+          "label": "Córners del local",
+          "line": "5.5",
+          "modelVersion": "mk1-crn-team-l262-nb-xi0.002-r100_t2023-2024",
+          "capturedAt": "2026-11-29T23:04:30.242Z",
+          "earlierCaptures": 0,
+          "expected": 5.730996324886481,
+          "status": "pending",
+          "pendingReason": "upcoming",
+          "pendingMessage": "El partido no ha empezado.",
+          "actual": null,
+          "favoriteSide": "under",
+          "favoriteHit": null,
+          "sides": [
+            {
+              "side": "over",
+              "label": "Más de 5.5",
+              "probability": 0.4831808278947569,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "under",
+              "label": "Menos de 5.5",
+              "probability": 0.5168191721052431,
+              "isFavorite": true,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            }
+          ]
+        },
+        {
+          "market": "corners_home",
+          "label": "Córners del local",
+          "line": "6.5",
+          "modelVersion": "mk1-crn-team-l262-nb-xi0.002-r100_t2023-2024",
+          "capturedAt": "2026-11-29T23:04:30.242Z",
+          "earlierCaptures": 0,
+          "expected": 5.730996324886481,
+          "status": "pending",
+          "pendingReason": "upcoming",
+          "pendingMessage": "El partido no ha empezado.",
+          "actual": null,
+          "favoriteSide": "under",
+          "favoriteHit": null,
+          "sides": [
+            {
+              "side": "over",
+              "label": "Más de 6.5",
+              "probability": 0.3563798379213007,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "under",
+              "label": "Menos de 6.5",
+              "probability": 0.6436201620786993,
+              "isFavorite": true,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            }
+          ]
+        },
+        {
+          "market": "corners_away",
+          "label": "Córners del visitante",
+          "line": "3.5",
+          "modelVersion": "mk1-crn-team-l262-nb-xi0.002-r100_t2023-2024",
+          "capturedAt": "2026-11-29T23:04:30.242Z",
+          "earlierCaptures": 0,
+          "expected": 4.004226404142937,
+          "status": "pending",
+          "pendingReason": "upcoming",
+          "pendingMessage": "El partido no ha empezado.",
+          "actual": null,
+          "favoriteSide": "over",
+          "favoriteHit": null,
+          "sides": [
+            {
+              "side": "over",
+              "label": "Más de 3.5",
+              "probability": 0.5355403442948785,
+              "isFavorite": true,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "under",
+              "label": "Menos de 3.5",
+              "probability": 0.4644596557051215,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            }
+          ]
+        },
+        {
+          "market": "corners_away",
+          "label": "Córners del visitante",
+          "line": "4.5",
+          "modelVersion": "mk1-crn-team-l262-nb-xi0.002-r100_t2023-2024",
+          "capturedAt": "2026-11-29T23:04:30.242Z",
+          "earlierCaptures": 0,
+          "expected": 4.004226404142937,
+          "status": "pending",
+          "pendingReason": "upcoming",
+          "pendingMessage": "El partido no ha empezado.",
+          "actual": null,
+          "favoriteSide": "under",
+          "favoriteHit": null,
+          "sides": [
+            {
+              "side": "over",
+              "label": "Más de 4.5",
+              "probability": 0.3701065488602405,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "under",
+              "label": "Menos de 4.5",
+              "probability": 0.6298934511397595,
+              "isFavorite": true,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            }
+          ]
+        },
+        {
+          "market": "corners_away",
+          "label": "Córners del visitante",
+          "line": "5.5",
+          "modelVersion": "mk1-crn-team-l262-nb-xi0.002-r100_t2023-2024",
+          "capturedAt": "2026-11-29T23:04:30.242Z",
+          "earlierCaptures": 0,
+          "expected": 4.004226404142937,
+          "status": "pending",
+          "pendingReason": "upcoming",
+          "pendingMessage": "El partido no ha empezado.",
+          "actual": null,
+          "favoriteSide": "under",
+          "favoriteHit": null,
+          "sides": [
+            {
+              "side": "over",
+              "label": "Más de 5.5",
+              "probability": 0.2376588172082369,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "under",
+              "label": "Menos de 5.5",
+              "probability": 0.7623411827917631,
+              "isFavorite": true,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            }
+          ]
+        },
+        {
+          "market": "corners_away",
+          "label": "Córners del visitante",
+          "line": "6.5",
+          "modelVersion": "mk1-crn-team-l262-nb-xi0.002-r100_t2023-2024",
+          "capturedAt": "2026-11-29T23:04:30.242Z",
+          "earlierCaptures": 0,
+          "expected": 4.004226404142937,
+          "status": "pending",
+          "pendingReason": "upcoming",
+          "pendingMessage": "El partido no ha empezado.",
+          "actual": null,
+          "favoriteSide": "under",
+          "favoriteHit": null,
+          "sides": [
+            {
+              "side": "over",
+              "label": "Más de 6.5",
+              "probability": 0.14311413774419035,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "under",
+              "label": "Menos de 6.5",
+              "probability": 0.8568858622558096,
+              "isFavorite": true,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            }
+          ]
+        },
+        {
+          "market": "shots_on_target_home",
+          "label": "Tiros a puerta del local",
+          "line": "2.5",
+          "modelVersion": "mk1-sot-team-l262-nb-xi0.008-r50_t2023-2024",
+          "capturedAt": "2026-11-29T23:04:30.242Z",
+          "earlierCaptures": 0,
+          "expected": 5.474709465369936,
+          "status": "pending",
+          "pendingReason": "upcoming",
+          "pendingMessage": "El partido no ha empezado.",
+          "actual": null,
+          "favoriteSide": "over",
+          "favoriteHit": null,
+          "sides": [
+            {
+              "side": "over",
+              "label": "Más de 2.5",
+              "probability": 0.9100476623567298,
+              "isFavorite": true,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "under",
+              "label": "Menos de 2.5",
+              "probability": 0.08995233764327015,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            }
+          ]
+        },
+        {
+          "market": "shots_on_target_home",
+          "label": "Tiros a puerta del local",
+          "line": "3.5",
+          "modelVersion": "mk1-sot-team-l262-nb-xi0.008-r50_t2023-2024",
+          "capturedAt": "2026-11-29T23:04:30.242Z",
+          "earlierCaptures": 0,
+          "expected": 5.474709465369936,
+          "status": "pending",
+          "pendingReason": "upcoming",
+          "pendingMessage": "El partido no ha empezado.",
+          "actual": null,
+          "favoriteSide": "over",
+          "favoriteHit": null,
+          "sides": [
+            {
+              "side": "over",
+              "label": "Más de 3.5",
+              "probability": 0.7954183019808021,
+              "isFavorite": true,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "under",
+              "label": "Menos de 3.5",
+              "probability": 0.2045816980191979,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            }
+          ]
+        },
+        {
+          "market": "shots_on_target_home",
+          "label": "Tiros a puerta del local",
+          "line": "4.5",
+          "modelVersion": "mk1-sot-team-l262-nb-xi0.008-r50_t2023-2024",
+          "capturedAt": "2026-11-29T23:04:30.242Z",
+          "earlierCaptures": 0,
+          "expected": 5.474709465369936,
+          "status": "pending",
+          "pendingReason": "upcoming",
+          "pendingMessage": "El partido no ha empezado.",
+          "actual": null,
+          "favoriteSide": "over",
+          "favoriteHit": null,
+          "sides": [
+            {
+              "side": "over",
+              "label": "Más de 4.5",
+              "probability": 0.638527690915954,
+              "isFavorite": true,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "under",
+              "label": "Menos de 4.5",
+              "probability": 0.36147230908404604,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            }
+          ]
+        },
+        {
+          "market": "shots_on_target_home",
+          "label": "Tiros a puerta del local",
+          "line": "5.5",
+          "modelVersion": "mk1-sot-team-l262-nb-xi0.008-r50_t2023-2024",
+          "capturedAt": "2026-11-29T23:04:30.242Z",
+          "earlierCaptures": 0,
+          "expected": 5.474709465369936,
+          "status": "pending",
+          "pendingReason": "upcoming",
+          "pendingMessage": "El partido no ha empezado.",
+          "actual": null,
+          "favoriteSide": "under",
+          "favoriteHit": null,
+          "sides": [
+            {
+              "side": "over",
+              "label": "Más de 5.5",
+              "probability": 0.46674158823107426,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "under",
+              "label": "Menos de 5.5",
+              "probability": 0.5332584117689257,
+              "isFavorite": true,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            }
+          ]
+        },
+        {
+          "market": "shots_on_target_away",
+          "label": "Tiros a puerta del visitante",
+          "line": "2.5",
+          "modelVersion": "mk1-sot-team-l262-nb-xi0.008-r50_t2023-2024",
+          "capturedAt": "2026-11-29T23:04:30.242Z",
+          "earlierCaptures": 0,
+          "expected": 4.000016047668465,
+          "status": "pending",
+          "pendingReason": "upcoming",
+          "pendingMessage": "El partido no ha empezado.",
+          "actual": null,
+          "favoriteSide": "over",
+          "favoriteHit": null,
+          "sides": [
+            {
+              "side": "over",
+              "label": "Más de 2.5",
+              "probability": 0.7618990458234269,
+              "isFavorite": true,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "under",
+              "label": "Menos de 2.5",
+              "probability": 0.23810095417657307,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            }
+          ]
+        },
+        {
+          "market": "shots_on_target_away",
+          "label": "Tiros a puerta del visitante",
+          "line": "3.5",
+          "modelVersion": "mk1-sot-team-l262-nb-xi0.008-r50_t2023-2024",
+          "capturedAt": "2026-11-29T23:04:30.242Z",
+          "earlierCaptures": 0,
+          "expected": 4.000016047668465,
+          "status": "pending",
+          "pendingReason": "upcoming",
+          "pendingMessage": "El partido no ha empezado.",
+          "actual": null,
+          "favoriteSide": "over",
+          "favoriteHit": null,
+          "sides": [
+            {
+              "side": "over",
+              "label": "Más de 3.5",
+              "probability": 0.5665330148088751,
+              "isFavorite": true,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "under",
+              "label": "Menos de 3.5",
+              "probability": 0.4334669851911249,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            }
+          ]
+        },
+        {
+          "market": "shots_on_target_away",
+          "label": "Tiros a puerta del visitante",
+          "line": "4.5",
+          "modelVersion": "mk1-sot-team-l262-nb-xi0.008-r50_t2023-2024",
+          "capturedAt": "2026-11-29T23:04:30.242Z",
+          "earlierCaptures": 0,
+          "expected": 4.000016047668465,
+          "status": "pending",
+          "pendingReason": "upcoming",
+          "pendingMessage": "El partido no ha empezado.",
+          "actual": null,
+          "favoriteSide": "under",
+          "favoriteHit": null,
+          "sides": [
+            {
+              "side": "over",
+              "label": "Más de 4.5",
+              "probability": 0.3711662000019995,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "under",
+              "label": "Menos de 4.5",
+              "probability": 0.6288337999980005,
+              "isFavorite": true,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            }
+          ]
+        },
+        {
+          "market": "shots_on_target_away",
+          "label": "Tiros a puerta del visitante",
+          "line": "5.5",
+          "modelVersion": "mk1-sot-team-l262-nb-xi0.008-r50_t2023-2024",
+          "capturedAt": "2026-11-29T23:04:30.242Z",
+          "earlierCaptures": 0,
+          "expected": 4.000016047668465,
+          "status": "pending",
+          "pendingReason": "upcoming",
+          "pendingMessage": "El partido no ha empezado.",
+          "actual": null,
+          "favoriteSide": "under",
+          "favoriteHit": null,
+          "sides": [
+            {
+              "side": "over",
+              "label": "Más de 5.5",
+              "probability": 0.21487212112012433,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "under",
+              "label": "Menos de 5.5",
+              "probability": 0.7851278788798757,
+              "isFavorite": true,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            }
+          ]
+        },
+        {
+          "market": "first_half_result",
+          "label": "Resultado al descanso",
+          "line": "",
+          "modelVersion": "mk1-ht-1x2-l262-ftdc-xi0.002-r10-n0_t2023-2024",
+          "capturedAt": "2026-11-29T23:04:30.242Z",
+          "earlierCaptures": 0,
+          "expected": null,
+          "status": "pending",
+          "pendingReason": "upcoming",
+          "pendingMessage": "El partido no ha empezado.",
+          "actual": null,
+          "favoriteSide": "draw",
+          "favoriteHit": null,
+          "sides": [
+            {
+              "side": "home",
+              "label": "Local",
+              "probability": 0.3475439029095636,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "draw",
+              "label": "Empate",
+              "probability": 0.43085466432973524,
+              "isFavorite": true,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "away",
+              "label": "Visitante",
+              "probability": 0.2216014327607011,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "fixtureId": "6952",
+      "kickoffAt": "2026-11-30T03:00:00.000Z",
+      "league": {
+        "id": 262,
+        "name": "Liga MX"
+      },
+      "season": {
+        "year": 2026,
+        "label": "Apertura 2026"
+      },
+      "round": "Cuartos de final",
+      "home": {
+        "id": "13",
+        "name": "Cruz Azul",
+        "shortName": "CAZ"
+      },
+      "away": {
+        "id": "16",
+        "name": "Leon",
+        "shortName": "LEO"
+      },
+      "status": {
+        "code": "NS",
+        "state": "scheduled",
+        "label": "Por jugar"
+      },
+      "score": null,
+      "group": "upcoming",
+      "counts": {
+        "markets": 28,
+        "graded": 0,
+        "pending": 28,
+        "favoriteHits": 0
+      },
+      "markets": [
+        {
+          "market": "match_result",
+          "label": "Resultado del partido (1X2)",
+          "line": "",
+          "modelVersion": "elo-k15-ha20-reg0.25_dc-xi0.002-l2_10_t2023",
+          "capturedAt": "2026-11-28T00:53:51.563Z",
+          "earlierCaptures": 0,
+          "expected": null,
+          "status": "pending",
+          "pendingReason": "upcoming",
+          "pendingMessage": "El partido no ha empezado.",
+          "actual": null,
+          "favoriteSide": "home",
+          "favoriteHit": null,
+          "sides": [
+            {
+              "side": "home",
+              "label": "Local",
+              "probability": 0.6582674822483672,
+              "isFavorite": true,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "draw",
+              "label": "Empate",
+              "probability": 0.1974476068433517,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "away",
+              "label": "Visitante",
+              "probability": 0.14428491090828122,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            }
+          ]
+        },
+        {
+          "market": "goals_total",
+          "label": "Goles totales",
+          "line": "0.5",
+          "modelVersion": "elo-k15-ha20-reg0.25_dc-xi0.002-l2_10_t2023",
+          "capturedAt": "2026-11-29T23:04:30.242Z",
+          "earlierCaptures": 0,
+          "expected": 3.2040643239743094,
+          "status": "pending",
+          "pendingReason": "upcoming",
+          "pendingMessage": "El partido no ha empezado.",
+          "actual": null,
+          "favoriteSide": "over",
+          "favoriteHit": null,
+          "sides": [
+            {
+              "side": "over",
+              "label": "Más de 0.5",
+              "probability": 0.9548148184446728,
+              "isFavorite": true,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "under",
+              "label": "Menos de 0.5",
+              "probability": 0.045185181555327115,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            }
+          ]
+        },
+        {
+          "market": "goals_total",
+          "label": "Goles totales",
+          "line": "1.5",
+          "modelVersion": "elo-k15-ha20-reg0.25_dc-xi0.002-l2_10_t2023",
+          "capturedAt": "2026-11-29T23:04:30.242Z",
+          "earlierCaptures": 0,
+          "expected": 3.2040643239743094,
+          "status": "pending",
+          "pendingReason": "upcoming",
+          "pendingMessage": "El partido no ha empezado.",
+          "actual": null,
+          "favoriteSide": "over",
+          "favoriteHit": null,
+          "sides": [
+            {
+              "side": "over",
+              "label": "Más de 1.5",
+              "probability": 0.8339115699657849,
+              "isFavorite": true,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "under",
+              "label": "Menos de 1.5",
+              "probability": 0.16608843003421508,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            }
+          ]
+        },
+        {
+          "market": "goals_total",
+          "label": "Goles totales",
+          "line": "2.5",
+          "modelVersion": "elo-k15-ha20-reg0.25_dc-xi0.002-l2_10_t2023",
+          "capturedAt": "2026-11-29T23:04:30.242Z",
+          "earlierCaptures": 0,
+          "expected": 3.2040643239743094,
+          "status": "pending",
+          "pendingReason": "upcoming",
+          "pendingMessage": "El partido no ha empezado.",
+          "actual": null,
+          "favoriteSide": "over",
+          "favoriteHit": null,
+          "sides": [
+            {
+              "side": "over",
+              "label": "Más de 2.5",
+              "probability": 0.6209350698429392,
+              "isFavorite": true,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "under",
+              "label": "Menos de 2.5",
+              "probability": 0.3790649301570608,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            }
+          ]
+        },
+        {
+          "market": "goals_total",
+          "label": "Goles totales",
+          "line": "3.5",
+          "modelVersion": "elo-k15-ha20-reg0.25_dc-xi0.002-l2_10_t2023",
+          "capturedAt": "2026-11-29T23:04:30.242Z",
+          "earlierCaptures": 0,
+          "expected": 3.2040643239743094,
+          "status": "pending",
+          "pendingReason": "upcoming",
+          "pendingMessage": "El partido no ha empezado.",
+          "actual": null,
+          "favoriteSide": "under",
+          "favoriteHit": null,
+          "sides": [
+            {
+              "side": "over",
+              "label": "Más de 3.5",
+              "probability": 0.39837101302244843,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "under",
+              "label": "Menos de 3.5",
+              "probability": 0.6016289869775516,
+              "isFavorite": true,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            }
+          ]
+        },
+        {
+          "market": "goals_total",
+          "label": "Goles totales",
+          "line": "4.5",
+          "modelVersion": "elo-k15-ha20-reg0.25_dc-xi0.002-l2_10_t2023",
+          "capturedAt": "2026-11-29T23:04:30.242Z",
+          "earlierCaptures": 0,
+          "expected": 3.2040643239743094,
+          "status": "pending",
+          "pendingReason": "upcoming",
+          "pendingMessage": "El partido no ha empezado.",
+          "actual": null,
+          "favoriteSide": "under",
+          "favoriteHit": null,
+          "sides": [
+            {
+              "side": "over",
+              "label": "Más de 4.5",
+              "probability": 0.2200936244580669,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "under",
+              "label": "Menos de 4.5",
+              "probability": 0.7799063755419331,
+              "isFavorite": true,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            }
+          ]
+        },
+        {
+          "market": "btts",
+          "label": "Ambos anotan",
+          "line": "",
+          "modelVersion": "elo-k15-ha20-reg0.25_dc-xi0.002-l2_10_t2023",
+          "capturedAt": "2026-11-29T23:04:30.242Z",
+          "earlierCaptures": 0,
+          "expected": null,
+          "status": "pending",
+          "pendingReason": "upcoming",
+          "pendingMessage": "El partido no ha empezado.",
+          "actual": null,
+          "favoriteSide": "yes",
+          "favoriteHit": null,
+          "sides": [
+            {
+              "side": "yes",
+              "label": "Sí",
+              "probability": 0.5577531123458622,
+              "isFavorite": true,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "no",
+              "label": "No",
+              "probability": 0.4422468876541378,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            }
+          ]
+        },
+        {
+          "market": "double_chance",
+          "label": "Doble oportunidad",
+          "line": "",
+          "modelVersion": "elo-k15-ha20-reg0.25_dc-xi0.002-l2_10_t2023",
+          "capturedAt": "2026-11-29T23:04:30.242Z",
+          "earlierCaptures": 0,
+          "expected": null,
+          "status": "pending",
+          "pendingReason": "upcoming",
+          "pendingMessage": "El partido no ha empezado.",
+          "actual": null,
+          "favoriteSide": "home_or_draw",
+          "favoriteHit": null,
+          "sides": [
+            {
+              "side": "home_or_draw",
+              "label": "Local o empate",
+              "probability": 0.855020749891774,
+              "isFavorite": true,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "home_or_away",
+              "label": "Local o visitante",
+              "probability": 0.8020172235109366,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "draw_or_away",
+              "label": "Empate o visitante",
+              "probability": 0.3429620265972896,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            }
+          ]
+        },
+        {
+          "market": "clean_sheet_home",
+          "label": "Portería a cero del local",
+          "line": "",
+          "modelVersion": "elo-k15-ha20-reg0.25_dc-xi0.002-l2_10_t2023",
+          "capturedAt": "2026-11-29T23:04:30.242Z",
+          "earlierCaptures": 0,
+          "expected": null,
+          "status": "pending",
+          "pendingReason": "upcoming",
+          "pendingMessage": "El partido no ha empezado.",
+          "actual": null,
+          "favoriteSide": "no",
+          "favoriteHit": null,
+          "sides": [
+            {
+              "side": "yes",
+              "label": "Sí",
+              "probability": 0.3808280184428457,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "no",
+              "label": "No",
+              "probability": 0.6191719815571544,
+              "isFavorite": true,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            }
+          ]
+        },
+        {
+          "market": "clean_sheet_away",
+          "label": "Portería a cero del visitante",
+          "line": "",
+          "modelVersion": "elo-k15-ha20-reg0.25_dc-xi0.002-l2_10_t2023",
+          "capturedAt": "2026-11-29T23:04:30.242Z",
+          "earlierCaptures": 0,
+          "expected": null,
+          "status": "pending",
+          "pendingReason": "upcoming",
+          "pendingMessage": "El partido no ha empezado.",
+          "actual": null,
+          "favoriteSide": "no",
+          "favoriteHit": null,
+          "sides": [
+            {
+              "side": "yes",
+              "label": "Sí",
+              "probability": 0.10660405076661914,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "no",
+              "label": "No",
+              "probability": 0.8933959492333808,
+              "isFavorite": true,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            }
+          ]
+        },
+        {
+          "market": "correct_score",
+          "label": "Marcadores más probables",
+          "line": "",
+          "modelVersion": "elo-k15-ha20-reg0.25_dc-xi0.002-l2_10_t2023",
+          "capturedAt": "2026-11-29T23:04:30.242Z",
+          "earlierCaptures": 0,
+          "expected": null,
+          "status": "pending",
+          "pendingReason": "upcoming",
+          "pendingMessage": "El partido no ha empezado.",
+          "actual": null,
+          "favoriteSide": "2-0",
+          "favoriteHit": null,
+          "sides": [
+            {
+              "side": "2-0",
+              "label": "2-0",
+              "probability": 0.10172968202776796,
+              "isFavorite": true,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "2-1",
+              "label": "2-1",
+              "probability": 0.09821058863982861,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "1-1",
+              "label": "1-1",
+              "probability": 0.09232800621571143,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "1-0",
+              "label": "1-0",
+              "probability": 0.08629719466971653,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            }
+          ]
+        },
+        {
+          "market": "corners_home",
+          "label": "Córners del local",
+          "line": "3.5",
+          "modelVersion": "mk1-crn-team-l262-nb-xi0.002-r100_t2023-2024",
+          "capturedAt": "2026-11-29T23:04:30.242Z",
+          "earlierCaptures": 0,
+          "expected": 6.178587726904352,
+          "status": "pending",
+          "pendingReason": "upcoming",
+          "pendingMessage": "El partido no ha empezado.",
+          "actual": null,
+          "favoriteSide": "over",
+          "favoriteHit": null,
+          "sides": [
+            {
+              "side": "over",
+              "label": "Más de 3.5",
+              "probability": 0.7974555526848168,
+              "isFavorite": true,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "under",
+              "label": "Menos de 3.5",
+              "probability": 0.20254444731518317,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            }
+          ]
+        },
+        {
+          "market": "corners_home",
+          "label": "Córners del local",
+          "line": "4.5",
+          "modelVersion": "mk1-crn-team-l262-nb-xi0.002-r100_t2023-2024",
+          "capturedAt": "2026-11-29T23:04:30.242Z",
+          "earlierCaptures": 0,
+          "expected": 6.178587726904352,
+          "status": "pending",
+          "pendingReason": "upcoming",
+          "pendingMessage": "El partido no ha empezado.",
+          "actual": null,
+          "favoriteSide": "over",
+          "favoriteHit": null,
+          "sides": [
+            {
+              "side": "over",
+              "label": "Más de 4.5",
+              "probability": 0.6734938842953995,
+              "isFavorite": true,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "under",
+              "label": "Menos de 4.5",
+              "probability": 0.32650611570460053,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            }
+          ]
+        },
+        {
+          "market": "corners_home",
+          "label": "Córners del local",
+          "line": "5.5",
+          "modelVersion": "mk1-crn-team-l262-nb-xi0.002-r100_t2023-2024",
+          "capturedAt": "2026-11-29T23:04:30.242Z",
+          "earlierCaptures": 0,
+          "expected": 6.178587726904352,
+          "status": "pending",
+          "pendingReason": "upcoming",
+          "pendingMessage": "El partido no ha empezado.",
+          "actual": null,
+          "favoriteSide": "over",
+          "favoriteHit": null,
+          "sides": [
+            {
+              "side": "over",
+              "label": "Más de 5.5",
+              "probability": 0.5405628277478285,
+              "isFavorite": true,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "under",
+              "label": "Menos de 5.5",
+              "probability": 0.4594371722521715,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            }
+          ]
+        },
+        {
+          "market": "corners_home",
+          "label": "Córners del local",
+          "line": "6.5",
+          "modelVersion": "mk1-crn-team-l262-nb-xi0.002-r100_t2023-2024",
+          "capturedAt": "2026-11-29T23:04:30.242Z",
+          "earlierCaptures": 0,
+          "expected": 6.178587726904352,
+          "status": "pending",
+          "pendingReason": "upcoming",
+          "pendingMessage": "El partido no ha empezado.",
+          "actual": null,
+          "favoriteSide": "under",
+          "favoriteHit": null,
+          "sides": [
+            {
+              "side": "over",
+              "label": "Más de 6.5",
+              "probability": 0.4134651023852923,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "under",
+              "label": "Menos de 6.5",
+              "probability": 0.5865348976147077,
+              "isFavorite": true,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            }
+          ]
+        },
+        {
+          "market": "corners_away",
+          "label": "Córners del visitante",
+          "line": "3.5",
+          "modelVersion": "mk1-crn-team-l262-nb-xi0.002-r100_t2023-2024",
+          "capturedAt": "2026-11-29T23:04:30.242Z",
+          "earlierCaptures": 0,
+          "expected": 3.8858976891324213,
+          "status": "pending",
+          "pendingReason": "upcoming",
+          "pendingMessage": "El partido no ha empezado.",
+          "actual": null,
+          "favoriteSide": "over",
+          "favoriteHit": null,
+          "sides": [
+            {
+              "side": "over",
+              "label": "Más de 3.5",
+              "probability": 0.5156983264581658,
+              "isFavorite": true,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "under",
+              "label": "Menos de 3.5",
+              "probability": 0.4843016735418342,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            }
+          ]
+        },
+        {
+          "market": "corners_away",
+          "label": "Córners del visitante",
+          "line": "4.5",
+          "modelVersion": "mk1-crn-team-l262-nb-xi0.002-r100_t2023-2024",
+          "capturedAt": "2026-11-29T23:04:30.242Z",
+          "earlierCaptures": 0,
+          "expected": 3.8858976891324213,
+          "status": "pending",
+          "pendingReason": "upcoming",
+          "pendingMessage": "El partido no ha empezado.",
+          "actual": null,
+          "favoriteSide": "under",
+          "favoriteHit": null,
+          "sides": [
+            {
+              "side": "over",
+              "label": "Más de 4.5",
+              "probability": 0.3504629009875363,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "under",
+              "label": "Menos de 4.5",
+              "probability": 0.6495370990124637,
+              "isFavorite": true,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            }
+          ]
+        },
+        {
+          "market": "corners_away",
+          "label": "Córners del visitante",
+          "line": "5.5",
+          "modelVersion": "mk1-crn-team-l262-nb-xi0.002-r100_t2023-2024",
+          "capturedAt": "2026-11-29T23:04:30.242Z",
+          "earlierCaptures": 0,
+          "expected": 3.8858976891324213,
+          "status": "pending",
+          "pendingReason": "upcoming",
+          "pendingMessage": "El partido no ha empezado.",
+          "actual": null,
+          "favoriteSide": "under",
+          "favoriteHit": null,
+          "sides": [
+            {
+              "side": "over",
+              "label": "Más de 5.5",
+              "probability": 0.22101246878534764,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "under",
+              "label": "Menos de 5.5",
+              "probability": 0.7789875312146524,
+              "isFavorite": true,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            }
+          ]
+        },
+        {
+          "market": "corners_away",
+          "label": "Córners del visitante",
+          "line": "6.5",
+          "modelVersion": "mk1-crn-team-l262-nb-xi0.002-r100_t2023-2024",
+          "capturedAt": "2026-11-29T23:04:30.242Z",
+          "earlierCaptures": 0,
+          "expected": 3.8858976891324213,
+          "status": "pending",
+          "pendingReason": "upcoming",
+          "pendingMessage": "El partido no ha empezado.",
+          "actual": null,
+          "favoriteSide": "under",
+          "favoriteHit": null,
+          "sides": [
+            {
+              "side": "over",
+              "label": "Más de 6.5",
+              "probability": 0.13059004915318018,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "under",
+              "label": "Menos de 6.5",
+              "probability": 0.8694099508468198,
+              "isFavorite": true,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            }
+          ]
+        },
+        {
+          "market": "shots_on_target_home",
+          "label": "Tiros a puerta del local",
+          "line": "2.5",
+          "modelVersion": "mk1-sot-team-l262-nb-xi0.008-r50_t2023-2024",
+          "capturedAt": "2026-11-29T23:04:30.242Z",
+          "earlierCaptures": 0,
+          "expected": 6.9649978475308,
+          "status": "pending",
+          "pendingReason": "upcoming",
+          "pendingMessage": "El partido no ha empezado.",
+          "actual": null,
+          "favoriteSide": "over",
+          "favoriteHit": null,
+          "sides": [
+            {
+              "side": "over",
+              "label": "Más de 2.5",
+              "probability": 0.969571998487078,
+              "isFavorite": true,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "under",
+              "label": "Menos de 2.5",
+              "probability": 0.03042800151292202,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            }
+          ]
+        },
+        {
+          "market": "shots_on_target_home",
+          "label": "Tiros a puerta del local",
+          "line": "3.5",
+          "modelVersion": "mk1-sot-team-l262-nb-xi0.008-r50_t2023-2024",
+          "capturedAt": "2026-11-29T23:04:30.242Z",
+          "earlierCaptures": 0,
+          "expected": 6.9649978475308,
+          "status": "pending",
+          "pendingReason": "upcoming",
+          "pendingMessage": "El partido no ha empezado.",
+          "actual": null,
+          "favoriteSide": "over",
+          "favoriteHit": null,
+          "sides": [
+            {
+              "side": "over",
+              "label": "Más de 3.5",
+              "probability": 0.9163916011788158,
+              "isFavorite": true,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "under",
+              "label": "Menos de 3.5",
+              "probability": 0.0836083988211842,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            }
+          ]
+        },
+        {
+          "market": "shots_on_target_home",
+          "label": "Tiros a puerta del local",
+          "line": "4.5",
+          "modelVersion": "mk1-sot-team-l262-nb-xi0.008-r50_t2023-2024",
+          "capturedAt": "2026-11-29T23:04:30.242Z",
+          "earlierCaptures": 0,
+          "expected": 6.9649978475308,
+          "status": "pending",
+          "pendingReason": "upcoming",
+          "pendingMessage": "El partido no ha empezado.",
+          "actual": null,
+          "favoriteSide": "over",
+          "favoriteHit": null,
+          "sides": [
+            {
+              "side": "over",
+              "label": "Más de 4.5",
+              "probability": 0.823791262983096,
+              "isFavorite": true,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "under",
+              "label": "Menos de 4.5",
+              "probability": 0.17620873701690398,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            }
+          ]
+        },
+        {
+          "market": "shots_on_target_home",
+          "label": "Tiros a puerta del local",
+          "line": "5.5",
+          "modelVersion": "mk1-sot-team-l262-nb-xi0.008-r50_t2023-2024",
+          "capturedAt": "2026-11-29T23:04:30.242Z",
+          "earlierCaptures": 0,
+          "expected": 6.9649978475308,
+          "status": "pending",
+          "pendingReason": "upcoming",
+          "pendingMessage": "El partido no ha empezado.",
+          "actual": null,
+          "favoriteSide": "over",
+          "favoriteHit": null,
+          "sides": [
+            {
+              "side": "over",
+              "label": "Más de 5.5",
+              "probability": 0.6947990317403334,
+              "isFavorite": true,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "under",
+              "label": "Menos de 5.5",
+              "probability": 0.3052009682596666,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            }
+          ]
+        },
+        {
+          "market": "shots_on_target_away",
+          "label": "Tiros a puerta del visitante",
+          "line": "2.5",
+          "modelVersion": "mk1-sot-team-l262-nb-xi0.008-r50_t2023-2024",
+          "capturedAt": "2026-11-29T23:04:30.242Z",
+          "earlierCaptures": 0,
+          "expected": 4.292479968882453,
+          "status": "pending",
+          "pendingReason": "upcoming",
+          "pendingMessage": "El partido no ha empezado.",
+          "actual": null,
+          "favoriteSide": "over",
+          "favoriteHit": null,
+          "sides": [
+            {
+              "side": "over",
+              "label": "Más de 2.5",
+              "probability": 0.8017000877128826,
+              "isFavorite": true,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "under",
+              "label": "Menos de 2.5",
+              "probability": 0.1982999122871174,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            }
+          ]
+        },
+        {
+          "market": "shots_on_target_away",
+          "label": "Tiros a puerta del visitante",
+          "line": "3.5",
+          "modelVersion": "mk1-sot-team-l262-nb-xi0.008-r50_t2023-2024",
+          "capturedAt": "2026-11-29T23:04:30.242Z",
+          "earlierCaptures": 0,
+          "expected": 4.292479968882453,
+          "status": "pending",
+          "pendingReason": "upcoming",
+          "pendingMessage": "El partido no ha empezado.",
+          "actual": null,
+          "favoriteSide": "over",
+          "favoriteHit": null,
+          "sides": [
+            {
+              "side": "over",
+              "label": "Más de 3.5",
+              "probability": 0.6214924403280756,
+              "isFavorite": true,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "under",
+              "label": "Menos de 3.5",
+              "probability": 0.3785075596719244,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            }
+          ]
+        },
+        {
+          "market": "shots_on_target_away",
+          "label": "Tiros a puerta del visitante",
+          "line": "4.5",
+          "modelVersion": "mk1-sot-team-l262-nb-xi0.008-r50_t2023-2024",
+          "capturedAt": "2026-11-29T23:04:30.242Z",
+          "earlierCaptures": 0,
+          "expected": 4.292479968882453,
+          "status": "pending",
+          "pendingReason": "upcoming",
+          "pendingMessage": "El partido no ha empezado.",
+          "actual": null,
+          "favoriteSide": "under",
+          "favoriteHit": null,
+          "sides": [
+            {
+              "side": "over",
+              "label": "Más de 4.5",
+              "probability": 0.4281080111683966,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "under",
+              "label": "Menos de 4.5",
+              "probability": 0.5718919888316034,
+              "isFavorite": true,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            }
+          ]
+        },
+        {
+          "market": "shots_on_target_away",
+          "label": "Tiros a puerta del visitante",
+          "line": "5.5",
+          "modelVersion": "mk1-sot-team-l262-nb-xi0.008-r50_t2023-2024",
+          "capturedAt": "2026-11-29T23:04:30.242Z",
+          "earlierCaptures": 0,
+          "expected": 4.292479968882453,
+          "status": "pending",
+          "pendingReason": "upcoming",
+          "pendingMessage": "El partido no ha empezado.",
+          "actual": null,
+          "favoriteSide": "under",
+          "favoriteHit": null,
+          "sides": [
+            {
+              "side": "over",
+              "label": "Más de 5.5",
+              "probability": 0.2620882534760586,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "under",
+              "label": "Menos de 5.5",
+              "probability": 0.7379117465239414,
+              "isFavorite": true,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            }
+          ]
+        },
+        {
+          "market": "first_half_result",
+          "label": "Resultado al descanso",
+          "line": "",
+          "modelVersion": "mk1-ht-1x2-l262-ftdc-xi0.002-r10-n0_t2023-2024",
+          "capturedAt": "2026-11-29T23:04:30.242Z",
+          "earlierCaptures": 0,
+          "expected": null,
+          "status": "pending",
+          "pendingReason": "upcoming",
+          "pendingMessage": "El partido no ha empezado.",
+          "actual": null,
+          "favoriteSide": "home",
+          "favoriteHit": null,
+          "sides": [
+            {
+              "side": "home",
+              "label": "Local",
+              "probability": 0.49598440177886793,
+              "isFavorite": true,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "draw",
+              "label": "Empate",
+              "probability": 0.349280903727654,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            },
+            {
+              "side": "away",
+              "label": "Visitante",
+              "probability": 0.1547346944934782,
+              "isFavorite": false,
+              "hit": null,
+              "logLoss": null,
+              "brier": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

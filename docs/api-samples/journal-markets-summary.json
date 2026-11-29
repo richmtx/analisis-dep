@@ -1,0 +1,613 @@
+{
+  "filters": {
+    "league": null,
+    "season": null,
+    "market": null
+  },
+  "minCases": 30,
+  "definitions": {
+    "predictions": "Partidos calificados de ese mercado y línea (cuenta la última predicción antes del inicio).",
+    "favoriteAccuracy": "Porcentaje de esos partidos en los que se cumplió el lado más probable del modelo.",
+    "logLoss": "Promedio por lado del log loss binario −[y·ln p + (1−y)·ln(1−p)]. Menor es mejor.",
+    "brier": "Promedio por lado de (p − y)². Menor es mejor.",
+    "calibration": "Todas las probabilidades (cada lado de cada partido) en rangos de 10 %: probabilidad media predicha contra frecuencia con la que ocurrió.",
+    "matchResult": "El 1X2 (match_result) sale de la bitácora de pronósticos previos (pre_match_predictions, Dixon-Coles), con las mismas métricas por lado. Su log loss y Brier no son los multiclase de /api/journal.",
+    "lowSample": "Con menos de 30 predicciones calificadas el resultado aún no dice mucho."
+  },
+  "items": [
+    {
+      "league": {
+        "id": 262,
+        "name": "Liga MX"
+      },
+      "market": "match_result",
+      "label": "Resultado del partido (1X2)",
+      "line": "",
+      "predictions": 2,
+      "favoriteHits": 0,
+      "favoriteAccuracy": 0,
+      "logLoss": 0.8354295205854125,
+      "brier": 0.3112697595472244,
+      "calibration": [
+        {
+          "range": "0–10 %",
+          "from": 0,
+          "to": 0.1,
+          "cases": 0,
+          "predicted": null,
+          "observed": null
+        },
+        {
+          "range": "10–20 %",
+          "from": 0.1,
+          "to": 0.2,
+          "cases": 0,
+          "predicted": null,
+          "observed": null
+        },
+        {
+          "range": "20–30 %",
+          "from": 0.2,
+          "to": 0.3,
+          "cases": 4,
+          "predicted": 0.23518730271438587,
+          "observed": 0.5
+        },
+        {
+          "range": "30–40 %",
+          "from": 0.3,
+          "to": 0.4,
+          "cases": 0,
+          "predicted": null,
+          "observed": null
+        },
+        {
+          "range": "40–50 %",
+          "from": 0.4,
+          "to": 0.5,
+          "cases": 0,
+          "predicted": null,
+          "observed": null
+        },
+        {
+          "range": "50–60 %",
+          "from": 0.5,
+          "to": 0.6,
+          "cases": 2,
+          "predicted": 0.5296253945712281,
+          "observed": 0
+        },
+        {
+          "range": "60–70 %",
+          "from": 0.6,
+          "to": 0.7,
+          "cases": 0,
+          "predicted": null,
+          "observed": null
+        },
+        {
+          "range": "70–80 %",
+          "from": 0.7,
+          "to": 0.8,
+          "cases": 0,
+          "predicted": null,
+          "observed": null
+        },
+        {
+          "range": "80–90 %",
+          "from": 0.8,
+          "to": 0.9,
+          "cases": 0,
+          "predicted": null,
+          "observed": null
+        },
+        {
+          "range": "90–100 %",
+          "from": 0.9,
+          "to": 1,
+          "cases": 0,
+          "predicted": null,
+          "observed": null
+        }
+      ],
+      "lowSample": true,
+      "warning": "Solo hay 2 predicciones calificadas; con menos de 30 el resultado aún no dice mucho.",
+      "awaitingGrading": 0
+    },
+    {
+      "league": {
+        "id": 39,
+        "name": "Premier League"
+      },
+      "market": "match_result",
+      "label": "Resultado del partido (1X2)",
+      "line": "",
+      "predictions": 9,
+      "favoriteHits": 4,
+      "favoriteAccuracy": 0.4444444444444444,
+      "logLoss": 0.6531499920583832,
+      "brier": 0.2299825451960047,
+      "calibration": [
+        {
+          "range": "0–10 %",
+          "from": 0,
+          "to": 0.1,
+          "cases": 0,
+          "predicted": null,
+          "observed": null
+        },
+        {
+          "range": "10–20 %",
+          "from": 0.1,
+          "to": 0.2,
+          "cases": 2,
+          "predicted": 0.18095356252298128,
+          "observed": 0.5
+        },
+        {
+          "range": "20–30 %",
+          "from": 0.2,
+          "to": 0.3,
+          "cases": 11,
+          "predicted": 0.25756186678271686,
+          "observed": 0.2727272727272727
+        },
+        {
+          "range": "30–40 %",
+          "from": 0.3,
+          "to": 0.4,
+          "cases": 9,
+          "predicted": 0.35137027712859004,
+          "observed": 0.4444444444444444
+        },
+        {
+          "range": "40–50 %",
+          "from": 0.4,
+          "to": 0.5,
+          "cases": 2,
+          "predicted": 0.47126677342555084,
+          "observed": 0
+        },
+        {
+          "range": "50–60 %",
+          "from": 0.5,
+          "to": 0.6,
+          "cases": 2,
+          "predicted": 0.5411266152474299,
+          "observed": 0
+        },
+        {
+          "range": "60–70 %",
+          "from": 0.6,
+          "to": 0.7,
+          "cases": 1,
+          "predicted": 0.6177930688408799,
+          "observed": 1
+        },
+        {
+          "range": "70–80 %",
+          "from": 0.7,
+          "to": 0.8,
+          "cases": 0,
+          "predicted": null,
+          "observed": null
+        },
+        {
+          "range": "80–90 %",
+          "from": 0.8,
+          "to": 0.9,
+          "cases": 0,
+          "predicted": null,
+          "observed": null
+        },
+        {
+          "range": "90–100 %",
+          "from": 0.9,
+          "to": 1,
+          "cases": 0,
+          "predicted": null,
+          "observed": null
+        }
+      ],
+      "lowSample": true,
+      "warning": "Solo hay 9 predicciones calificadas; con menos de 30 el resultado aún no dice mucho.",
+      "awaitingGrading": 0
+    },
+    {
+      "league": {
+        "id": 140,
+        "name": "La Liga"
+      },
+      "market": "match_result",
+      "label": "Resultado del partido (1X2)",
+      "line": "",
+      "predictions": 8,
+      "favoriteHits": 4,
+      "favoriteAccuracy": 0.5,
+      "logLoss": 0.6807597037351497,
+      "brier": 0.23365866850748693,
+      "calibration": [
+        {
+          "range": "0–10 %",
+          "from": 0,
+          "to": 0.1,
+          "cases": 1,
+          "predicted": 0.08015464203518635,
+          "observed": 1
+        },
+        {
+          "range": "10–20 %",
+          "from": 0.1,
+          "to": 0.2,
+          "cases": 5,
+          "predicted": 0.16541404054362321,
+          "observed": 0.2
+        },
+        {
+          "range": "20–30 %",
+          "from": 0.2,
+          "to": 0.3,
+          "cases": 9,
+          "predicted": 0.25736868956526465,
+          "observed": 0.2222222222222222
+        },
+        {
+          "range": "30–40 %",
+          "from": 0.3,
+          "to": 0.4,
+          "cases": 2,
+          "predicted": 0.36431562092714403,
+          "observed": 0.5
+        },
+        {
+          "range": "40–50 %",
+          "from": 0.4,
+          "to": 0.5,
+          "cases": 1,
+          "predicted": 0.4528423717218691,
+          "observed": 0
+        },
+        {
+          "range": "50–60 %",
+          "from": 0.5,
+          "to": 0.6,
+          "cases": 4,
+          "predicted": 0.5302736089289855,
+          "observed": 0.5
+        },
+        {
+          "range": "60–70 %",
+          "from": 0.6,
+          "to": 0.7,
+          "cases": 0,
+          "predicted": null,
+          "observed": null
+        },
+        {
+          "range": "70–80 %",
+          "from": 0.7,
+          "to": 0.8,
+          "cases": 2,
+          "predicted": 0.7369444499336085,
+          "observed": 0.5
+        },
+        {
+          "range": "80–90 %",
+          "from": 0.8,
+          "to": 0.9,
+          "cases": 0,
+          "predicted": null,
+          "observed": null
+        },
+        {
+          "range": "90–100 %",
+          "from": 0.9,
+          "to": 1,
+          "cases": 0,
+          "predicted": null,
+          "observed": null
+        }
+      ],
+      "lowSample": true,
+      "warning": "Solo hay 8 predicciones calificadas; con menos de 30 el resultado aún no dice mucho.",
+      "awaitingGrading": 0
+    },
+    {
+      "league": {
+        "id": 135,
+        "name": "Serie A"
+      },
+      "market": "match_result",
+      "label": "Resultado del partido (1X2)",
+      "line": "",
+      "predictions": 7,
+      "favoriteHits": 5,
+      "favoriteAccuracy": 0.7142857142857143,
+      "logLoss": 0.43947265102827643,
+      "brier": 0.13782955355503665,
+      "calibration": [
+        {
+          "range": "0–10 %",
+          "from": 0,
+          "to": 0.1,
+          "cases": 1,
+          "predicted": 0.07978971113249131,
+          "observed": 0
+        },
+        {
+          "range": "10–20 %",
+          "from": 0.1,
+          "to": 0.2,
+          "cases": 5,
+          "predicted": 0.16007516580778572,
+          "observed": 0
+        },
+        {
+          "range": "20–30 %",
+          "from": 0.2,
+          "to": 0.3,
+          "cases": 7,
+          "predicted": 0.24710443217851905,
+          "observed": 0.14285714285714285
+        },
+        {
+          "range": "30–40 %",
+          "from": 0.3,
+          "to": 0.4,
+          "cases": 2,
+          "predicted": 0.3742891622743656,
+          "observed": 0.5
+        },
+        {
+          "range": "40–50 %",
+          "from": 0.4,
+          "to": 0.5,
+          "cases": 1,
+          "predicted": 0.427172537022982,
+          "observed": 1
+        },
+        {
+          "range": "50–60 %",
+          "from": 0.5,
+          "to": 0.6,
+          "cases": 2,
+          "predicted": 0.5529795085667584,
+          "observed": 0.5
+        },
+        {
+          "range": "60–70 %",
+          "from": 0.6,
+          "to": 0.7,
+          "cases": 1,
+          "predicted": 0.6048025837191802,
+          "observed": 1
+        },
+        {
+          "range": "70–80 %",
+          "from": 0.7,
+          "to": 0.8,
+          "cases": 2,
+          "predicted": 0.7517954860772682,
+          "observed": 1
+        },
+        {
+          "range": "80–90 %",
+          "from": 0.8,
+          "to": 0.9,
+          "cases": 0,
+          "predicted": null,
+          "observed": null
+        },
+        {
+          "range": "90–100 %",
+          "from": 0.9,
+          "to": 1,
+          "cases": 0,
+          "predicted": null,
+          "observed": null
+        }
+      ],
+      "lowSample": true,
+      "warning": "Solo hay 7 predicciones calificadas; con menos de 30 el resultado aún no dice mucho.",
+      "awaitingGrading": 0
+    },
+    {
+      "league": {
+        "id": 78,
+        "name": "Bundesliga"
+      },
+      "market": "match_result",
+      "label": "Resultado del partido (1X2)",
+      "line": "",
+      "predictions": 8,
+      "favoriteHits": 2,
+      "favoriteAccuracy": 0.25,
+      "logLoss": 0.767977040630461,
+      "brier": 0.2773499715374283,
+      "calibration": [
+        {
+          "range": "0–10 %",
+          "from": 0,
+          "to": 0.1,
+          "cases": 1,
+          "predicted": 0.08011479586367659,
+          "observed": 0
+        },
+        {
+          "range": "10–20 %",
+          "from": 0.1,
+          "to": 0.2,
+          "cases": 4,
+          "predicted": 0.17558659358871181,
+          "observed": 0.5
+        },
+        {
+          "range": "20–30 %",
+          "from": 0.2,
+          "to": 0.3,
+          "cases": 8,
+          "predicted": 0.23551468879861448,
+          "observed": 0.375
+        },
+        {
+          "range": "30–40 %",
+          "from": 0.3,
+          "to": 0.4,
+          "cases": 3,
+          "predicted": 0.34897125262129,
+          "observed": 0.3333333333333333
+        },
+        {
+          "range": "40–50 %",
+          "from": 0.4,
+          "to": 0.5,
+          "cases": 3,
+          "predicted": 0.40653248549326304,
+          "observed": 0.3333333333333333
+        },
+        {
+          "range": "50–60 %",
+          "from": 0.5,
+          "to": 0.6,
+          "cases": 3,
+          "predicted": 0.5520970298713155,
+          "observed": 0.3333333333333333
+        },
+        {
+          "range": "60–70 %",
+          "from": 0.6,
+          "to": 0.7,
+          "cases": 1,
+          "predicted": 0.6136200577591945,
+          "observed": 0
+        },
+        {
+          "range": "70–80 %",
+          "from": 0.7,
+          "to": 0.8,
+          "cases": 1,
+          "predicted": 0.796998957675761,
+          "observed": 0
+        },
+        {
+          "range": "80–90 %",
+          "from": 0.8,
+          "to": 0.9,
+          "cases": 0,
+          "predicted": null,
+          "observed": null
+        },
+        {
+          "range": "90–100 %",
+          "from": 0.9,
+          "to": 1,
+          "cases": 0,
+          "predicted": null,
+          "observed": null
+        }
+      ],
+      "lowSample": true,
+      "warning": "Solo hay 8 predicciones calificadas; con menos de 30 el resultado aún no dice mucho.",
+      "awaitingGrading": 0
+    },
+    {
+      "league": {
+        "id": 61,
+        "name": "Ligue 1"
+      },
+      "market": "match_result",
+      "label": "Resultado del partido (1X2)",
+      "line": "",
+      "predictions": 8,
+      "favoriteHits": 6,
+      "favoriteAccuracy": 0.75,
+      "logLoss": 0.4775956687068928,
+      "brier": 0.15158240565804484,
+      "calibration": [
+        {
+          "range": "0–10 %",
+          "from": 0,
+          "to": 0.1,
+          "cases": 0,
+          "predicted": null,
+          "observed": null
+        },
+        {
+          "range": "10–20 %",
+          "from": 0.1,
+          "to": 0.2,
+          "cases": 3,
+          "predicted": 0.15710610663080074,
+          "observed": 0
+        },
+        {
+          "range": "20–30 %",
+          "from": 0.2,
+          "to": 0.3,
+          "cases": 12,
+          "predicted": 0.2462750412652658,
+          "observed": 0.16666666666666666
+        },
+        {
+          "range": "30–40 %",
+          "from": 0.3,
+          "to": 0.4,
+          "cases": 1,
+          "predicted": 0.33272734062664583,
+          "observed": 0
+        },
+        {
+          "range": "40–50 %",
+          "from": 0.4,
+          "to": 0.5,
+          "cases": 4,
+          "predicted": 0.47399740906242427,
+          "observed": 0.5
+        },
+        {
+          "range": "50–60 %",
+          "from": 0.5,
+          "to": 0.6,
+          "cases": 2,
+          "predicted": 0.524649627504523,
+          "observed": 1
+        },
+        {
+          "range": "60–70 %",
+          "from": 0.6,
+          "to": 0.7,
+          "cases": 2,
+          "predicted": 0.6476824765195095,
+          "observed": 1
+        },
+        {
+          "range": "70–80 %",
+          "from": 0.7,
+          "to": 0.8,
+          "cases": 0,
+          "predicted": null,
+          "observed": null
+        },
+        {
+          "range": "80–90 %",
+          "from": 0.8,
+          "to": 0.9,
+          "cases": 0,
+          "predicted": null,
+          "observed": null
+        },
+        {
+          "range": "90–100 %",
+          "from": 0.9,
+          "to": 1,
+          "cases": 0,
+          "predicted": null,
+          "observed": null
+        }
+      ],
+      "lowSample": true,
+      "warning": "Solo hay 8 predicciones calificadas; con menos de 30 el resultado aún no dice mucho.",
+      "awaitingGrading": 0
+    }
+  ]
+}
