@@ -20,9 +20,9 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
       display: flex; gap: var(--space-2); align-items: flex-start;
       max-width: var(--container); margin: 0 auto;
       padding: var(--space-3) var(--gutter);
-      font-size: var(--text-xs); line-height: 1.45; color: var(--color-text-muted);
+      font-size: var(--text-xs); line-height: 1.45; color: var(--color-text);
     }
-    .icon { flex: none; width: 18px; height: 18px; margin-top: 1px; color: var(--color-market-strong); }
+    .icon { flex: none; width: 18px; height: 18px; margin-top: 1px; color: var(--color-text); }
   `,
 })
 export class LegalNoticeComponent {}

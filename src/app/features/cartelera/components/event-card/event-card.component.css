@@ -1,46 +1,49 @@
 .card {
   position: relative;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  grid-template-areas:
-    'time edge'
-    'teams teams'
-    'meta meta'
-    'issue issue'
-    'outcomes outcomes';
-  gap: var(--space-1) var(--space-4);
+  gap: var(--space-1);
   padding: var(--space-4);
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-lg);
   cursor: pointer;
   transition: border-color var(--duration) var(--ease), box-shadow var(--duration) var(--ease);
 }
 
-.card:hover { border-color: var(--color-border-strong); }
+.card:hover { border-color: var(--color-line); }
 
+/* Seleccionada: borde de acento más grueso (forma, no solo color) y aria-pressed en el botón. */
 .card.is-selected {
   border-color: var(--color-accent);
-  box-shadow: inset 0 0 0 1px var(--color-accent);
+  box-shadow: inset 0 0 0 2px var(--color-accent);
 }
 
 .card:has(.hit:focus-visible) {
-  outline: 2px solid var(--color-focus);
+  outline: 3px solid var(--color-focus);
   outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--color-focus-gap);
 }
 
-.time {
-  grid-area: time;
-  align-self: center;
-  font-size: var(--text-sm);
-  font-weight: 600;
+/* ---------- Arriba: hora o marcador, estado y marca de origen ---------- */
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px var(--space-2);
+  min-height: 24px;
 }
+
+.time { font-size: var(--text-sm); font-weight: 700; }
+.top .match-score { font-size: var(--text-sm); }
+.sep { color: var(--color-text-muted); }
+.note { font-size: var(--text-xs); color: var(--color-text-muted); }
+.origin { margin-left: auto; }
 
 .teams {
-  grid-area: teams;
   font-size: var(--text-md);
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: -0.01em;
+  line-height: 1.35;
 }
 
 /* Botón real que cubre toda la tarjeta (patrón de enlace extendido). */
@@ -62,158 +65,21 @@
 }
 
 @supports selector(:has(*)) {
-  .hit:focus-visible { outline: none; }
+  .hit:focus-visible { outline: none; box-shadow: none; }
 }
 
 .vs { font-weight: 400; color: var(--color-text-muted); }
 
-.meta {
-  grid-area: meta;
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
-}
+.venue { font-size: var(--text-sm); color: var(--color-text-muted); }
 
-.edge {
-  grid-area: edge;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  justify-self: end;
-  align-self: center;
-  gap: var(--space-1);
-  min-width: 0;
-}
+/* ---------- Probabilidades ---------- */
+.probs { display: grid; gap: var(--space-2); margin-top: var(--space-3); min-width: 0; }
 
-/* Siempre neutra: una diferencia con el mercado es desacuerdo, no oportunidad. */
-.pill {
-  padding: 3px 10px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface-muted);
-  color: var(--color-text-muted);
-  font-size: var(--text-xs);
-  font-weight: 500;
-  text-align: right;
-}
+.result { font-size: var(--text-sm); font-weight: 700; margin-top: 2px; }
 
-/* Ayuda: encima del botón extendido de la tarjeta (z-index 1). */
-.help { position: relative; z-index: 2; display: inline-flex; }
-
-.help-btn {
-  display: inline-grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  margin: -6px -6px -6px 0;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: transparent;
-  color: var(--color-text-muted);
-  cursor: help;
-}
-
-.help-btn:hover { color: var(--color-text); background: var(--color-surface-muted); }
-.help-btn svg { width: 18px; height: 18px; }
-
-.tip {
-  position: absolute;
-  top: calc(100% + 8px);
-  right: 0;
-  z-index: 3;
-  width: max-content;
-  max-width: min(260px, calc(100vw - 2 * var(--gutter) - 16px));
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-sm);
-  background: var(--color-text);
-  color: var(--color-surface);
-  font-size: var(--text-xs);
-  font-weight: 400;
-  line-height: 1.45;
-  text-align: left;
-  box-shadow: 0 4px 12px rgba(17, 24, 39, 0.16);
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(-2px);
-  transition: opacity var(--duration) var(--ease), transform var(--duration) var(--ease), visibility var(--duration);
-  pointer-events: none;
-}
-
-.help:hover .tip,
-.help-btn:focus-visible + .tip,
-.help-btn:focus + .tip {
-  opacity: 1;
-  visibility: visible;
-  transform: none;
-}
-
-.issue {
-  grid-area: issue;
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
-}
-
-.outcomes {
-  grid-area: outcomes;
-  display: grid;
-  gap: var(--space-3);
-  margin-top: var(--space-3);
-  min-width: 0;
-}
-
-.bars {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
-  gap: var(--space-3) var(--space-4);
-}
-
-@media (min-width: 640px) {
-  .card {
-    grid-template-columns: 52px minmax(0, 1fr) auto;
-    grid-template-areas:
-      'time teams edge'
-      'time meta edge'
-      '. issue issue'
-      '. outcomes outcomes';
-    column-gap: var(--space-4);
-  }
-
-  .time { align-self: start; padding-top: 2px; }
-  .edge { max-width: 300px; }
-}
-
-/* ---------- Estado del partido ---------- */
-.match-score { margin: 0 0.35em; }
-
-.meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  column-gap: var(--space-2);
-  row-gap: 2px;
-}
-
-/* El chip vacío (por jugar sin pronóstico guardado) no deja hueco. */
-.status:empty { display: none; }
+.line { font-size: var(--text-xs); color: var(--color-text-muted); }
+.line strong { color: var(--color-text); }
 
 /* Aplazado, suspendido, cancelado o adjudicado: la tarjeta se atenúa un poco (además del texto). */
 .card.is-off { background: var(--color-surface-muted); }
 .card.is-off .teams { color: var(--color-text-muted); }
-
-.caption,
-.source {
-  font-size: var(--text-xs);
-  color: var(--color-text-muted);
-}
-
-.caption { font-weight: 600; }
-
-/* Título y marca de origen de las probabilidades de un partido ya empezado. */
-.origin {
-  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2);
-  margin-bottom: calc(-1 * var(--space-1));
-}
-
-.source { display: flex; align-items: center; gap: 6px; margin-top: calc(-1 * var(--space-2)); }
-.source .swatch { width: 12px; }

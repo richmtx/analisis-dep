@@ -21,7 +21,7 @@ import { RouterLink } from '@angular/router';
       display: grid; justify-items: center; gap: var(--space-3); text-align: center;
       max-width: 520px; margin: var(--space-8) auto; padding: var(--space-8) var(--space-6);
     }
-    .icon { width: 40px; height: 40px; color: var(--color-model-strong); }
+    .icon { width: 40px; height: 40px; color: var(--color-text); }
     h1 { font-size: var(--text-xl); letter-spacing: -0.02em; }
     .btn { margin-top: var(--space-2); }
   `,

@@ -1,4 +1,4 @@
-import { FixtureState, MarketSource, MatchScore, OutcomeKey } from '../models';
+import { FixtureState, FixtureStatus, MarketSource, MatchScore, OutcomeKey } from '../models';
 import { agoText } from './date';
 
 /** Estados en los que el partido no se jugará (o no como estaba previsto): sin barras de probabilidad. */
@@ -64,4 +64,29 @@ export function forecastOrigin(state: FixtureState, hasPreMatchPrediction: boole
     kind: hasPreMatchPrediction === false ? 'computed' : 'historic',
     title: 'Probabilidades calculadas con datos previos',
   };
+}
+
+const STATE_TEXT: Record<Exclude<FixtureState, 'live'>, string> = {
+  scheduled: 'Por jugar',
+  finished: 'Final',
+  postponed: 'Aplazado',
+  suspended: 'Suspendido',
+  cancelled: 'Cancelado',
+  awarded: 'Adjudicado',
+};
+
+/**
+ * Estado en texto simple: "Por jugar", "En juego · 67'", "Final", "Aplazado", "Suspendido"…
+ * En juego conserva el detalle que manda el backend (minuto o tiempo).
+ */
+export function statusText(status: FixtureStatus): string {
+  if (status.state !== 'live') return STATE_TEXT[status.state];
+  const label = status.label.trim();
+  if (!label || label === 'En juego') return 'En juego';
+  return label.startsWith('En juego') ? label : `En juego · ${label}`;
+}
+
+/** "Ganó Brentford" o "Empate". */
+export function resultSentence(outcome: OutcomeKey, home: string, away: string): string {
+  return outcome === 'draw' ? 'Empate' : `Ganó ${outcome === 'home' ? home : away}`;
 }

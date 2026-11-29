@@ -52,17 +52,17 @@ import { BoardStore } from '../../core/state/board.store';
     :host { display: inline-flex; align-items: center; gap: var(--space-2); }
     .date {
       min-width: 148px; min-height: var(--touch-min); padding: 0 var(--space-3);
-      border: 1px solid var(--color-border); border-radius: var(--radius-md);
-      background: var(--color-surface); color: var(--color-text);
+      border: 1px solid var(--color-border-strong); border-radius: var(--radius-md);
+      background: var(--color-surface-raised); color: var(--color-text);
       font-size: var(--text-sm); font-weight: 500;
       cursor: pointer;
       transition: border-color var(--duration) var(--ease);
     }
-    .date:hover:not(:disabled) { border-color: var(--color-border-strong); }
+    .date:hover:not(:disabled) { border-color: var(--color-line); }
     .date:disabled { opacity: 0.6; cursor: progress; }
     .date::-webkit-calendar-picker-indicator { cursor: pointer; }
     .icon-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-    .icon-btn:disabled:hover { background: var(--color-surface); border-color: var(--color-border); }
+    .icon-btn:disabled:hover { background: var(--color-surface-raised); border-color: var(--color-border-strong); }
   `,
 })
 export class DateSelectorComponent {

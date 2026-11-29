@@ -6,7 +6,7 @@
 /* Selector segmentado: el activo lleva borde, fondo y negrita (no solo color). */
 .seg {
   display: inline-flex; padding: 2px; gap: 2px;
-  border: 1px solid var(--color-border); border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border-strong); border-radius: var(--radius-sm);
   background: var(--color-surface-muted);
 }
 .seg button {
@@ -17,9 +17,11 @@
   transition: background-color var(--duration) var(--ease), color var(--duration) var(--ease);
 }
 .seg button:hover { color: var(--color-text); }
+/* Activo: borde y subrayado naranjas y negritas (el acento queda para pestañas, ruta y foco). */
 .seg button[aria-pressed='true'] {
-  background: var(--color-surface); color: var(--color-text); font-weight: 700;
-  border-color: var(--color-border-strong);
+  background: var(--color-surface-raised); color: var(--color-text); font-weight: 700;
+  border-color: var(--color-line);
+  box-shadow: inset 0 -3px 0 var(--color-line);
 }
 
 .league, .team { display: grid; gap: var(--space-2); }
@@ -43,10 +45,10 @@
   font-family: var(--font-mono); font-size: var(--text-sm); font-weight: 600;
   cursor: help;
 }
-.chip--G { background: var(--color-win-bg); color: var(--color-win-text); border-color: color-mix(in srgb, var(--color-win-text) 25%, transparent); }
-.chip--E { background: var(--color-draw-bg); color: var(--color-draw-text); border-color: color-mix(in srgb, var(--color-draw-text) 20%, transparent); }
-.chip--P { background: var(--color-loss-bg); color: var(--color-loss-text); border-color: color-mix(in srgb, var(--color-loss-text) 25%, transparent); }
-.chip:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.chip--G { background: var(--seg-home); color: var(--seg-text); border-color: var(--seg-home); }
+.chip--E { background: var(--mkt-draw); color: var(--mkt-text); border-color: var(--mkt-draw); }
+.chip--P { background: var(--color-surface-raised); color: var(--color-text); border-color: var(--color-line); border-style: dashed; }
+.chip:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
 .abbr { font-size: 0.6875rem; line-height: 1.2; color: var(--color-text-muted); }
 
 /* Detalle del partido: arriba de la ficha, alineado al borde más cercano del panel. */
@@ -55,9 +57,10 @@
   display: grid; width: max-content; max-width: 230px;
   padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-sm);
-  background: var(--color-text); color: var(--color-surface);
+  border: 1px solid var(--color-line);
+  background: var(--color-surface-raised); color: var(--color-text);
   font-size: var(--text-xs); line-height: 1.45;
-  box-shadow: 0 4px 12px rgba(17, 24, 39, 0.16);
+  box-shadow: 0 4px 12px var(--shadow-color);
   opacity: 0; visibility: hidden; transform: translateY(2px);
   transition: opacity var(--duration) var(--ease), transform var(--duration) var(--ease), visibility var(--duration);
   pointer-events: none;

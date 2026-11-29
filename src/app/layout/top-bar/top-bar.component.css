@@ -1,6 +1,8 @@
+/* Barra superior: superficie un poco más clara que el fondo, con línea naranja abajo. */
 .bar {
   background: var(--color-surface);
-  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text);
+  border-bottom: 1px solid var(--color-line);
 }
 
 .inner {
@@ -22,9 +24,13 @@
   font-weight: 700;
   font-size: var(--text-lg);
   letter-spacing: -0.02em;
+  color: var(--color-text);
 }
 
 .logo { width: 32px; height: 32px; flex: none; }
+.logo-bg { fill: var(--color-line); }
+.logo-line { stroke: var(--color-on-secondary); }
+.logo-dot { fill: var(--color-on-secondary); }
 
 .nav { order: 3; flex: 1 1 100%; min-width: 0; }
 
@@ -36,6 +42,7 @@
 }
 
 .nav-link {
+  position: relative;
   display: inline-flex;
   align-items: center;
   min-height: var(--touch-min);
@@ -48,12 +55,26 @@
   transition: background-color var(--duration) var(--ease), color var(--duration) var(--ease);
 }
 
-.nav-link:hover { color: var(--color-text); background: var(--color-surface-muted); }
+.nav-link:hover {
+  color: var(--color-text);
+  background: var(--color-surface-muted);
+}
 
+/* Ruta activa: subrayado de acento y negritas (no depende solo del color). */
 .nav-link.is-active {
-  color: var(--color-model-strong);
-  background: var(--color-model-soft);
-  font-weight: 600;
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+.nav-link.is-active::after {
+  content: '';
+  position: absolute;
+  left: var(--space-3);
+  right: var(--space-3);
+  bottom: 6px;
+  height: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
 }
 
 .date { margin-left: auto; }

@@ -1,19 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { JournalEntry, JournalGroup, JournalPage, OutcomeKey, Probs } from '../../../../core/models';
-import { scoreText } from '../../../../core/utils/match-status';
+import { JournalEntry, JournalGroup, JournalPage, OutcomeKey } from '../../../../core/models';
+import { resultSentence, scoreText } from '../../../../core/utils/match-status';
 import { MatchStatusComponent } from '../../../../shared/components/match-status/match-status.component';
+import { OutcomeBarComponent, OutcomeTriple } from '../../../../shared/components/outcome-bar/outcome-bar.component';
 import { MxCompactDateTimePipe } from '../../../../shared/pipes/mx-compact-date-time.pipe';
-import { fixed, pct, TIE } from '../../journal-format';
-
-const OUTCOMES: OutcomeKey[] = ['home', 'draw', 'away'];
-
-/** Probabilidad de un resultado para mostrar. */
-interface ProbCell {
-  outcome: OutcomeKey;
-  pct: string;
-  /** Fue el resultado del partido. */
-  hit: boolean;
-}
+import { fixed, TIE } from '../../journal-format';
 
 type Closer = 'model' | 'market' | 'tie';
 
@@ -23,11 +14,12 @@ interface EntryView {
   competition: string;
   score: string | null;
   scoreSr: string | null;
+  /** Resultado al minuto 90 (solo terminados que cuentan). */
+  result: OutcomeKey | null;
+  /** "Ganó Brentford" o "Empate". */
   resultText: string | null;
-  model: ProbCell[];
-  modelSr: string;
-  market: ProbCell[] | null;
-  marketSr: string | null;
+  model: OutcomeTriple;
+  market: OutcomeTriple | null;
   marketLabel: string | null;
   metrics: { model: string; market: string | null } | null;
   closerText: string | null;
@@ -36,11 +28,11 @@ interface EntryView {
 /**
  * Una sección de la bitácora ("Próximos" o "Terminados") con su contador, su paginación y sus
  * estados de carga, error y vacío. En pantallas anchas es una tabla; en angostas, tarjetas
- * (sin scroll horizontal).
+ * (sin scroll horizontal). Modelo y mercado se muestran como barras únicas de tres segmentos.
  */
 @Component({
   selector: 'app-journal-list',
-  imports: [MatchStatusComponent, MxCompactDateTimePipe],
+  imports: [MatchStatusComponent, MxCompactDateTimePipe, OutcomeBarComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './journal-list.component.html',
   styleUrl: './journal-list.component.css',
@@ -69,14 +61,6 @@ export function journalSectionTitleId(group: JournalGroup): string {
   return `journal-${group}-title`;
 }
 
-function cells(p: Probs, result: OutcomeKey | null): ProbCell[] {
-  return OUTCOMES.map((o) => ({ outcome: o, pct: pct(p[o]), hit: o === result }));
-}
-
-function probsSr(who: string, p: Probs, e: JournalEntry): string {
-  return `${who}: ${e.home.name} ${pct(p.home)}, empate ${pct(p.draw)}, ${e.away.name} ${pct(p.away)}`;
-}
-
 function toView(e: JournalEntry): EntryView {
   const result = e.metricsGroup === 'finished' ? e.result : null;
   const goals = e.score && e.status.state !== 'scheduled' ? (e.score.fulltime ?? { home: e.score.home, away: e.score.away }) : null;
@@ -94,12 +78,11 @@ function toView(e: JournalEntry): EntryView {
     entry: e,
     competition: e.round ? `${e.league.name} · ${e.round}` : e.league.name,
     score: goals ? scoreText(goals) : null,
-    scoreSr: goals ? `${goals.home} a ${goals.away}` : null,
-    resultText: result ? (result === 'draw' ? 'Empate' : `Gana ${result === 'home' ? e.home.name : e.away.name}`) : null,
-    model: cells(e.model, result),
-    modelSr: probsSr('Modelo', e.model, e),
-    market: e.market ? cells(e.market, result) : null,
-    marketSr: e.market ? probsSr('Mercado', e.market, e) : null,
+    scoreSr: goals ? `${e.home.name} ${goals.home}, ${e.away.name} ${goals.away}` : null,
+    result,
+    resultText: result ? resultSentence(result, e.home.name, e.away.name) : null,
+    model: { home: e.model.home, draw: e.model.draw, away: e.model.away },
+    market: e.market ? { home: e.market.home, draw: e.market.draw, away: e.market.away } : null,
     marketLabel: e.market?.source.label ?? null,
     metrics: e.metrics
       ? { model: fixed(e.metrics.model.logLoss), market: e.metrics.market ? fixed(e.metrics.market.logLoss) : null }

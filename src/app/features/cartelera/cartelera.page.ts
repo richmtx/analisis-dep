@@ -14,14 +14,13 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { BoardStore } from '../../core/state/board.store';
 import { updatedAgoText } from '../../core/utils/date';
-import { ModelMarketLegendComponent } from '../../shared/components/model-market-legend/model-market-legend.component';
 import { AnalysisPanelComponent } from './components/analysis-panel/analysis-panel.component';
 import { EventListComponent } from './components/event-list/event-list.component';
 import { LeagueTabsComponent } from './components/league-tabs/league-tabs.component';
 
 @Component({
   selector: 'app-cartelera-page',
-  imports: [LeagueTabsComponent, ModelMarketLegendComponent, EventListComponent, AnalysisPanelComponent],
+  imports: [LeagueTabsComponent, EventListComponent, AnalysisPanelComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './cartelera.page.html',
   styleUrl: './cartelera.page.css',

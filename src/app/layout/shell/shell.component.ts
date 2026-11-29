@@ -29,13 +29,13 @@ import { TopBarComponent } from '../top-bar/top-bar.component';
     .footer {
       position: sticky; bottom: 0; z-index: 10;
       background: var(--color-surface);
-      border-top: 1px solid var(--color-border);
+      border-top: 1px solid var(--color-line);
     }
     .skip-link {
       position: absolute; left: var(--space-2); top: var(--space-2); z-index: 100;
       min-height: var(--touch-min); padding: 0 var(--space-4);
       border: 0; border-radius: var(--radius-sm);
-      background: var(--color-text); color: var(--color-surface); font-weight: 600;
+      background: var(--color-accent); color: var(--color-on-accent); font-weight: 600;
       transform: translateY(-200%);
     }
     .skip-link:focus-visible { transform: none; }

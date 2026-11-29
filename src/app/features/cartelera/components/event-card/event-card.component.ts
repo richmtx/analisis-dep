@@ -1,30 +1,28 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { SportEvent } from '../../../../core/models';
-import {
-  EDGE_HELP,
-  edgeText,
-  hasMarket,
-  hasModel,
-  largestEdge,
-  modelIssueText,
-  outcomeLabel,
-} from '../../../../core/utils/edge';
+import { hasModel, modelIssueText } from '../../../../core/utils/edge';
 import {
   forecastOrigin,
   isOffState,
-  marketSourceText,
   outcomeOf,
   regulationNote,
+  resultSentence,
   scoreText,
 } from '../../../../core/utils/match-status';
 import { ForecastOriginComponent } from '../../../../shared/components/forecast-origin/forecast-origin.component';
 import { MatchStatusComponent } from '../../../../shared/components/match-status/match-status.component';
-import { ProbabilityBarComponent } from '../../../../shared/components/probability-bar/probability-bar.component';
+import { OutcomeBarComponent, toTriple } from '../../../../shared/components/outcome-bar/outcome-bar.component';
 import { MxTimePipe } from '../../../../shared/pipes/mx-time.pipe';
 
+/**
+ * Tarjeta de partido de la cartelera, en tres partes:
+ * 1. Hora (o marcador) con el estado, equipos y estadio.
+ * 2. Una sola barra de tres segmentos con las probabilidades del modelo.
+ * 3. Una línea de texto con el mercado. El detalle (desacuerdo, origen del mercado) va en el panel.
+ */
 @Component({
   selector: 'app-event-card',
-  imports: [MxTimePipe, ProbabilityBarComponent, MatchStatusComponent, ForecastOriginComponent],
+  imports: [MxTimePipe, OutcomeBarComponent, MatchStatusComponent, ForecastOriginComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './event-card.component.html',
   styleUrl: './event-card.component.css',
@@ -32,24 +30,24 @@ import { MxTimePipe } from '../../../../shared/pipes/mx-time.pipe';
 export class EventCardComponent {
   readonly event = input.required<SportEvent>();
   readonly selected = input(false);
-  /** Instante de referencia para "capturado hace…" (cuando llegó la cartelera). */
+  /** Lo sigue enviando la lista; el "capturado hace…" ahora solo se muestra en el panel. */
   readonly now = input(0);
   readonly eventSelect = output<string>();
 
-  protected readonly help = EDGE_HELP;
-  protected readonly tipId = computed(() => `edge-tip-${this.event().id}`);
-
   protected readonly state = computed(() => this.event().status.state);
-  /** Aplazado, suspendido, cancelado o adjudicado: solo el estado, sin barras. */
+  /** Aplazado, suspendido, cancelado o adjudicado: solo el estado, sin barra. */
   protected readonly off = computed(() => isOffState(this.state()));
-  /** En juego o terminado: de dónde salen las probabilidades (guardadas antes, calculadas después o históricas). */
-  protected readonly origin = computed(() => forecastOrigin(this.state(), this.event().hasPreMatchPrediction));
+  /** Origen de las probabilidades: pronóstico previo, calculado después o histórico. */
+  protected readonly origin = computed(() => {
+    const ev = this.event();
+    if (this.off() || !this.modelOk()) return null;
+    if (ev.hasPreMatchPrediction === true) return 'saved' as const;
+    return forecastOrigin(this.state(), ev.hasPreMatchPrediction)?.kind ?? null;
+  });
 
   protected readonly modelOk = computed(() => hasModel(this.event().probabilities));
-  protected readonly marketOk = computed(() => hasMarket(this.event().probabilities));
-  protected readonly showBars = computed(() => !this.off() && (this.modelOk() || this.marketOk()));
 
-  /** Marcador visible junto a los equipos (en juego, terminado o adjudicado con marcador). */
+  /** Marcador en lugar de la hora cuando el partido ya empezó o terminó. */
   protected readonly score = computed(() => {
     const score = this.event().score;
     if (!score || this.state() === 'scheduled') return null;
@@ -62,34 +60,25 @@ export class EventCardComponent {
     return this.state() === 'finished' && score ? outcomeOf(score) : null;
   });
 
+  /** "Ganó Brentford" o "Empate". */
+  protected readonly resultText = computed(() => {
+    const r = this.result();
+    return r ? resultSentence(r, this.event().home.name, this.event().away.name) : null;
+  });
+
   /** Motivo en lenguaje claro si el modelo no predijo este partido. */
   protected readonly issue = computed(() => {
-    if (this.off()) return null;
     const error = this.event().modelError;
     return error ? modelIssueText(error) : null;
   });
 
-  protected readonly edgeLabel = computed(() => {
-    const edge = largestEdge(this.event().probabilities);
-    return edge ? edgeText(edge, this.event()) : null;
-  });
+  protected readonly model = computed(() => toTriple(this.event().probabilities, (p) => p.model));
+  protected readonly market = computed(() => toTriple(this.event().probabilities, (p) => p.market));
 
-  /** "Mercado: Pinnacle · capturado hace 6 h" o "Mercado: Pinnacle al cierre". */
+  /** "42 % · 25 % · 32 %". */
   protected readonly marketText = computed(() => {
-    const source = this.event().marketSource;
-    return source && this.marketOk() ? `Mercado: ${marketSourceText(source, this.now() || Date.now())}` : null;
+    const m = this.market();
+    if (!m) return null;
+    return [m.home, m.draw, m.away].map((v) => `${Math.round(v * 100)} %`).join(' · ');
   });
-
-  protected readonly outcomes = computed(() =>
-    this.event().probabilities.map((p) => ({
-      ...p,
-      label: outcomeLabel(p.outcome, this.event()),
-      result: p.outcome === this.result(),
-    })),
-  );
-
-  /** Escape cierra la ayuda (WCAG 1.4.13). */
-  protected blur(event: Event): void {
-    (event.target as HTMLElement).blur();
-  }
 }

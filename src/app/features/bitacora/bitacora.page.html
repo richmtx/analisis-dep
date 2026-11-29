@@ -18,24 +18,26 @@
   />
   <div class="season-field">
     <label for="journal-season">Temporada</label>
-    <select
-      #season
-      id="journal-season"
-      class="select"
-      (change)="onSeason(season)"
-    >
-      <option value="todas" [selected]="store.filters().season === null">Todas las temporadas</option>
-      @for (o of store.seasonOptions(); track o.year) {
-        <option [value]="o.year" [selected]="store.filters().season === o.year">
-          {{ o.label }}{{ o.isCurrent ? ' (actual)' : '' }}
-        </option>
-      }
-      <!-- Temporada de la URL que aún no está en la lista: se conserva visible. -->
-      @let chosen = store.filters().season;
-      @if (chosen !== null && !store.seasonOptions().length) {
-        <option [value]="chosen" selected>{{ chosen }}</option>
-      }
-    </select>
+    <span class="select-wrap">
+      <select
+        #season
+        id="journal-season"
+        class="select"
+        (change)="onSeason(season)"
+      >
+        <option value="todas" [selected]="store.filters().season === null">Todas las temporadas</option>
+        @for (o of store.seasonOptions(); track o.year) {
+          <option [value]="o.year" [selected]="store.filters().season === o.year">
+            {{ o.label }}{{ o.isCurrent ? ' (actual)' : '' }}
+          </option>
+        }
+        <!-- Temporada de la URL que aún no está en la lista: se conserva visible. -->
+        @let chosen = store.filters().season;
+        @if (chosen !== null && !store.seasonOptions().length) {
+          <option [value]="chosen" selected>{{ chosen }}</option>
+        }
+      </select>
+    </span>
   </div>
 </div>
 

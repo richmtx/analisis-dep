@@ -12,75 +12,81 @@
           {{ ev.home.name }} <span class="vs">vs</span> {{ ev.away.name }}
         }
       </h2>
-      @if (ev.status.state !== 'scheduled' || ev.hasPreMatchPrediction) {
-        <p class="status-row">
-          <app-match-status [status]="ev.status" [saved]="ev.hasPreMatchPrediction" />
-          @if (score()?.note; as note) { <span class="mono muted">{{ note }}</span> }
-        </p>
-      }
+      <p class="status-row">
+        <app-match-status [status]="ev.status" />
+        @if (score()?.note; as note) { <span class="mono muted">({{ note }})</span> }
+      </p>
       <p class="meta">
         <time class="mono" [attr.datetime]="ev.startTime">{{ ev.startTime | mxTime }}</time>
-        <span class="muted">&nbsp;· hora de México</span>
-        · {{ ev.venue ?? 'Estadio: Sin datos' }} · {{ ev.surface ?? 'Superficie: Sin datos' }}
+        <span>&nbsp;· hora de México</span>
+        · {{ ev.venue ?? 'Estadio: sin datos' }} · {{ ev.surface ?? 'Superficie: sin datos' }}
       </p>
     </header>
 
     <section class="block" aria-labelledby="ap-prob">
-      <h3 id="ap-prob" class="section-title">{{ origin()?.title ?? 'Probabilidad estimada' }}</h3>
-      @if (origin(); as o) {
-        @if (!off()) { <app-forecast-origin [kind]="o.kind" /> }
-      }
+      <div class="prob-head">
+        <h3 id="ap-prob" class="section-title">{{ origin()?.title ?? 'Probabilidad estimada' }}</h3>
+        @if (originKind(); as kind) {
+          <app-forecast-origin [kind]="kind" />
+        }
+      </div>
+
       @if (off()) {
         <p class="status-line">
           <strong>{{ ev.status.label }}</strong><span class="muted"> · sin probabilidades que mostrar para este partido.</span>
         </p>
       } @else {
-      @if (!modelOk()) {
-        <p class="status-line">
-          <strong>Sin predicción</strong>@if (issue(); as reason) {<span class="muted"> · {{ reason }}</span>}
-        </p>
-      }
-      @if (!marketOk()) {
-        <p class="status-line muted">Sin cuota de mercado</p>
-      }
-      @if (modelOk() || marketOk()) {
-        <div class="bars">
-          @for (o of outcomes(); track o.outcome) {
-            <app-probability-bar
-              [label]="o.label"
-              [model]="o.model"
-              [market]="o.market"
-              [ci]="o.ci"
-              [ciLevel]="a?.confidenceLevel ?? 0.8"
-              [result]="o.result"
-            />
+        <div class="bar-group">
+          <p class="bar-label">Modelo</p>
+          @if (model(); as m) {
+            <app-outcome-bar [probs]="m" [homeName]="ev.home.name" [awayName]="ev.away.name" [names]="true" [result]="result()" label="Modelo" />
+          } @else {
+            <p class="status-line">
+              <strong>Sin predicción</strong>@if (issue(); as reason) {<span class="muted"> · {{ reason }}</span>}
+            </p>
           }
         </div>
-      }
-      @if (market(); as m) {
-        <p class="source">
-          <i class="swatch swatch--market" aria-hidden="true"></i>
-          <span>
-            <strong>Mercado: {{ m.text }}</strong>
-            @if (m.capturedAt) { <span class="muted">· <time class="mono" [attr.datetime]="m.capturedAt">{{ m.capturedAt | mxDateTime }}</time></span> }
-            <br /><span class="muted">{{ m.detail }}</span>
-          </span>
-        </p>
-      }
-      }
-      @if (!off() && elo(); as e) {
-        <p class="elo mono">
-          <span aria-hidden="true">Elo: {{ e.home }} % · {{ e.draw }} % · {{ e.away }} %</span>
-          <span class="visually-hidden">
-            Modelo Elo, secundario: {{ ev.home.name }} {{ e.home }} %, empate {{ e.draw }} %, {{ ev.away.name }} {{ e.away }} %
-          </span>
-        </p>
-      }
-      @if (hasIntervals()) {
-        <p class="note">
-          El recuadro sobre la barra del modelo marca su intervalo de confianza: el rango donde
-          probablemente está la probabilidad real.
-        </p>
+
+        @if (resultText(); as text) {
+          <p class="result">{{ text }}</p>
+        }
+
+        <div class="bar-group">
+          <p class="bar-label">Mercado</p>
+          @if (marketProbs(); as mk) {
+            <app-outcome-bar size="sm" tone="market" [probs]="mk" [homeName]="ev.home.name" [awayName]="ev.away.name" [result]="result()" label="Mercado" />
+            @if (market(); as m) {
+              <p class="source">
+                {{ m.text }}@if (m.capturedAt) {<span class="muted"> · <time class="mono" [attr.datetime]="m.capturedAt">{{ m.capturedAt | mxDateTime }}</time></span>}
+              </p>
+              <p class="source muted">{{ m.detail }}</p>
+            }
+          } @else {
+            <p class="status-line muted">Sin cuota de mercado</p>
+          }
+        </div>
+
+        @if (disagreement(); as text) {
+          <div class="disagree" role="note">
+            <p class="disagree-text">{{ text }}</p>
+            <p class="note">{{ edgeHelp }}</p>
+          </div>
+        }
+
+        @if (elo(); as e) {
+          <p class="elo mono">
+            <span aria-hidden="true">Elo: {{ e.home }} % · {{ e.draw }} % · {{ e.away }} %</span>
+            <span class="visually-hidden">
+              Modelo Elo, secundario: {{ ev.home.name }} {{ e.home }} %, empate {{ e.draw }} %, {{ ev.away.name }} {{ e.away }} %
+            </span>
+          </p>
+        }
+        @if (intervals(); as ci) {
+          <p class="note">
+            Intervalo de confianza del modelo ({{ ci.level }} %), el rango donde probablemente está la
+            probabilidad real: <span class="mono">{{ ci.text }}</span>.
+          </p>
+        }
       }
     </section>
 
@@ -190,19 +196,23 @@
       <div class="head">
         <span class="sk-line section-title"><span class="bone" style="width: 12em"></span></span>
         <span class="sk-line title"><span class="bone" style="width: 75%"></span></span>
+        <span class="sk-line status-row"><span class="bone" style="width: 5em"></span></span>
         <span class="sk-line meta"><span class="bone" style="width: 85%"></span></span>
       </div>
       <div class="block">
         <span class="sk-line section-title"><span class="bone" style="width: 13em"></span></span>
-        <div class="bars">
-          @for (i of [1, 2, 3]; track i) {
-            <span class="sk-bar">
-              <span class="sk-line sk-bar-row"><span class="bone" style="width: 55%"></span></span>
-              <span class="sk-track sk-track--model"></span>
-              <span class="sk-track sk-track--market"></span>
-            </span>
-          }
-        </div>
+        <span class="sk-bar">
+          <span class="sk-line bar-label"><span class="bone" style="width: 4em"></span></span>
+          <span class="sk-line sk-names"><span class="bone" style="width: 100%"></span></span>
+          <span class="sk-track sk-track--lg"></span>
+        </span>
+        <span class="sk-bar">
+          <span class="sk-line bar-label"><span class="bone" style="width: 4.5em"></span></span>
+          <span class="sk-track sk-track--sm"></span>
+          <span class="sk-line source"><span class="bone" style="width: 14em"></span></span>
+          <span class="sk-line source"><span class="bone" style="width: 18em"></span></span>
+        </span>
+        <span class="sk-box sk-box--note"></span>
         <span class="sk-line elo"><span class="bone" style="width: 12em"></span></span>
       </div>
       <div class="block">

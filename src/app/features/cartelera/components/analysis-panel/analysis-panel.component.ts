@@ -1,21 +1,24 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { EventAnalysis, SportEvent } from '../../../../core/models';
 import {
+  disagreementText,
+  EDGE_HELP,
   hasMarket,
   hasModel,
+  largestEdge,
   modelIssueText,
   outcomeLabel,
-  outcomeLongLabel,
   signed,
 } from '../../../../core/utils/edge';
 import { IndicatorCardComponent } from '../../../../shared/components/indicator-card/indicator-card.component';
-import { ProbabilityBarComponent } from '../../../../shared/components/probability-bar/probability-bar.component';
+import { OutcomeBarComponent, toTriple } from '../../../../shared/components/outcome-bar/outcome-bar.component';
 import {
   forecastOrigin,
   isOffState,
   marketSourceText,
   outcomeOf,
   regulationNote,
+  resultSentence,
   scoreText,
 } from '../../../../core/utils/match-status';
 import { ForecastOriginComponent } from '../../../../shared/components/forecast-origin/forecast-origin.component';
@@ -38,7 +41,7 @@ interface Indicator {
     MxTimePipe,
     MxDateTimePipe,
     PctPipe,
-    ProbabilityBarComponent,
+    OutcomeBarComponent,
     IndicatorCardComponent,
     RecentFormComponent,
     HeadToHeadComponent,
@@ -60,6 +63,7 @@ export class AnalysisPanelComponent {
   readonly retry = output<void>();
 
   protected readonly signed = signed;
+  protected readonly edgeHelp = EDGE_HELP;
 
   protected readonly modelOk = computed(() => hasModel(this.event()?.probabilities ?? []));
   protected readonly marketOk = computed(() => hasMarket(this.event()?.probabilities ?? []));
@@ -71,6 +75,14 @@ export class AnalysisPanelComponent {
   protected readonly origin = computed(() => {
     const ev = this.event();
     return ev ? forecastOrigin(ev.status.state, ev.hasPreMatchPrediction) : null;
+  });
+
+  /** Marca pequeña: "Pronóstico previo", "Calculado después…" o "Datos históricos". */
+  protected readonly originKind = computed(() => {
+    const ev = this.event();
+    if (!ev || this.off() || !this.modelOk()) return null;
+    if (ev.hasPreMatchPrediction === true) return 'saved' as const;
+    return this.origin()?.kind ?? null;
   });
 
   protected readonly score = computed(() => {
@@ -101,8 +113,6 @@ export class AnalysisPanelComponent {
     };
   });
 
-  protected readonly hasIntervals = computed(() => !!this.analysis()?.intervals?.length && this.modelOk());
-
   /** Motivo en lenguaje claro si el modelo no predijo este partido. */
   protected readonly issue = computed(() => {
     const error = this.analysis()?.modelError ?? this.event()?.modelError;
@@ -117,16 +127,36 @@ export class AnalysisPanelComponent {
     return { home: pct(elo.home), draw: pct(elo.draw), away: pct(elo.away) };
   });
 
-  protected readonly outcomes = computed(() => {
+  protected readonly model = computed(() => toTriple(this.event()?.probabilities ?? [], (p) => p.model));
+  protected readonly marketProbs = computed(() => toTriple(this.event()?.probabilities ?? [], (p) => p.market));
+
+  /** "Ganó Brentford" o "Empate". */
+  protected readonly resultText = computed(() => {
     const ev = this.event();
-    if (!ev) return [];
-    const intervals = this.analysis()?.intervals ?? [];
-    return ev.probabilities.map((p) => ({
-      ...p,
-      label: outcomeLongLabel(p.outcome, ev),
-      ci: intervals.find((i) => i.outcome === p.outcome) ?? null,
-      result: p.outcome === this.result(),
-    }));
+    const r = this.result();
+    return ev && r ? resultSentence(r, ev.home.name, ev.away.name) : null;
+  });
+
+  /** "El modelo da a Manchester United 5 puntos menos que el mercado." */
+  protected readonly disagreement = computed(() => {
+    const ev = this.event();
+    if (!ev || !this.modelOk() || !this.marketOk()) return null;
+    const edge = largestEdge(ev.probabilities);
+    return edge ? disagreementText(edge, ev) : null;
+  });
+
+  /** Intervalo de confianza del modelo en texto: "Brentford 35–49 % · Empate 20–30 % · …". */
+  protected readonly intervals = computed(() => {
+    const ev = this.event();
+    const a = this.analysis();
+    if (!ev || !a?.intervals?.length || !this.modelOk()) return null;
+    const pct = (v: number) => Math.round(v * 100);
+    const name = { home: ev.home.name, draw: 'Empate', away: ev.away.name };
+    const parts = (['home', 'draw', 'away'] as const)
+      .map((k) => a.intervals!.find((i) => i.outcome === k))
+      .filter((i) => !!i)
+      .map((i) => `${name[i.outcome]} ${pct(i.low)}–${pct(i.high)} %`);
+    return { level: Math.round((a.confidenceLevel ?? 0.8) * 100), text: parts.join(' · ') };
   });
 
   protected readonly indicators = computed<Indicator[]>(() => {

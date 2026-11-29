@@ -1,81 +1,57 @@
 @let ev = event();
 @let sc = score();
 <article class="card" [class.is-selected]="selected()" [class.is-off]="off()">
-  <time class="time mono" [attr.datetime]="ev.startTime">{{ ev.startTime | mxTime }}</time>
+  <p class="top">
+    @if (sc) {
+      <span class="match-score mono" aria-hidden="true">{{ sc.text }}</span>
+      <span class="visually-hidden">Marcador: {{ ev.home.name }} {{ sc.home }}, {{ ev.away.name }} {{ sc.away }}.</span>
+    } @else {
+      <time class="time mono" [attr.datetime]="ev.startTime">{{ ev.startTime | mxTime }}</time>
+    }
+    <span class="sep" aria-hidden="true">·</span>
+    <app-match-status [status]="ev.status" />
+    @if (sc?.note; as note) {
+      <span class="note mono">({{ note }})</span>
+    }
+    @if (origin(); as kind) {
+      <app-forecast-origin class="origin" [kind]="kind" />
+    }
+  </p>
 
   <h3 class="teams">
-    <button
-      type="button"
-      class="hit"
-      [attr.aria-pressed]="selected()"
-      (click)="eventSelect.emit(ev.id)"
-    >
-      @if (sc) {
-        {{ ev.home.name }}
-        <span class="match-score mono" aria-hidden="true">{{ sc.text }}</span>
-        <span class="visually-hidden">{{ sc.home }} a {{ sc.away }}</span>
-        {{ ev.away.name }}
-      } @else {
-        {{ ev.home.name }} <span class="vs">vs</span> {{ ev.away.name }}
-      }
+    <button type="button" class="hit" [attr.aria-pressed]="selected()" (click)="eventSelect.emit(ev.id)">
+      {{ ev.home.name }} <span class="vs">vs</span> {{ ev.away.name }}
     </button>
   </h3>
 
-  <p class="meta">
-    <app-match-status class="status" [status]="ev.status" [saved]="ev.hasPreMatchPrediction" />
-    @if (sc?.note; as note) {
-      <span class="mono">{{ note }}</span><span aria-hidden="true"> · </span>
-    }
-    <!-- Sin superficie solo se muestra el estadio; el panel de análisis sí indica "Sin datos". -->
-    <span>{{ ev.venue ?? 'Estadio: Sin datos' }}@if (ev.surface) { · {{ ev.surface }}}</span>
-  </p>
+  <p class="venue">{{ ev.venue ?? 'Estadio: sin datos' }}</p>
 
-  <div class="edge">
-    @if (off()) {
-      <!-- Sin pronóstico que comparar: el estado ya se muestra en texto. -->
-    } @else if (!modelOk()) {
-      <span class="pill">Sin predicción</span>
-    } @else if (!marketOk()) {
-      <span class="pill">Sin cuota de mercado</span>
-    } @else if (edgeLabel()) {
-      <span class="pill mono">{{ edgeLabel() }}</span>
-      <span class="help">
-        <button
-          type="button"
-          class="help-btn"
-          aria-label="Qué significa la diferencia entre modelo y mercado"
-          [attr.aria-describedby]="tipId()"
-          (keydown.escape)="blur($event)"
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8v.01" />
-          </svg>
-        </button>
-        <span class="tip" role="tooltip" [id]="tipId()">{{ help }}</span>
-      </span>
-    }
-  </div>
-
-  @if (issue(); as reason) {
-    <p class="issue">{{ reason }}</p>
-  }
-
-  @if (showBars()) {
-    <div class="outcomes">
-      @if (origin(); as o) {
-        <div class="origin">
-          <p class="caption">{{ o.title }}</p>
-          <app-forecast-origin [kind]="o.kind" />
-        </div>
+  @if (!off()) {
+    <div class="probs">
+      @if (model(); as m) {
+        <app-outcome-bar
+          [probs]="m"
+          [homeName]="ev.home.name"
+          [awayName]="ev.away.name"
+          [names]="true"
+          [result]="result()"
+          label="Modelo"
+        />
+      } @else {
+        <p class="line"><strong>Sin predicción</strong>@if (issue(); as reason) {<span>{{ ' · ' + reason }}</span>}</p>
       }
-      <div class="bars">
-        @for (o of outcomes(); track o.outcome) {
-          <app-probability-bar [label]="o.label" [model]="o.model" [market]="o.market" [result]="o.result" />
+
+      @if (resultText(); as text) {
+        <p class="result">{{ text }}</p>
+      }
+
+      <p class="line">
+        @if (marketText(); as text) {
+          Mercado: <span class="mono">{{ text }}</span>
+        } @else {
+          Sin cuota de mercado
         }
-      </div>
-      @if (marketText(); as text) {
-        <p class="source"><i class="swatch swatch--market" aria-hidden="true"></i>{{ text }}</p>
-      }
+      </p>
     </div>
   }
 </article>

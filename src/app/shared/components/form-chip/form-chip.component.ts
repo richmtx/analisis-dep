@@ -26,9 +26,10 @@ const LABELS: Record<FormResult, { letter: string; text: string }> = {
       font-family: var(--font-mono); font-size: var(--text-sm); font-weight: 600;
       border: 1px solid transparent;
     }
-    :host(.chip--W) { background: var(--color-win-bg); color: var(--color-win-text); border-color: color-mix(in srgb, var(--color-win-text) 25%, transparent); }
-    :host(.chip--D) { background: var(--color-draw-bg); color: var(--color-draw-text); border-color: color-mix(in srgb, var(--color-draw-text) 20%, transparent); }
-    :host(.chip--L) { background: var(--color-loss-bg); color: var(--color-loss-text); border-color: color-mix(in srgb, var(--color-loss-text) 25%, transparent); }
+    /* G naranja, E gris y P con borde punteado; la letra siempre se lee (≥5:1). */
+    :host(.chip--W) { background: var(--seg-home); color: var(--seg-text); border-color: var(--seg-home); }
+    :host(.chip--D) { background: var(--mkt-draw); color: var(--mkt-text); border-color: var(--mkt-draw); }
+    :host(.chip--L) { background: var(--color-surface-raised); color: var(--color-text); border-color: var(--color-line); border-style: dashed; }
   `,
 })
 export class FormChipComponent {

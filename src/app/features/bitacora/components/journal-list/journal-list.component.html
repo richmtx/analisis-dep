@@ -48,9 +48,9 @@
   } @else {
     <div class="stale-target content" [class.is-stale]="stale()" [inert]="stale()">
       <p class="legend">
-        <span><abbr title="Gana local">L</abbr> = gana local · <abbr title="Empate">E</abbr> = empate · <abbr title="Gana visitante">V</abbr> = gana visitante.</span>
+        <span>Cada barra: local · empate · visitante, de izquierda a derecha.</span>
         @if (finished) {
-          <span><b class="p hit mono">40%</b> = lo que pasó.</span>
+          <span>El segmento con borde grueso y negritas es lo que pasó.</span>
           <span>Log loss: menor es mejor.</span>
         }
       </p>
@@ -63,8 +63,8 @@
             <tr>
               <th scope="col" class="c-match">Partido</th>
               <th scope="col" class="c-time">Pronóstico</th>
-              <th scope="col" class="c-probs"><i class="swatch swatch--model" aria-hidden="true"></i> Modelo <span class="th-note">L · E · V</span></th>
-              <th scope="col" class="c-probs"><i class="swatch swatch--market" aria-hidden="true"></i> Mercado <span class="th-note">L · E · V</span></th>
+              <th scope="col" class="c-probs">Modelo <span class="th-note">Local · Empate · Visitante</span></th>
+              <th scope="col" class="c-probs">Mercado <span class="th-note">Local · Empate · Visitante</span></th>
               <th scope="col" class="c-result">{{ finished ? 'Resultado' : 'Estado' }}</th>
               @if (finished) {
                 <th scope="col" class="c-loss">Log loss</th>
@@ -84,17 +84,11 @@
                   <time class="mono" [attr.datetime]="e.forecastAt">{{ e.forecastAt | mxCompactDateTime }}</time>
                 </td>
                 <td class="c-probs">
-                  <span class="trio mono" aria-hidden="true">
-                    @for (c of v.model; track c.outcome) { <span class="p" [class.hit]="c.hit">{{ c.pct }}</span> }
-                  </span>
-                  <span class="visually-hidden">{{ v.modelSr }}</span>
+                  <app-outcome-bar size="sm" [probs]="v.model" [homeName]="e.home.name" [awayName]="e.away.name" [result]="v.result" label="Modelo" />
                 </td>
                 <td class="c-probs">
-                  @if (v.market) {
-                    <span class="trio mono" aria-hidden="true">
-                      @for (c of v.market; track c.outcome) { <span class="p" [class.hit]="c.hit">{{ c.pct }}</span> }
-                    </span>
-                    <span class="visually-hidden">{{ v.marketSr }}</span>
+                  @if (v.market; as mk) {
+                    <app-outcome-bar size="sm" tone="market" [probs]="mk" [homeName]="e.home.name" [awayName]="e.away.name" [result]="v.result" label="Mercado" />
                     <span class="sub">
                       {{ v.marketLabel }}@if (e.marketCapturedAt) { · <time class="mono" [attr.datetime]="e.marketCapturedAt">{{ e.marketCapturedAt | mxCompactDateTime }}</time>}
                     </span>
@@ -106,16 +100,14 @@
                   }
                 </td>
                 <td class="c-result">
-                  @if (e.status.state === 'scheduled') {
-                    <span class="sub">{{ e.status.label }}</span>
-                  } @else {
+                  <span class="status-line">
+                    @if (v.score) {
+                      <span class="match-score mono" aria-hidden="true">{{ v.score }}</span>
+                      <span class="visually-hidden">Marcador: {{ v.scoreSr }}.</span>
+                    }
                     <app-match-status [status]="e.status" />
-                  }
-                  @if (v.score) {
-                    <span class="match-score mono" aria-hidden="true">{{ v.score }}</span>
-                    <span class="visually-hidden">{{ v.scoreSr }}</span>
-                  }
-                  @if (v.resultText) { <span class="sub">{{ v.resultText }}</span> }
+                  </span>
+                  @if (v.resultText) { <span class="result">{{ v.resultText }}</span> }
                   @if (e.metricsGroup === 'excluded') { <span class="tag">No cuenta en las métricas</span> }
                 </td>
                 @if (finished) {
@@ -140,48 +132,36 @@
         @for (v of entries(); track v.id) {
           @let e = v.entry;
           <li class="surface entry">
-            <div class="entry-top">
-              <time class="when mono" [attr.datetime]="e.kickoffAt">{{ e.kickoffAt | mxCompactDateTime }}</time>
-              @if (e.status.state === 'scheduled') {
-                <span class="sub">{{ e.status.label }}</span>
-              } @else {
-                <app-match-status [status]="e.status" />
-              }
-            </div>
-            <p class="teams">
+            <p class="entry-top">
               @if (v.score) {
-                {{ e.home.name }} <span class="match-score mono" aria-hidden="true">{{ v.score }}</span><span class="visually-hidden">{{ v.scoreSr }}</span> {{ e.away.name }}
+                <span class="match-score mono" aria-hidden="true">{{ v.score }}</span>
+                <span class="visually-hidden">Marcador: {{ v.scoreSr }}.</span>
               } @else {
-                {{ e.home.name }} <span class="vs">vs</span> {{ e.away.name }}
+                <time class="when mono" [attr.datetime]="e.kickoffAt">{{ e.kickoffAt | mxCompactDateTime }}</time>
               }
+              <span class="dot" aria-hidden="true">·</span>
+              <app-match-status [status]="e.status" />
             </p>
-            <p class="sub">{{ v.competition }}@if (v.resultText) { · {{ v.resultText }}}</p>
+            <p class="teams">{{ e.home.name }} <span class="vs">vs</span> {{ e.away.name }}</p>
+            <p class="sub">
+              {{ v.competition }}@if (v.score) { · <time class="mono" [attr.datetime]="e.kickoffAt">{{ e.kickoffAt | mxCompactDateTime }}</time>}
+            </p>
 
-            <table class="mini">
-              <caption class="visually-hidden">Probabilidades de {{ e.home.name }} contra {{ e.away.name }}</caption>
-              <thead>
-                <tr>
-                  <td></td>
-                  <th scope="col"><abbr title="Gana local">L</abbr></th>
-                  <th scope="col"><abbr title="Empate">E</abbr></th>
-                  <th scope="col"><abbr title="Gana visitante">V</abbr></th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row"><i class="swatch swatch--model" aria-hidden="true"></i> Modelo</th>
-                  @for (c of v.model; track c.outcome) { <td class="mono"><span class="p" [class.hit]="c.hit">{{ c.pct }}</span></td> }
-                </tr>
-                <tr>
-                  <th scope="row"><i class="swatch swatch--market" aria-hidden="true"></i> Mercado</th>
-                  @if (v.market) {
-                    @for (c of v.market; track c.outcome) { <td class="mono"><span class="p" [class.hit]="c.hit">{{ c.pct }}</span></td> }
-                  } @else {
-                    <td colspan="3" class="muted">Sin captura</td>
-                  }
-                </tr>
-              </tbody>
-            </table>
+            <div class="bars">
+              <div class="bar-row">
+                <span class="bar-label">Modelo</span>
+                <app-outcome-bar size="sm" [probs]="v.model" [homeName]="e.home.name" [awayName]="e.away.name" [names]="true" [result]="v.result" label="Modelo" />
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">Mercado</span>
+                @if (v.market; as mk) {
+                  <app-outcome-bar size="sm" tone="market" [probs]="mk" [homeName]="e.home.name" [awayName]="e.away.name" [result]="v.result" label="Mercado" />
+                } @else {
+                  <span class="sub">Sin captura de mercado</span>
+                }
+              </div>
+            </div>
+            @if (v.resultText) { <p class="result">{{ v.resultText }}</p> }
 
             <dl class="facts">
               <div>

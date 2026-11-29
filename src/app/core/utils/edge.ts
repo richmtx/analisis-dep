@@ -8,7 +8,7 @@ export const SIMILAR_THRESHOLD = 2;
  * mejor que el modelo, así que una diferencia es un desacuerdo, no una oportunidad.
  */
 export const EDGE_HELP =
-  'El mercado suele ser más preciso que el modelo. Una diferencia indica desacuerdo, no una oportunidad.';
+  'El mercado suele ser más preciso que el modelo: una diferencia indica desacuerdo, no una oportunidad.';
 
 /** Diferencia entre modelo y mercado para un resultado. Siempre se muestra con estilo neutro. */
 export interface Edge {
@@ -59,10 +59,16 @@ export function signed(value: number, decimals = 0): string {
   return abs;
 }
 
-/** "Modelo +6 pts vs mercado · Gana A". */
-export function edgeText(edge: Edge, event: Pick<SportEvent, 'home' | 'away'>): string {
-  if (edge.similar) return 'Modelo similar al mercado';
-  return `Modelo ${signed(edge.points)} pts vs mercado · ${outcomeLabel(edge.outcome, event)}`;
+/**
+ * Desacuerdo en texto claro, por ejemplo:
+ * "El modelo da a Manchester United 5 puntos menos que el mercado."
+ * Siempre neutro: una diferencia es desacuerdo, no oportunidad.
+ */
+export function disagreementText(edge: Edge, event: Pick<SportEvent, 'home' | 'away'>): string {
+  if (edge.similar) return 'El modelo y el mercado coinciden: ningún resultado difiere en 2 puntos o más.';
+  const who = edge.outcome === 'draw' ? 'al empate' : `a ${edge.outcome === 'home' ? event.home.name : event.away.name}`;
+  const n = Math.abs(edge.points);
+  return `El modelo da ${who} ${n} ${n === 1 ? 'punto' : 'puntos'} ${edge.points > 0 ? 'más' : 'menos'} que el mercado.`;
 }
 
 const ISSUE_TEXT: Record<string, string> = {

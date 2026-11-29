@@ -3,7 +3,7 @@
 /* ---------- Encabezado y filtros ---------- */
 .intro { display: grid; gap: var(--space-1); margin-bottom: var(--space-4); }
 h1 { font-size: var(--text-xl); font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; }
-.lead { max-width: 70ch; font-size: var(--text-sm); color: var(--color-text-muted); }
+.lead { max-width: 70ch; font-size: var(--text-sm); color: var(--color-text); }
 
 .filters {
   display: grid;
@@ -17,17 +17,26 @@ h1 { font-size: var(--text-xl); font-weight: 700; letter-spacing: -0.02em; line-
 .league { min-width: 0; }
 
 .season-field { display: grid; gap: 4px; min-width: 0; }
-.season-field label { font-size: var(--text-xs); font-weight: 600; color: var(--color-text-muted); }
+.season-field label { font-size: var(--text-xs); font-weight: 700; color: var(--color-text); }
+
+/* Flecha dibujada con bordes del color del texto (sin colores fijos en un SVG). */
+.select-wrap { position: relative; display: block; }
+.select-wrap::after {
+  content: '';
+  position: absolute; right: 16px; top: 50%;
+  width: 8px; height: 8px;
+  border-right: 2px solid var(--color-text); border-bottom: 2px solid var(--color-text);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
 
 .select {
   width: 100%;
   min-height: var(--touch-min);
   padding: 0 var(--space-8) 0 var(--space-3);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-md);
-  background: var(--color-surface)
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235b6472' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
-    no-repeat right 10px center / 18px;
+  background: var(--color-surface-raised);
   color: var(--color-text);
   font: inherit;
   font-size: var(--text-sm);
@@ -36,7 +45,7 @@ h1 { font-size: var(--text-xl); font-weight: 700; letter-spacing: -0.02em; line-
   cursor: pointer;
   transition: border-color var(--duration) var(--ease);
 }
-.select:hover { border-color: var(--color-border-strong); }
+.select:hover { border-color: var(--color-line); }
 
 @media (min-width: 1024px) {
   .filters { grid-template-columns: minmax(0, 1fr) minmax(220px, 300px); }

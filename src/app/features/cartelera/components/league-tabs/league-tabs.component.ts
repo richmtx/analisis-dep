@@ -93,7 +93,7 @@ import { League } from '../../../../core/models';
       overscroll-behavior-x: contain;
       scroll-snap-type: x proximity;
       scrollbar-width: thin;
-      border: 1px solid var(--color-border);
+      border: 1px solid var(--color-line);
       border-radius: var(--radius-md);
       background: var(--color-surface);
     }
@@ -122,13 +122,13 @@ import { League } from '../../../../core/models';
         box-shadow var(--duration) var(--ease);
     }
     .tab:hover { background: var(--color-surface-muted); color: var(--color-text); }
-    .tab:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
+    .tab:focus-visible { outline: 3px solid var(--color-focus); outline-offset: -3px; box-shadow: inset 0 0 0 5px var(--color-focus-gap); }
 
-    /* Activa: borde de acento, barra inferior y texto en negrita (no depende solo del color). */
+    /* Activa: borde y subrayado de acento y negritas (no depende solo del color). */
     .tab.is-active {
-      background: var(--color-surface);
+      background: var(--color-surface-raised);
       color: var(--color-text);
-      box-shadow: inset 0 0 0 1.5px var(--color-accent);
+      box-shadow: inset 0 0 0 1px var(--color-accent);
     }
     .tab.is-active::after {
       content: '';
@@ -136,7 +136,7 @@ import { League } from '../../../../core/models';
       height: 3px; border-radius: var(--radius-pill);
       background: var(--color-accent);
     }
-    .tab.is-active:hover { background: var(--color-surface); }
+    .tab.is-active:hover { background: var(--color-surface-raised); }
 
     .text { display: grid; justify-items: center; line-height: 1.2; }
     .name { display: inline-grid; justify-items: center; font-size: var(--text-sm); font-weight: 500; }

@@ -1,56 +1,66 @@
 /* =========================================================================
-   analisis-dep · tokens de diseño (tema claro)
-   Para un tema nuevo basta con redefinir estas variables, por ejemplo
-   bajo [data-theme="dark"].
+   analisis-dep · paleta y tokens de diseño (tema oscuro)
+   Regla 60-30-10. Para probar otra paleta basta con cambiar las tres
+   variables --palette-*: todo el proyecto usa solo estas variables y
+   matices derivados de ellas (más claros, más oscuros o con transparencia).
    ========================================================================= */
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 
-  /* Superficies */
-  --color-bg: #f6f7f9;
-  --color-surface: #ffffff;
-  --color-surface-muted: #f1f3f6;
-  --color-border: #e3e7ed;
-  --color-border-strong: #c9d0da;
+  /* ---------- Paleta (único lugar con colores literales) ---------- */
+  --palette-primary: #121213;   /* 60 %: fondo general y superficies */
+  --palette-secondary: #F78D2C; /* 30 %: barras del modelo, títulos de sección, bordes, estructura */
+  --palette-accent: #E15E42;    /* 10 %: elemento activo, partido seleccionado, foco, botón principal */
 
-  /* Texto */
-  --color-text: #111827;
-  --color-text-muted: #5b6472;
-  --color-on-accent: #ffffff;
+  /* ---------- Superficies (60 %) ---------- */
+  --color-bg: var(--palette-primary);
+  /* Tarjetas y panel: un tono un poco más claro del principal para separarse del fondo. */
+  --color-surface: color-mix(in srgb, var(--palette-primary) 92%, white);
+  --color-surface-raised: color-mix(in srgb, var(--palette-primary) 85%, white);
+  --color-surface-muted: color-mix(in srgb, var(--palette-primary) 88%, white);
 
-  /* Modelo (turquesa) y mercado (ámbar).
-     Los tonos base son para barras (≥3:1 sobre blanco);
-     los "-strong" son para texto (≥4.5:1 sobre blanco). */
-  --color-model: #0f8a7e;
-  --color-model-strong: #0b6e65;
-  --color-model-soft: #e4f3f1;
-  --color-market: #c77b12;
-  --color-market-strong: #8f5600;
-  --color-market-soft: #fbf1e1;
+  /* ---------- Texto (tonos claros del principal) ----------
+     Principal ≥11:1 y secundario ≥6:1 sobre el fondo, las tarjetas y las superficies elevadas. */
+  --color-text: color-mix(in srgb, var(--palette-primary) 6%, white);
+  --color-text-muted: color-mix(in srgb, var(--palette-primary) 32%, white);
+  /* Sobre naranja (≥7.8:1) o rojo (≥5.2:1) el texto siempre es el principal. */
+  --color-on-secondary: var(--palette-primary);
+  --color-on-accent: var(--palette-primary);
 
-  --color-accent: var(--color-model-strong);
-  --color-accent-hover: #095a53;
-  --color-track: #edf0f4;
-  --color-interval: #111827;
+  /* ---------- Estructura (30 %) ---------- */
+  /* Títulos de sección en naranja: ≥5.3:1 sobre las superficies. */
+  --color-heading: var(--palette-secondary);
+  --color-line: var(--palette-secondary);
+  --color-border: color-mix(in srgb, var(--palette-secondary) 25%, transparent);
+  --color-border-strong: color-mix(in srgb, var(--palette-secondary) 50%, transparent);
+  --color-track: color-mix(in srgb, var(--palette-primary) 80%, white);
 
-  /* Forma reciente */
-  --color-win-bg: #e3f3ea;
-  --color-win-text: #166534;
-  --color-draw-bg: #eceff3;
-  --color-draw-text: #374151;
-  --color-loss-bg: #fce8e8;
-  --color-loss-text: #991b1b;
+  /* ---------- Acento (10 %): activo, seleccionado, foco y botón principal ---------- */
+  --color-accent: var(--palette-accent);
+  --color-accent-hover: color-mix(in srgb, var(--palette-accent) 80%, white);
+  --color-focus: var(--palette-accent);
+  /* Hueco entre el elemento y el anillo de foco. */
+  --color-focus-gap: var(--palette-primary);
 
-  --color-focus: #1d4ed8;
+  /* ---------- Barra del modelo: tonos de naranja (intenso, medio, claro) ---------- */
+  --seg-home: var(--palette-secondary);
+  --seg-draw: color-mix(in srgb, var(--palette-secondary) 60%, white);
+  --seg-away: color-mix(in srgb, var(--palette-secondary) 30%, white);
+  --seg-text: var(--color-on-secondary);
+  /* ---------- Barra del mercado: grises derivados del principal ---------- */
+  --mkt-home: color-mix(in srgb, var(--palette-primary) 50%, white);
+  --mkt-draw: color-mix(in srgb, var(--palette-primary) 33%, white);
+  --mkt-away: color-mix(in srgb, var(--palette-primary) 15%, white);
+  --mkt-text: var(--palette-primary);
+  --seg-gap: var(--color-surface);
+  /* Resultado real: borde grueso claro. */
+  --color-result-ring: var(--color-text);
 
-  /* Partido en juego (siempre acompañado del texto "En juego"). */
-  --color-live: #b42318;
-  --color-live-soft: #fdeceb;
+  /* Comparativas lado a lado: se distinguen también por posición y nombre. */
+  --color-team-home: var(--seg-home);
+  --color-team-away: var(--seg-away);
 
-  /* Equipos en comparativas lado a lado: neutros (turquesa y ámbar ya son modelo y mercado).
-     Se distinguen también por posición y nombre. */
-  --color-team-home: #1f2937;
-  --color-team-away: #6b7280;
+  --shadow-color: color-mix(in srgb, var(--palette-primary) 70%, transparent);
 
   /* Tipografía */
   --font-ui: 'Inter Tight', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -77,13 +87,13 @@
   --radius-lg: 14px;
   --radius-pill: 999px;
 
-  /* Barras */
-  --bar-model: 10px;
-  --bar-market: 4px;
+  /* Barra de tres segmentos: modelo (gruesa) y mercado (delgada). */
+  --bar-lg: 28px;
+  --bar-sm: 20px;
 
   /* Interacción */
   --touch-min: 44px;
-  --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.04);
+  --shadow-sm: 0 1px 2px var(--shadow-color);
   --duration: 180ms;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 
@@ -121,9 +131,15 @@ a { color: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 
 :focus-visible {
-  outline: 2px solid var(--color-focus);
+  outline: 3px solid var(--color-focus);
   outline-offset: 2px;
   border-radius: var(--radius-xs);
+}
+
+/* Anillo de foco: rojo por fuera (≥4.3:1 sobre fondo y tarjetas) y un aro del color
+   del fondo en el hueco, así se separa también de los segmentos y botones claros. */
+:focus-visible {
+  box-shadow: 0 0 0 2px var(--color-focus-gap);
 }
 
 /* ---------- Utilidades ---------- */
@@ -156,19 +172,9 @@ button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--color-text-muted);
+  color: var(--color-heading);
 }
 
-/* Muestras de leyenda: forma y color distinguen modelo (gruesa) y mercado (delgada). */
-.swatch {
-  display: inline-block;
-  flex: none;
-  width: 14px;
-  border-radius: var(--radius-pill);
-  vertical-align: middle;
-}
-.swatch--model { height: var(--bar-model); background: var(--color-model); }
-.swatch--market { height: var(--bar-market); background: var(--color-market); }
 
 .btn {
   display: inline-flex;
@@ -187,8 +193,8 @@ button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation
 }
 .btn--primary { background: var(--color-accent); color: var(--color-on-accent); }
 .btn--primary:hover { background: var(--color-accent-hover); }
-.btn--ghost { background: var(--color-surface); border-color: var(--color-border); }
-.btn--ghost:hover { border-color: var(--color-border-strong); background: var(--color-surface-muted); }
+.btn--ghost { background: var(--color-surface-raised); border-color: var(--color-border-strong); }
+.btn--ghost:hover { border-color: var(--color-line); background: var(--color-surface-muted); }
 
 .icon-btn {
   display: inline-grid;
@@ -196,20 +202,20 @@ button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation
   width: var(--touch-min);
   height: var(--touch-min);
   padding: 0;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-md);
-  background: var(--color-surface);
+  background: var(--color-surface-raised);
   color: var(--color-text);
   cursor: pointer;
   transition: background-color var(--duration) var(--ease), border-color var(--duration) var(--ease);
 }
-.icon-btn:hover { background: var(--color-surface-muted); border-color: var(--color-border-strong); }
+.icon-btn:hover { background: var(--color-surface-muted); border-color: var(--color-line); }
 .icon-btn svg { width: 20px; height: 20px; }
 
-/* Marcador junto a los equipos ("3–1"). */
+/* Marcador ("3–1"): mismo tratamiento en tarjeta, panel y bitácora. */
 .match-score {
   display: inline-block; padding: 0 0.4em;
-  border-radius: var(--radius-xs); background: var(--color-surface-muted); font-weight: 700;
+  border-radius: var(--radius-xs); background: var(--color-line); color: var(--color-on-secondary); font-weight: 700;
 }
 
 /* Carga sin saltos: el contenido anterior se atenúa (solo opacidad) mientras llega el nuevo. */
@@ -217,7 +223,7 @@ button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation
 .stale-target.is-stale { opacity: 0.45; }
 .spinner {
   display: inline-block; flex: none; width: 14px; height: 14px;
-  border: 2px solid var(--color-track); border-top-color: var(--color-accent); border-radius: 50%;
+  border: 2px solid var(--color-border); border-top-color: var(--color-line); border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
 @keyframes spin { to { transform: rotate(360deg); } }
@@ -228,7 +234,7 @@ button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation
 .pager .btn { padding: 0 var(--space-4); }
 .pager .btn svg { width: 18px; height: 18px; }
 .pager .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-.pager .btn:disabled:hover { background: var(--color-surface); }
+.pager .btn:disabled:hover { background: var(--color-surface-raised); border-color: var(--color-border-strong); }
 .pager-status { font-size: var(--text-sm); color: var(--color-text-muted); }
 
 /* Estados vacíos y de error (icono, título, texto y acción). */
@@ -237,7 +243,9 @@ button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation
   padding: var(--space-8) var(--space-5); text-align: center;
 }
 .state-icon { width: 32px; height: 32px; color: var(--color-text-muted); margin-bottom: var(--space-1); }
-.state-icon--error { color: var(--color-loss-text); }
+/* Error: icono y borde gruesos en naranja, además del título (no depende del color). */
+.state-icon--error { color: var(--color-line); }
+.state[role='alert'] { border-color: var(--color-line); border-width: 2px; }
 .state-title { font-weight: 600; }
 .state-text { max-width: 48ch; font-size: var(--text-sm); color: var(--color-text-muted); }
 .state .btn { margin-top: var(--space-2); }
