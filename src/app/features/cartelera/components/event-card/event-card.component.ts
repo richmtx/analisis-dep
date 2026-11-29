@@ -1,5 +1,19 @@
-import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  DestroyRef,
+  effect,
+  inject,
+  input,
+  output,
+  PLATFORM_ID,
+  signal,
+  untracked,
+} from '@angular/core';
 import { SportEvent } from '../../../../core/models';
+import { liveAgoText } from '../../../../core/utils/date';
 import { hasModel, modelIssueText } from '../../../../core/utils/edge';
 import {
   forecastOrigin,
@@ -30,9 +44,44 @@ import { MxTimePipe } from '../../../../shared/pipes/mx-time.pipe';
 export class EventCardComponent {
   readonly event = input.required<SportEvent>();
   readonly selected = input(false);
-  /** Lo sigue enviando la lista; el "capturado hace…" ahora solo se muestra en el panel. */
+  /** Cuándo llegó la cartelera: respaldo de "actualizado hace…" si el backend no manda la hora en vivo. */
   readonly now = input(0);
+  /** Reloj de la página (avanza cada 5 s en el navegador). */
+  readonly clock = input(0);
   readonly eventSelect = output<string>();
+
+  /** true unos segundos después de que cambia el marcador (actualización en vivo). */
+  protected readonly scoreChanged = signal(false);
+  /** Aviso para lectores de pantalla cuando cambia el marcador. */
+  protected readonly scoreAnnouncement = signal('');
+
+  constructor() {
+    if (!isPlatformBrowser(inject(PLATFORM_ID))) return;
+    let previous: string | null = null;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    inject(DestroyRef).onDestroy(() => clearTimeout(timer));
+    effect(() => {
+      const ev = this.event();
+      const text = this.score()?.text ?? null;
+      untracked(() => {
+        if (previous !== null && text !== null && text !== previous) {
+          this.scoreChanged.set(true);
+          this.scoreAnnouncement.set(`Marcador actualizado: ${ev.home.name} ${text} ${ev.away.name}`);
+          clearTimeout(timer);
+          timer = setTimeout(() => this.scoreChanged.set(false), 4000);
+        }
+        previous = text;
+      });
+    });
+  }
+
+  /** "actualizado hace 30 s", solo en partidos en juego. */
+  protected readonly liveNote = computed(() => {
+    const ev = this.event();
+    if (ev.status.state !== 'live') return null;
+    const at = ev.liveUpdatedAt ?? this.now();
+    return at ? liveAgoText(at, Math.max(this.clock(), this.now())) : null;
+  });
 
   protected readonly state = computed(() => this.event().status.state);
   /** Aplazado, suspendido, cancelado o adjudicado: solo el estado, sin barra. */

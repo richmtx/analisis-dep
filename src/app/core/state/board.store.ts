@@ -31,6 +31,7 @@ export class BoardStore {
   private selectionSub?: Subscription;
   private boardSub?: Subscription;
   private analysisSub?: Subscription;
+  private refreshSub?: Subscription;
   /** Última selección pedida, para reintentarla si falló el catálogo o el calendario. */
   private pending: { leagueId: number; date: string | null } | null = null;
 
@@ -166,6 +167,37 @@ export class BoardStore {
     this.loadAnalysis();
   }
 
+  /**
+   * Actualización en vivo: vuelve a pedir la cartelera de la misma liga y fecha y la reemplaza
+   * en su lugar, sin atenuarla ni mover nada. Conserva el partido seleccionado y su análisis.
+   * Si falla, la cartelera en pantalla se queda como está (el siguiente intento la corrige).
+   */
+  refreshBoard(): void {
+    if (!this.ready() || this.boardLoading() || !this.board()) return;
+    if (this.refreshSub && !this.refreshSub.closed) return;
+    const leagueId = this.leagueId();
+    const date = this.date();
+    this.refreshSub = this.api.getBoard(leagueId, date).subscribe({
+      next: (board) => {
+        // Descarta la respuesta si mientras tanto cambió la liga o la fecha.
+        if (leagueId !== this.leagueId() || date !== this.date() || this.boardLoading()) return;
+        this.board.set(board);
+        this.boardReceivedAt.set(Date.now());
+        const selected = this.selectedEventId();
+        if (selected && !board.events.some((e) => e.id === selected)) {
+          this.selectedEventId.set(board.events[0]?.id ?? null);
+          this.loadAnalysis();
+        }
+      },
+      error: () => {},
+    });
+  }
+
+  /** Cancela una actualización en vivo en curso (al salir de la cartelera). */
+  stopRefresh(): void {
+    this.refreshSub?.unsubscribe();
+  }
+
   retryBoard(): void {
     if (!this.ready() && this.pending) this.select(this.pending.leagueId, this.pending.date);
     else this.loadBoard();
@@ -182,6 +214,7 @@ export class BoardStore {
   private select(leagueId: number, wantedDate: string | null): void {
     this.selectionSub?.unsubscribe();
     this.boardSub?.unsubscribe();
+    this.refreshSub?.unsubscribe();
     this.pending = { leagueId, date: wantedDate };
     this.analysisSub?.unsubscribe();
     this.ready.set(false);
@@ -224,6 +257,7 @@ export class BoardStore {
    */
   private loadBoard(): void {
     this.boardSub?.unsubscribe();
+    this.refreshSub?.unsubscribe();
     this.analysisSub?.unsubscribe();
     this.boardError.set(null);
     this.boardLoading.set(true);

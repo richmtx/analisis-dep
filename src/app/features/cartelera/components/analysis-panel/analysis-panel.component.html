@@ -13,7 +13,8 @@
         }
       </h2>
       <p class="status-row">
-        <app-match-status [status]="ev.status" />
+        <app-match-status [status]="ev.status" [minute]="ev.minute" />
+        @if (liveNote(); as note) { <span class="muted live-note">{{ note }}</span> }
         @if (score()?.note; as note) { <span class="mono muted">({{ note }})</span> }
       </p>
       <p class="meta">

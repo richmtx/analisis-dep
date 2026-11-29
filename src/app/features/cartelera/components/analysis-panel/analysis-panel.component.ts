@@ -28,6 +28,7 @@ import { RecentFormComponent } from '../recent-form/recent-form.component';
 import { StatsComparisonComponent } from '../stats-comparison/stats-comparison.component';
 import { MxDateTimePipe } from '../../../../shared/pipes/mx-date-time.pipe';
 import { MxTimePipe } from '../../../../shared/pipes/mx-time.pipe';
+import { liveAgoText } from '../../../../core/utils/date';
 import { PctPipe } from '../../../../shared/pipes/pct.pipe';
 
 interface Indicator {
@@ -60,7 +61,17 @@ export class AnalysisPanelComponent {
   readonly error = input<string | null>(null);
   /** Instante de referencia para "capturado hace…" (cuando llegó la cartelera). */
   readonly now = input(0);
+  /** Reloj de la página (avanza cada 5 s en el navegador). */
+  readonly clock = input(0);
   readonly retry = output<void>();
+
+  /** "actualizado hace 30 s", solo con el partido en juego. */
+  protected readonly liveNote = computed(() => {
+    const ev = this.event();
+    if (ev?.status.state !== 'live') return null;
+    const at = ev.liveUpdatedAt ?? this.now();
+    return at ? liveAgoText(at, Math.max(this.clock(), this.now())) : null;
+  });
 
   protected readonly signed = signed;
   protected readonly edgeHelp = EDGE_HELP;

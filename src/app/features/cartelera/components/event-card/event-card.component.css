@@ -37,6 +37,18 @@
 .top .match-score { font-size: var(--text-sm); }
 .sep { color: var(--color-text-muted); }
 .note { font-size: var(--text-xs); color: var(--color-text-muted); }
+.live-note { font-size: 0.75rem; color: var(--color-text-muted); white-space: nowrap; }
+
+/* Marcador recién cambiado: anillo claro durante unos segundos y un pulso breve (sin mover nada). */
+.top .match-score { transition: box-shadow var(--duration) var(--ease); }
+.top .match-score.is-new {
+  box-shadow: 0 0 0 2px var(--color-surface), 0 0 0 4px var(--color-text);
+  animation: score-pulse 600ms var(--ease) 2;
+}
+@keyframes score-pulse { 50% { transform: scale(1.12); } }
+@media (prefers-reduced-motion: reduce) {
+  .top .match-score.is-new { animation: none; }
+}
 .origin { margin-left: auto; }
 
 .teams {

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { FixtureStatus } from '../../../core/models';
+import { FixtureStatus, MatchMinute } from '../../../core/models';
 import { statusText } from '../../../core/utils/match-status';
 
 /**
@@ -18,5 +18,7 @@ import { statusText } from '../../../core/utils/match-status';
 })
 export class MatchStatusComponent {
   readonly status = input.required<FixtureStatus>();
-  protected readonly text = computed(() => statusText(this.status()));
+  /** Minuto en juego ("67'", "90+3'"); null si no llega. */
+  readonly minute = input<MatchMinute | null | undefined>(null);
+  protected readonly text = computed(() => statusText(this.status(), this.minute() ?? null));
 }

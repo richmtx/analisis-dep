@@ -3,13 +3,16 @@
 <article class="card" [class.is-selected]="selected()" [class.is-off]="off()">
   <p class="top">
     @if (sc) {
-      <span class="match-score mono" aria-hidden="true">{{ sc.text }}</span>
+      <span class="match-score mono" [class.is-new]="scoreChanged()" aria-hidden="true">{{ sc.text }}</span>
       <span class="visually-hidden">Marcador: {{ ev.home.name }} {{ sc.home }}, {{ ev.away.name }} {{ sc.away }}.</span>
     } @else {
       <time class="time mono" [attr.datetime]="ev.startTime">{{ ev.startTime | mxTime }}</time>
     }
     <span class="sep" aria-hidden="true">·</span>
-    <app-match-status [status]="ev.status" />
+    <app-match-status [status]="ev.status" [minute]="ev.minute" />
+    @if (liveNote(); as note) {
+      <span class="live-note">{{ note }}</span>
+    }
     @if (sc?.note; as note) {
       <span class="note mono">({{ note }})</span>
     }
@@ -17,6 +20,8 @@
       <app-forecast-origin class="origin" [kind]="kind" />
     }
   </p>
+
+  <span class="visually-hidden" aria-live="polite">{{ scoreAnnouncement() }}</span>
 
   <h3 class="teams">
     <button type="button" class="hit" [attr.aria-pressed]="selected()" (click)="eventSelect.emit(ev.id)">

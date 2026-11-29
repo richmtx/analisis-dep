@@ -95,6 +95,19 @@ export function updatedAgoText(updatedAt: string, now: number): string {
   return `actualizado ${agoText(updatedAt, now)}`;
 }
 
+/**
+ * Nota corta para datos en vivo, en pasos de 5 s para que no parpadee cada segundo:
+ * "actualizado hace un momento", "actualizado hace 30 s", "actualizado hace 2 min".
+ */
+export function liveAgoText(updatedAt: string | number, now: number): string {
+  const at = typeof updatedAt === 'number' ? updatedAt : Date.parse(updatedAt);
+  const seconds = Math.max(0, Math.floor((now - at) / 1000));
+  if (seconds < 5) return 'actualizado hace un momento';
+  if (seconds < 60) return `actualizado hace ${Math.floor(seconds / 5) * 5} s`;
+  if (seconds < 3600) return `actualizado hace ${Math.floor(seconds / 60)} min`;
+  return `actualizado ${agoText(new Date(at).toISOString(), now)}`;
+}
+
 const dateTimeFormat = new Intl.DateTimeFormat('es-MX', {
   timeZone: APP_TIME_ZONE,
   weekday: 'short',

@@ -32,6 +32,15 @@ export interface SportEvent {
   score: MatchScore | null;
   /** true si hay pronóstico previo guardado en la bitácora; null en temporadas pasadas. */
   hasPreMatchPrediction: boolean | null;
+  /** Minuto del partido en juego (90+3 → elapsed 90, extra 3); null si no está en juego. */
+  minute?: MatchMinute | null;
+  /** ISO 8601 de la última actualización en vivo del backend; null si nunca la tuvo. */
+  liveUpdatedAt?: string | null;
+}
+
+export interface MatchMinute {
+  elapsed: number;
+  extra: number | null;
 }
 
 /**

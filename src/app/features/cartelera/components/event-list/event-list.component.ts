@@ -45,7 +45,7 @@ import { EventCardComponent } from '../event-card/event-card.component';
         <ul class="list" role="list">
           @for (ev of b.events; track ev.id) {
             <li>
-              <app-event-card [event]="ev" [selected]="ev.id === selectedId()" [now]="now()" (eventSelect)="eventSelect.emit($event)" />
+              <app-event-card [event]="ev" [selected]="ev.id === selectedId()" [now]="now()" [clock]="clock()" (eventSelect)="eventSelect.emit($event)" />
             </li>
           }
         </ul>
@@ -139,6 +139,8 @@ export class EventListComponent {
   readonly updatedText = input('');
   /** Instante de referencia para "capturado hace…". */
   readonly now = input(0);
+  /** Reloj de la página para "actualizado hace…" de los partidos en juego. */
+  readonly clock = input(0);
   readonly eventSelect = output<string>();
   readonly retry = output<void>();
 

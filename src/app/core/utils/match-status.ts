@@ -1,4 +1,4 @@
-import { FixtureState, FixtureStatus, MarketSource, MatchScore, OutcomeKey } from '../models';
+import { FixtureState, FixtureStatus, MarketSource, MatchMinute, MatchScore, OutcomeKey } from '../models';
 import { agoText } from './date';
 
 /** Estados en los que el partido no se jugará (o no como estaba previsto): sin barras de probabilidad. */
@@ -77,13 +77,39 @@ const STATE_TEXT: Record<Exclude<FixtureState, 'live'>, string> = {
 
 /**
  * Estado en texto simple: "Por jugar", "En juego · 67'", "Final", "Aplazado", "Suspendido"…
- * En juego conserva el detalle que manda el backend (minuto o tiempo).
+ * En juego usa el minuto del backend ("67'", "90+3'"); en el descanso o en penales, o si no
+ * llega el minuto, conserva el detalle de su etiqueta.
  */
-export function statusText(status: FixtureStatus): string {
+export function statusText(status: FixtureStatus, minute: MatchMinute | null = null): string {
   if (status.state !== 'live') return STATE_TEXT[status.state];
+  if (minute && !PAUSE_CODES.has(status.code)) return `En juego · ${minuteText(minute)}`;
   const label = status.label.trim();
   if (!label || label === 'En juego') return 'En juego';
   return label.startsWith('En juego') ? label : `En juego · ${label}`;
+}
+
+/** Antes del inicio programado en que la cartelera empieza a actualizarse sola. */
+export const LIVE_LEAD_MS = 60 * 60 * 1000;
+/** Margen tras el inicio programado para un partido que sigue "por jugar" (retraso del inicio o del estado). */
+const LIVE_LATE_MS = 3 * 60 * 60 * 1000;
+
+/** true si el partido está en juego o empieza (o debió empezar) cerca de `now`. */
+export function needsLiveUpdates(
+  event: { status: Pick<FixtureStatus, 'state'>; startTime: string },
+  now: number,
+): boolean {
+  if (event.status.state === 'live') return true;
+  if (event.status.state !== 'scheduled') return false;
+  const start = Date.parse(event.startTime);
+  return start - now <= LIVE_LEAD_MS && now - start <= LIVE_LATE_MS;
+}
+
+/** Códigos en vivo sin reloj corriendo: descanso, pausa antes de la prórroga y penales. */
+const PAUSE_CODES: ReadonlySet<string> = new Set(['HT', 'BT', 'P', 'INT']);
+
+/** "67'" o "90+3'". */
+export function minuteText(minute: MatchMinute): string {
+  return minute.extra ? `${minute.elapsed}+${minute.extra}'` : `${minute.elapsed}'`;
 }
 
 /** "Ganó Brentford" o "Empate". */

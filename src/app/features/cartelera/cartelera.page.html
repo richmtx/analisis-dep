@@ -50,6 +50,7 @@
       [selectedId]="store.selectedEventId()"
       [updatedText]="updatedText()"
       [now]="store.boardReceivedAt()"
+      [clock]="clock()"
       (eventSelect)="onSelect($event)"
       (retry)="store.retryBoard()"
     />
@@ -72,6 +73,7 @@
         [loading]="store.analysisLoading() || (store.boardLoading() && !stale())"
         [error]="store.analysisError()"
         [now]="store.boardReceivedAt()"
+        [clock]="clock()"
         (retry)="store.retryAnalysis()"
       />
     </aside>
