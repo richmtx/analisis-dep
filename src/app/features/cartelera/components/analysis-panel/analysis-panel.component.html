@@ -180,7 +180,7 @@
       <p class="block muted" role="status">Cargando análisis…</p>
     } @else if (error()) {
       <div class="block error" role="alert">
-        <p><strong>No se pudo cargar el análisis.</strong> <span class="muted">{{ error() }}</span></p>
+        <p><strong>No se pudo cargar el análisis.</strong><span class="muted">{{ ' ' + error() }}</span></p>
         <button type="button" class="btn btn--ghost" (click)="retry.emit()">Reintentar</button>
       </div>
     } @else {

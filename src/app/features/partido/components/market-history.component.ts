@@ -113,7 +113,7 @@ interface Series {
             <span>
               <strong>{{ s.name }}</strong>:
               mercado <span class="mono">{{ s.first }}</span>@if (list.length > 1) { → <span class="mono">{{ s.last }}</span>}
-              @if (s.model) { · modelo <span class="mono">{{ s.model }}</span> <span class="muted">(punteada)</span> }
+              @if (s.model) { · modelo <span class="mono">{{ s.model }}</span><span class="muted">{{ ' (punteada)' }}</span> }
             </span>
           </li>
         }
@@ -129,7 +129,8 @@ interface Series {
             </p>
             <p class="capture-values">
               @for (v of c.values; track v.key; let last = $last) {
-                <span class="value"><span>{{ v.name }}</span> <span class="mono">{{ v.pct }}</span>@if (v.odds) {<span class="muted mono"> ({{ v.odds }})</span>}</span>@if (!last) {<span class="sep" aria-hidden="true">{{ ' · ' }}</span>}
+                <!-- Los espacios entre etiquetas van dentro del texto: Angular quita los nodos de solo espacios. -->
+                <span class="value"><span>{{ v.name + ' ' }}</span><span class="mono">{{ v.pct }}</span>@if (v.odds) {<span class="muted mono"> ({{ v.odds }})</span>}</span>@if (!last) {<span class="sep" aria-hidden="true">{{ ' · ' }}</span>}
               }
             </p>
           </li>

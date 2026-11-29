@@ -145,3 +145,12 @@
   .bone, .sk-box { animation: none; }
   .tab { transition: none; }
 }
+
+/* Mensaje de sección sin datos: siempre explica por qué. */
+.empty { font-size: var(--text-sm); color: var(--color-text-muted); }
+
+/* "En vivo · actualizado hace 30 s": texto en negritas con un punto (no depende del color). */
+.live-banner { display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); font-weight: 700; }
+.live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-line); animation: live 1.6s ease-in-out infinite; }
+@keyframes live { 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }

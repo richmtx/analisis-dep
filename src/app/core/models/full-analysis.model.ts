@@ -12,7 +12,7 @@ export interface FullAnalysis extends EventAnalysis {
   teamStats: { home: TeamComparedStats; away: TeamComparedStats };
   /** Capturas de cuotas antes del inicio, de la más antigua a la más reciente. */
   marketHistory: MarketHistoryPoint[];
-  /** null si el partido no ha empezado (o se aplazó o canceló). */
+  /** null solo si el partido se aplazó o canceló. */
   match: MatchDetails | null;
 }
 
@@ -183,9 +183,27 @@ export interface MatchEvent {
   comments: string | null;
 }
 
+/**
+ * final: partido terminado con la descarga definitiva.
+ * partial: en juego, o terminado mientras llega la descarga definitiva.
+ * pre_match: no ha empezado; como mucho hay alineaciones.
+ */
+export type MatchDataStatus = 'final' | 'partial' | 'pre_match';
+
 export interface MatchDetails {
+  dataStatus: MatchDataStatus;
+  /** ISO 8601 de la última actualización de estos datos; null si nunca se pidieron. */
+  updatedAt: string | null;
+  /** false si todavía no hay alineaciones de los dos equipos. */
+  lineupsPublished: boolean;
+  /** Texto del backend cuando no están publicadas; null si lo están. */
+  lineupsMessage: string | null;
+  /** Cuándo se hizo la descarga definitiva; null mientras no termine. */
   detailsFetchedAt: string | null;
-  statistics: { home: MatchTeamStatistics; away: MatchTeamStatistics } | null;
-  lineups: { home: TeamLineup; away: TeamLineup } | null;
+  /** Cada equipo puede venir en null si aún no hay estadísticas. */
+  statistics: { home: MatchTeamStatistics | null; away: MatchTeamStatistics | null };
+  /** Cada equipo puede venir en null si aún no hay alineación. */
+  lineups: { home: TeamLineup | null; away: TeamLineup | null };
+  /** En orden del partido. */
   events: MatchEvent[];
 }

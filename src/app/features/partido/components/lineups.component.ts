@@ -16,6 +16,9 @@ const POSITION: Record<string, { short: string; long: string }> = {
     @for (t of teams(); track t.side) {
       <section class="team" [attr.aria-labelledby]="'lu-' + t.side">
         <h4 [id]="'lu-' + t.side" class="team-name">{{ t.name }}</h4>
+        @if (!t.lineup) {
+          <p class="meta">{{ missingText() }}</p>
+        } @else {
         <p class="meta">
           Formación <strong class="mono">{{ t.lineup.formation ?? 'sin datos' }}</strong>
           <span aria-hidden="true"> · </span>
@@ -42,6 +45,7 @@ const POSITION: Record<string, { short: string; long: string }> = {
               </li>
             }
           </ul>
+        }
         }
       </section>
     }
@@ -73,7 +77,9 @@ const POSITION: Record<string, { short: string; long: string }> = {
   `,
 })
 export class LineupsComponent {
-  readonly lineups = input.required<{ home: TeamLineup; away: TeamLineup }>();
+  readonly lineups = input.required<{ home: TeamLineup | null; away: TeamLineup | null }>();
+  /** Texto para el equipo que todavía no tiene alineación. */
+  readonly missingText = input('Alineación todavía no publicada.');
   readonly homeName = input.required<string>();
   readonly awayName = input.required<string>();
 
@@ -83,8 +89,8 @@ export class LineupsComponent {
       side,
       name: side === 'home' ? this.homeName() : this.awayName(),
       lineup: l[side],
-      starters: l[side].startXI.map(view),
-      subs: l[side].substitutes.map(view),
+      starters: l[side]?.startXI.map(view) ?? [],
+      subs: l[side]?.substitutes.map(view) ?? [],
     }));
   });
 }

@@ -17,10 +17,11 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { catchError, combineLatest, forkJoin, of, Subscription } from 'rxjs';
-import { Competitor, DailyBoard, FullAnalysis, SportEvent } from '../../core/models';
+import { Competitor, DailyBoard, FullAnalysis, MatchTeamStatistics, SportEvent } from '../../core/models';
 import { EventsService } from '../../core/services/events.service';
 import { errorMessage } from '../../core/state/board.store';
-import { isIsoDate, toLongMexicoDate } from '../../core/utils/date';
+import { isIsoDate, liveAgoText, toLongMexicoDate } from '../../core/utils/date';
+import { liveClock, pollWhile } from '../../core/utils/live-updates';
 import { disagreementText, EDGE_HELP, hasMarket, hasModel, largestEdge } from '../../core/utils/edge';
 import {
   decidingScore,
@@ -108,6 +109,20 @@ export class PartidoPage {
   protected readonly error = signal<string | null>(null);
   /** Momento en que llegaron los datos: base de "capturado hace…". */
   protected readonly receivedAt = signal(Date.now());
+  private refreshSub?: Subscription;
+
+  /** Reloj de "actualizado hace…" y visibilidad de la pestaña (solo avanza en el navegador). */
+  private readonly live$ = liveClock();
+
+  /** Datos del partido parciales (en juego o terminando): se actualizan cada 60 s. */
+  protected readonly isLive = computed(() => this.full()?.match?.dataStatus === 'partial');
+
+  /** "En vivo · actualizado hace 30 s". */
+  protected readonly liveNote = computed(() => {
+    if (!this.isLive()) return null;
+    const at = this.full()?.match?.updatedAt ?? this.receivedAt();
+    return `En vivo · ${liveAgoText(at, Math.max(this.live$.clock(), this.receivedAt()))}`;
+  });
 
   constructor() {
     // URL → estado. Se suscribe en el constructor para que el servidor ya pida los datos.
@@ -130,6 +145,15 @@ export class PartidoPage {
         this.load();
       });
 
+    // Con datos parciales (partido en juego), actualiza cada 60 s con la misma lógica que la
+    // cartelera: se detiene con la pestaña oculta y al salir de la página (solo en el navegador).
+    pollWhile({
+      active: computed(() => this.isLive() && !this.loading()),
+      visible: this.live$.visible,
+      lastUpdate: () => this.receivedAt(),
+      refresh: () => this.refresh(),
+    });
+
     // Título del navegador con los equipos.
     effect(() => {
       const names = this.names();
@@ -142,8 +166,32 @@ export class PartidoPage {
     this.load();
   }
 
+  /**
+   * Actualización en vivo: vuelve a pedir el análisis y la cartelera del día y los reemplaza
+   * en su lugar, sin esqueleto ni atenuado. Si falla, se queda lo que hay en pantalla.
+   */
+  private refresh(): void {
+    if (this.loading() || !this.full() || (this.refreshSub && !this.refreshSub.closed)) return;
+    const key = this.loadedKey;
+    const liga = this.liga();
+    const fecha = this.fecha();
+    this.refreshSub = forkJoin({
+      full: this.api.getFull(this.id()),
+      board: liga != null && fecha ? this.api.getBoard(liga, fecha).pipe(catchError(() => of(null))) : of(null),
+    }).subscribe({
+      next: ({ full, board }) => {
+        if (key !== this.loadedKey) return;
+        this.full.set(full);
+        if (board) this.board.set(board);
+        this.receivedAt.set(Date.now());
+      },
+      error: () => {},
+    });
+  }
+
   private load(): void {
     this.loadSub?.unsubscribe();
+    this.refreshSub?.unsubscribe();
     const id = this.id();
     this.notFound.set(false);
     this.error.set(null);
@@ -284,8 +332,13 @@ export class PartidoPage {
   /** "Partido" solo si el partido ya empezó o terminó. */
   protected readonly tabs = computed<MatchTab[]>(() => {
     const ev = this.event();
-    const started = ev ? ev.status.state === 'live' || ev.status.state === 'finished' : !!this.full()?.match;
-    return started ? ['pronostico', 'equipos', 'mercado', 'partido'] : ['pronostico', 'equipos', 'mercado'];
+    const match = this.full()?.match;
+    const started = ev
+      ? ev.status.state === 'live' || ev.status.state === 'finished'
+      : !!match && match.dataStatus !== 'pre_match';
+    // También antes del inicio si ya hay alineaciones publicadas.
+    const show = started || !!match?.lineupsPublished;
+    return show ? ['pronostico', 'equipos', 'mercado', 'partido'] : ['pronostico', 'equipos', 'mercado'];
   });
 
   protected readonly tab = computed<MatchTab>(() => {
@@ -361,26 +414,68 @@ export class PartidoPage {
   );
 
   protected readonly matchStatsRows = computed<VersusRow[]>(() => {
-    const s = this.full()?.match?.statistics;
-    if (!s) return [];
+    const st = this.full()?.match?.statistics;
+    if (!st || (!st.home && !st.away)) return [];
+    const h = (k: keyof MatchTeamStatistics) => st.home?.[k] ?? null;
+    const a = (k: keyof MatchTeamStatistics) => st.away?.[k] ?? null;
     const int = (v: number) => String(Math.round(v));
     const rows: VersusRow[] = [
-      versusRow('possession', 'Posesión', s.home.possession, s.away.possession, (v) => `${Math.round(v)} %`, { percent: true }),
-      versusRow('xg', 'xG (goles esperados)', s.home.expectedGoals, s.away.expectedGoals, (v) => v.toFixed(2)),
-      versusRow('shots', 'Tiros', s.home.shotsTotal, s.away.shotsTotal, int),
-      versusRow('onGoal', 'Tiros a puerta', s.home.shotsOnGoal, s.away.shotsOnGoal, int),
-      versusRow('offGoal', 'Tiros desviados', s.home.shotsOffGoal, s.away.shotsOffGoal, int),
-      versusRow('blocked', 'Tiros bloqueados', s.home.shotsBlocked, s.away.shotsBlocked, int),
-      versusRow('corners', 'Córners', s.home.corners, s.away.corners, int),
-      versusRow('fouls', 'Faltas', s.home.fouls, s.away.fouls, int),
-      versusRow('offsides', 'Fueras de lugar', s.home.offsides, s.away.offsides, int),
-      versusRow('yellow', 'Tarjetas amarillas', s.home.yellowCards, s.away.yellowCards, int),
-      versusRow('red', 'Tarjetas rojas', s.home.redCards, s.away.redCards, int),
-      versusRow('saves', 'Atajadas', s.home.saves, s.away.saves, int),
-      versusRow('passes', 'Pases', s.home.passesTotal, s.away.passesTotal, int),
-      versusRow('passesOk', 'Pases precisos', s.home.passesAccurate, s.away.passesAccurate, int),
+      versusRow('possession', 'Posesión', h('possession'), a('possession'), (v) => `${Math.round(v)} %`, { percent: true }),
+      versusRow('xg', 'xG (goles esperados)', h('expectedGoals'), a('expectedGoals'), (v) => v.toFixed(2)),
+      versusRow('shots', 'Tiros', h('shotsTotal'), a('shotsTotal'), int),
+      versusRow('onGoal', 'Tiros a puerta', h('shotsOnGoal'), a('shotsOnGoal'), int),
+      versusRow('offGoal', 'Tiros desviados', h('shotsOffGoal'), a('shotsOffGoal'), int),
+      versusRow('blocked', 'Tiros bloqueados', h('shotsBlocked'), a('shotsBlocked'), int),
+      versusRow('corners', 'Córners', h('corners'), a('corners'), int),
+      versusRow('fouls', 'Faltas', h('fouls'), a('fouls'), int),
+      versusRow('offsides', 'Fueras de lugar', h('offsides'), a('offsides'), int),
+      versusRow('yellow', 'Tarjetas amarillas', h('yellowCards'), a('yellowCards'), int),
+      versusRow('red', 'Tarjetas rojas', h('redCards'), a('redCards'), int),
+      versusRow('saves', 'Atajadas', h('saves'), a('saves'), int),
+      versusRow('passes', 'Pases', h('passesTotal'), a('passesTotal'), int),
+      versusRow('passesOk', 'Pases precisos', h('passesAccurate'), a('passesAccurate'), int),
     ];
     return rows.filter((r) => r.home !== '—' || r.away !== '—');
+  });
+
+  /**
+   * Mensajes de la pestaña Partido cuando falta algo, según el momento del partido:
+   * nunca una sección vacía sin explicación.
+   */
+  protected readonly matchMessages = computed(() => {
+    const m = this.full()?.match;
+    const status = m?.dataStatus ?? 'pre_match';
+    const n = this.names();
+    const st = m?.statistics;
+    const missingStats = st && !st.home !== !st.away ? (st.home ? n.away : n.home) : null;
+    return {
+      stats:
+        status === 'pre_match'
+          ? 'Las estadísticas aparecen cuando empieza el partido.'
+          : status === 'partial'
+            ? 'Las estadísticas aparecen en los primeros minutos del partido.'
+            : 'No hay estadísticas registradas para este partido.',
+      statsPartial: missingStats ? `Todavía no hay estadísticas de ${missingStats}.` : null,
+      lineups:
+        status === 'pre_match'
+          ? 'Las alineaciones se publican entre 20 y 40 minutos antes del inicio.'
+          : 'No hay alineaciones registradas para este partido.',
+      lineupMissing:
+        status === 'pre_match'
+          ? 'Alineación todavía no publicada: se publica entre 20 y 40 minutos antes del inicio.'
+          : 'Sin alineación registrada.',
+      events:
+        status === 'pre_match'
+          ? 'Los goles, tarjetas y cambios aparecen aquí cuando empieza el partido.'
+          : status === 'partial'
+            ? 'Todavía no hay goles, tarjetas ni cambios.'
+            : 'No se registraron goles, tarjetas ni cambios.',
+    };
+  });
+
+  protected readonly hasLineups = computed(() => {
+    const l = this.full()?.match?.lineups;
+    return !!l && (!!l.home || !!l.away);
   });
 
   /** Parámetros para volver a la misma liga y fecha de la cartelera. */

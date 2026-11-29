@@ -215,36 +215,41 @@
         }
 
         @case ('partido') {
-          @if (f.match; as m) {
-            <section class="block" aria-labelledby="px-stats">
-              <h2 id="px-stats" class="section-title">Estadísticas del partido</h2>
-              @if (matchStatsRows().length) {
-                <app-versus-bars [rows]="matchStatsRows()" [homeName]="n.home" [awayName]="n.away" />
-              } @else {
-                <p class="muted">Sin estadísticas del partido todavía.</p>
-              }
-            </section>
-            <section class="block" aria-labelledby="px-lineups">
-              <h2 id="px-lineups" class="section-title">Alineaciones</h2>
-              @if (m.lineups; as l) {
-                <app-lineups [lineups]="l" [homeName]="n.home" [awayName]="n.away" />
-              } @else {
-                <p class="muted">Sin alineaciones todavía.</p>
-              }
-            </section>
-            <section class="block" aria-labelledby="px-events">
-              <h2 id="px-events" class="section-title">Línea de tiempo</h2>
+          @let msg = matchMessages();
+          @if (liveNote(); as note) {
+            <p class="live-banner" role="status"><span class="live-dot" aria-hidden="true"></span>{{ note }}</p>
+          }
+          <section class="block" aria-labelledby="px-stats">
+            <h2 id="px-stats" class="section-title">Estadísticas del partido</h2>
+            @if (matchStatsRows().length) {
+              @if (msg.statsPartial; as partial) { <p class="note">{{ partial }}</p> }
+              <app-versus-bars [rows]="matchStatsRows()" [homeName]="n.home" [awayName]="n.away" />
+            } @else {
+              <p class="empty">{{ msg.stats }}</p>
+            }
+          </section>
+          <section class="block" aria-labelledby="px-lineups">
+            <h2 id="px-lineups" class="section-title">Alineaciones</h2>
+            @if (hasLineups()) {
+              <app-lineups [lineups]="f.match!.lineups" [homeName]="n.home" [awayName]="n.away" [missingText]="msg.lineupMissing" />
+            } @else {
+              <p class="empty">{{ msg.lineups }}</p>
+            }
+          </section>
+          <section class="block" aria-labelledby="px-events">
+            <h2 id="px-events" class="section-title">Línea de tiempo</h2>
+            @if (f.match?.events?.length) {
               <app-match-timeline
-                [events]="m.events"
+                [events]="f.match!.events"
                 [homeId]="homeComp().id"
                 [awayId]="awayComp().id"
                 [homeName]="n.home"
                 [awayName]="n.away"
               />
-            </section>
-          } @else {
-            <p class="muted">Todavía no hay estadísticas, alineaciones ni eventos de este partido.</p>
-          }
+            } @else {
+              <p class="empty">{{ msg.events }}</p>
+            }
+          </section>
         }
       }
     </section>
