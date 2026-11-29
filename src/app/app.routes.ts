@@ -11,6 +11,11 @@ export const routes: Routes = [
     loadChildren: () => import('./features/cartelera/cartelera.routes').then((m) => m.CARTELERA_ROUTES),
   },
   {
+    path: 'partido/:id',
+    title: 'Partido · analisis-dep',
+    loadComponent: () => import('./features/partido/partido.page').then((m) => m.PartidoPage),
+  },
+  {
     path: 'bitacora',
     title: 'Bitácora de pronósticos · analisis-dep',
     loadComponent: () => import('./features/bitacora/bitacora.page').then((m) => m.BitacoraPage),

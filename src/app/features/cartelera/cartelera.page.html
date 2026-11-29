@@ -74,6 +74,8 @@
         [error]="store.analysisError()"
         [now]="store.boardReceivedAt()"
         [clock]="clock()"
+        [leagueId]="store.leagueId()"
+        [date]="store.date()"
         (retry)="store.retryAnalysis()"
       />
     </aside>

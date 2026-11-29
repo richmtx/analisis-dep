@@ -2,7 +2,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { DailyBoard, EventAnalysis, JournalGroup, JournalPage, League, SeasonView } from '../models';
+import { DailyBoard, EventAnalysis, FullAnalysis, JournalGroup, JournalPage, League, SeasonView } from '../models';
 
 /** Filtros de la bitácora: null = todas las ligas o todas las temporadas. */
 export interface JournalQuery {
@@ -41,6 +41,11 @@ export class EventsService {
 
   getAnalysis(eventId: string): Observable<EventAnalysis> {
     return this.http.get<EventAnalysis>(`${this.baseUrl}/fixtures/${encodeURIComponent(eventId)}/analysis`);
+  }
+
+  /** Análisis completo de un partido (página /partido/:id). */
+  getFull(eventId: string): Observable<FullAnalysis> {
+    return this.http.get<FullAnalysis>(`${this.baseUrl}/fixtures/${encodeURIComponent(eventId)}/full`);
   }
 
   /** Una sección de la bitácora de pronósticos previos; el resumen cubre todo lo filtrado. */

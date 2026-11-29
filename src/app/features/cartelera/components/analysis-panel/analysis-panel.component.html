@@ -187,7 +187,7 @@
       <p class="block muted">Todavía no hay análisis detallado para este partido.</p>
     }
 
-    <button type="button" class="btn btn--primary cta">Ver análisis completo</button>
+    <a class="btn btn--primary cta" [routerLink]="['/partido', ev.id]" [queryParams]="detailParams()">Ver análisis completo</a>
   </div>
 } @else if (loading()) {
   <!-- Primera carga: panel fantasma con la estructura y medidas del análisis real. -->

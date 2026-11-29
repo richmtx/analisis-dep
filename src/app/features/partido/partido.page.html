@@ -1,0 +1,252 @@
+@let f = full();
+@let n = names();
+@let ev = event();
+
+<nav class="back" aria-label="Regresar">
+  <a class="back-link" routerLink="/cartelera" [queryParams]="backParams()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg>
+    Volver a la cartelera
+  </a>
+</nav>
+
+@if (notFound()) {
+  <section class="surface state" aria-labelledby="nf-title">
+    <svg class="state-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5M8.5 11h5" />
+    </svg>
+    <h1 id="nf-title" class="state-title">Partido no encontrado</h1>
+    <p class="state-text">No hay ningún partido con el número {{ id() }}. Revisa el enlace o elige uno desde la cartelera.</p>
+    <a class="btn btn--primary" routerLink="/cartelera" [queryParams]="backParams()">Ir a la cartelera</a>
+  </section>
+} @else if (error()) {
+  <section class="surface state" role="alert" aria-labelledby="err-title">
+    <svg class="state-icon state-icon--error" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 3 2.5 20h19L12 3Z" /><path d="M12 10v4M12 17v.01" />
+    </svg>
+    <h1 id="err-title" class="state-title">No se pudo cargar el análisis del partido</h1>
+    <p class="state-text">{{ error() }}</p>
+    <button type="button" class="btn btn--ghost" (click)="retry()">Reintentar</button>
+  </section>
+} @else if (!f) {
+  <!-- Primera carga: esqueleto con la estructura y medidas aproximadas de la página. -->
+  <div aria-busy="true">
+    <p class="visually-hidden" role="status">Cargando el análisis del partido…</p>
+    <div class="surface head sk" aria-hidden="true">
+      <span class="sk-line league"><span class="bone" style="width: 14em"></span></span>
+      <span class="sk-line title"><span class="bone" style="width: 70%"></span></span>
+      <span class="sk-line meta"><span class="bone" style="width: 85%"></span></span>
+      <span class="sk-probs">
+        <span class="sk-line bar-label"><span class="bone" style="width: 4em"></span></span>
+        <span class="sk-box" style="height: calc(var(--bar-lg) + 24px)"></span>
+        <span class="sk-line bar-label"><span class="bone" style="width: 4.5em"></span></span>
+        <span class="sk-box" style="height: calc(var(--bar-sm) + 22px)"></span>
+      </span>
+    </div>
+    <div class="tabs-anchor"></div>
+    <div class="tabbar sk" aria-hidden="true"><span class="sk-box" style="height: var(--touch-min)"></span></div>
+    <div class="panels"><span class="sk-box" style="height: 420px"></span></div>
+  </div>
+} @else {
+  <!-- ---------- Encabezado del partido ---------- -->
+  <header class="surface head">
+    @if (competitionText(); as comp) {
+      <p class="league">{{ comp }}</p>
+    }
+    <h1 class="title">
+      @if (score(); as sc) {
+        {{ n.home }} <span class="match-score mono" aria-hidden="true">{{ sc.text }}</span><span class="visually-hidden">{{ sc.home }} a {{ sc.away }}</span> {{ n.away }}
+      } @else {
+        {{ n.home }} <span class="vs">vs</span> {{ n.away }}
+      }
+    </h1>
+    @if (ev) {
+      <p class="meta">
+        <app-match-status [status]="ev.status" [minute]="ev.minute" />
+        @if (score()?.note; as note) { <span class="mono">({{ note }})</span> }
+        <span aria-hidden="true">·</span>
+        <span>{{ dateText() }} · <time class="mono" [attr.datetime]="ev.startTime">{{ ev.startTime | mxTime }}</time> hora de México</span>
+        <span aria-hidden="true">·</span>
+        <span>{{ ev.venue ?? 'Estadio: sin datos' }}</span>
+      </p>
+    } @else {
+      <p class="meta">
+        Liga, fecha, estado y estadio no disponibles: abre el partido desde la cartelera para verlos.
+      </p>
+    }
+
+    @if (off()) {
+      <p class="status-line"><strong>{{ ev?.status?.label }}</strong> · sin probabilidades que mostrar para este partido.</p>
+    } @else {
+      <div class="probs">
+        <div class="prob-head">
+          <p class="bar-label">Modelo</p>
+          @if (originKind(); as kind) { <app-forecast-origin [kind]="kind" /> }
+        </div>
+        @if (model(); as m) {
+          <app-outcome-bar [probs]="m" [homeName]="n.home" [awayName]="n.away" [names]="true" [result]="result()" label="Modelo" />
+        } @else {
+          <p class="status-line"><strong>Sin predicción</strong></p>
+        }
+        @if (resultText(); as text) { <p class="result">{{ text }}</p> }
+
+        <p class="bar-label">Mercado</p>
+        @if (marketProbs(); as mk) {
+          <app-outcome-bar size="sm" tone="market" [probs]="mk" [homeName]="n.home" [awayName]="n.away" [result]="result()" label="Mercado" />
+          @if (market(); as m) {
+            <p class="source">
+              {{ m.text }}@if (m.capturedAt) {<span class="muted"> · <time class="mono" [attr.datetime]="m.capturedAt">{{ m.capturedAt | mxDateTime }}</time></span>}
+            </p>
+          }
+        } @else {
+          <p class="status-line muted">Sin cuota de mercado</p>
+        }
+      </div>
+    }
+  </header>
+
+  <!-- ---------- Pestañas ---------- -->
+  <div #anchor class="tabs-anchor"></div>
+  <div class="tabbar">
+    <div #tablist class="tablist" role="tablist" aria-label="Secciones del análisis" (keydown)="onTabKeydown($event)">
+      @for (t of tabs(); track t) {
+        <button
+          type="button"
+          role="tab"
+          class="tab"
+          [id]="'ptab-' + t"
+          [attr.aria-selected]="tab() === t"
+          [attr.aria-controls]="tab() === t ? 'ppanel-' + t : null"
+          [attr.tabindex]="(focusTab() ?? tab()) === t ? 0 : -1"
+          [class.is-active]="tab() === t"
+          (focus)="focusTab.set(t)"
+          (click)="selectTab(t)"
+        >
+          <span class="tab-text" [attr.data-text]="tabLabels[t]">{{ tabLabels[t] }}</span>
+        </button>
+      }
+    </div>
+  </div>
+
+  <div class="panels">
+    <section class="panel" role="tabpanel" [id]="'ppanel-' + tab()" [attr.aria-labelledby]="'ptab-' + tab()" tabindex="0">
+      @switch (tab()) {
+        @case ('pronostico') {
+          @if (markets(); as dc) {
+            <section class="block" aria-labelledby="pp-matrix">
+              <div class="block-head">
+                <h2 id="pp-matrix" class="section-title">Mapa de marcadores</h2>
+                @if (expectedText(); as xg) { <p class="aside">Goles esperados: <strong class="mono">{{ xg }}</strong></p> }
+              </div>
+              @if (dc.afterKickoff) {
+                <p class="note">Estos datos se calcularon después del inicio del partido.</p>
+              }
+              <app-score-matrix
+                [probabilities]="dc.markets.scoreMatrix.probabilities"
+                [maxGoals]="dc.markets.scoreMatrix.maxGoals"
+                [otherProbability]="dc.markets.scoreMatrix.other"
+                [homeName]="n.home"
+                [awayName]="n.away"
+                [actual]="actualScore()"
+              />
+            </section>
+            <section class="block" aria-labelledby="pp-goals">
+              <h2 id="pp-goals" class="section-title">Goles</h2>
+              <app-goal-markets [markets]="dc.markets" [homeName]="n.home" [awayName]="n.away" />
+            </section>
+          } @else {
+            <section class="block" aria-labelledby="pp-none">
+              <h2 id="pp-none" class="section-title">Mapa de marcadores y mercados de goles</h2>
+              <div class="explain" role="note">
+                <p class="explain-title">No disponibles para este partido.</p>
+                <p>{{ marketsReason() }}</p>
+              </div>
+              @if (likelyScores().length || expectedText()) {
+                <div class="fallback">
+                  @if (expectedText(); as xg) { <p>Goles esperados: <strong class="mono">{{ xg }}</strong></p> }
+                  @if (likelyScores().length) {
+                    <h3 class="sub-title">Marcadores más probables</h3>
+                    <ul class="scores" role="list">
+                      @for (s of likelyScores(); track $index) {
+                        <li class="score">
+                          <span class="score-value mono">{{ s.home }}–{{ s.away }}</span>
+                          <span class="score-prob mono">{{ s.text }}</span>
+                        </li>
+                      }
+                    </ul>
+                  }
+                </div>
+              }
+            </section>
+          }
+        }
+
+        @case ('equipos') {
+          <section class="block" aria-labelledby="pe-table">
+            <h2 id="pe-table" class="section-title">Tabla de posiciones</h2>
+            <app-standings-table [standings]="f.standings" [reason]="f.standingsUnavailableReason" />
+          </section>
+          <section class="block" aria-labelledby="pt-stats">
+            <app-team-stats [stats]="f.teamStats" [homeName]="n.home" [awayName]="n.away" />
+          </section>
+          <div class="two-cols">
+            <section class="block" aria-labelledby="ap-form">
+              <app-recent-form [home]="homeComp()" [away]="awayComp()" [form]="f.form" [all]="f.formAllCompetitions ?? null" />
+            </section>
+            <section class="block" aria-labelledby="ap-h2h">
+              <app-head-to-head [data]="f.headToHead ?? null" [home]="homeComp()" [away]="awayComp()" />
+            </section>
+          </div>
+        }
+
+        @case ('mercado') {
+          <section class="block" aria-labelledby="pm-history">
+            <h2 id="pm-history" class="section-title">Historia del mercado antes del inicio</h2>
+            <app-market-history [history]="f.marketHistory" [model]="model()" [homeName]="n.home" [awayName]="n.away" />
+          </section>
+          @if (disagreement(); as text) {
+            <section class="block" aria-labelledby="pm-disagree">
+              <h2 id="pm-disagree" class="section-title">Modelo contra mercado</h2>
+              <div class="disagree" role="note">
+                <p class="disagree-text">{{ text }}</p>
+                <p class="note">{{ edgeHelp }}</p>
+              </div>
+            </section>
+          }
+        }
+
+        @case ('partido') {
+          @if (f.match; as m) {
+            <section class="block" aria-labelledby="px-stats">
+              <h2 id="px-stats" class="section-title">Estadísticas del partido</h2>
+              @if (matchStatsRows().length) {
+                <app-versus-bars [rows]="matchStatsRows()" [homeName]="n.home" [awayName]="n.away" />
+              } @else {
+                <p class="muted">Sin estadísticas del partido todavía.</p>
+              }
+            </section>
+            <section class="block" aria-labelledby="px-lineups">
+              <h2 id="px-lineups" class="section-title">Alineaciones</h2>
+              @if (m.lineups; as l) {
+                <app-lineups [lineups]="l" [homeName]="n.home" [awayName]="n.away" />
+              } @else {
+                <p class="muted">Sin alineaciones todavía.</p>
+              }
+            </section>
+            <section class="block" aria-labelledby="px-events">
+              <h2 id="px-events" class="section-title">Línea de tiempo</h2>
+              <app-match-timeline
+                [events]="m.events"
+                [homeId]="homeComp().id"
+                [awayId]="awayComp().id"
+                [homeName]="n.home"
+                [awayName]="n.away"
+              />
+            </section>
+          } @else {
+            <p class="muted">Todavía no hay estadísticas, alineaciones ni eventos de este partido.</p>
+          }
+        }
+      }
+    </section>
+  </div>
+}

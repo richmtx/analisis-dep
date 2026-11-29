@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { EventAnalysis, SportEvent } from '../../../../core/models';
 import {
   disagreementText,
@@ -39,6 +40,7 @@ interface Indicator {
 @Component({
   selector: 'app-analysis-panel',
   imports: [
+    RouterLink,
     MxTimePipe,
     MxDateTimePipe,
     PctPipe,
@@ -64,6 +66,15 @@ export class AnalysisPanelComponent {
   /** Reloj de la página (avanza cada 5 s en el navegador). */
   readonly clock = input(0);
   readonly retry = output<void>();
+  /** Liga y fecha de la cartelera: la página del partido las usa para su encabezado y para volver. */
+  readonly leagueId = input<number | null>(null);
+  readonly date = input<string | null>(null);
+
+  protected readonly detailParams = computed(() => {
+    const liga = this.leagueId();
+    const fecha = this.date();
+    return liga != null && fecha ? { liga, fecha } : {};
+  });
 
   /** "actualizado hace 30 s", solo con el partido en juego. */
   protected readonly liveNote = computed(() => {

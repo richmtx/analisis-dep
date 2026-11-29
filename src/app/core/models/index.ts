@@ -7,3 +7,4 @@ export * from './event-analysis.model';
 export * from './league.model';
 export * from './journal.model';
 export * from './match-history.model';
+export * from './full-analysis.model';
