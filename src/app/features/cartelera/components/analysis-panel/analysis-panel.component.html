@@ -110,22 +110,15 @@
       }
 
       <section class="block" aria-labelledby="ap-form">
-        <h3 id="ap-form" class="section-title">Forma reciente</h3>
-        <div class="form">
-          <div class="form-row">
-            <span class="form-team">{{ ev.home.name }}</span>
-            <span role="list" class="chips" [attr.aria-label]="'Últimos resultados de ' + ev.home.name">
-              @for (r of a.form.home; track $index) { <app-form-chip [result]="r" /> }
-            </span>
-          </div>
-          <div class="form-row">
-            <span class="form-team">{{ ev.away.name }}</span>
-            <span role="list" class="chips" [attr.aria-label]="'Últimos resultados de ' + ev.away.name">
-              @for (r of a.form.away; track $index) { <app-form-chip [result]="r" /> }
-            </span>
-          </div>
-        </div>
-        <p class="note">G = ganó · E = empató · P = perdió. El más reciente a la derecha.</p>
+        <app-recent-form [home]="ev.home" [away]="ev.away" [form]="a.form" [all]="a.formAllCompetitions ?? null" />
+      </section>
+
+      <section class="block" aria-labelledby="ap-h2h">
+        <app-head-to-head [data]="a.headToHead ?? null" [home]="ev.home" [away]="ev.away" />
+      </section>
+
+      <section class="block" aria-labelledby="ap-stats">
+        <app-stats-comparison [stats]="a.recentLeagueStats ?? null" [home]="ev.home" [away]="ev.away" />
       </section>
 
       @if (factors().length) {
@@ -226,6 +219,14 @@
       <div class="block">
         <span class="sk-line section-title"><span class="bone" style="width: 10em"></span></span>
         <span class="sk-box sk-box--form"></span>
+      </div>
+      <div class="block">
+        <span class="sk-line section-title"><span class="bone" style="width: 16em"></span></span>
+        <span class="sk-box sk-box--h2h"></span>
+      </div>
+      <div class="block">
+        <span class="sk-line section-title"><span class="bone" style="width: 12em"></span></span>
+        <span class="sk-box sk-box--stats"></span>
       </div>
       <div class="block context">
         @for (i of [1, 2]; track i) {

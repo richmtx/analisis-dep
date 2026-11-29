@@ -1,5 +1,6 @@
 import { TeamForm } from './form-result.model';
 import { KeyFactor } from './key-factor.model';
+import { AllCompetitionsFormEntry, HeadToHead, StatsAverage } from './match-history.model';
 import { ConfidenceInterval, MarketSource, ModelIssue } from './outcome.model';
 import { ScoreProbability } from './score-probability.model';
 
@@ -42,7 +43,14 @@ export interface EventAnalysis {
   expected: ExpectedScore | null;
   propositions: PropositionProbability[];
   likelyScores: ScoreProbability[];
+  /** Forma en la liga del partido: 5 resultados, el más reciente al final. */
   form: TeamForm;
+  /** Últimos 10 partidos de cada equipo en todas las competiciones, del más reciente al más antiguo. */
+  formAllCompetitions?: { home: AllCompetitionsFormEntry[]; away: AllCompetitionsFormEntry[] };
+  /** Últimos 5 enfrentamientos entre ambos equipos en cualquier competición. */
+  headToHead?: HeadToHead;
+  /** Promedios de los últimos 5 partidos de liga de cada equipo. */
+  recentLeagueStats?: { home: StatsAverage; away: StatsAverage };
   /** null = no hay fuente: se oculta la sección. */
   keyFactors: KeyFactor[] | null;
   /**

@@ -136,3 +136,8 @@ export function toCompactMexicoDateTime(value: Date | string, today = todayInMex
   const day = `${part('day')} ${part('month')}${year === today.slice(0, 4) ? '' : ` ${year}`}`;
   return `${day} · ${toMexicoTime(date)}`;
 }
+
+/** Solo la fecha compacta en hora de México: "27 nov"; con año si no es el actual: "12 abr 2025". */
+export function toCompactMexicoDate(value: Date | string, today = todayInMexico()): string {
+  return toCompactMexicoDateTime(value, today).split(' · ')[0];
+}

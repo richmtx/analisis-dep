@@ -1,0 +1,69 @@
+<div class="head">
+  <h3 id="ap-form" class="section-title">Forma reciente</h3>
+  @if (all()) {
+    <div class="seg" role="group" aria-label="Partidos que se muestran en la forma reciente">
+      <button type="button" [attr.aria-pressed]="scope() === 'league'" (click)="select('league')">Solo liga</button>
+      <button type="button" [attr.aria-pressed]="scope() === 'all'" (click)="select('all')">Todas las competiciones</button>
+    </div>
+  }
+</div>
+
+@if (!showAll()) {
+  <div class="league">
+    <div class="form-row">
+      <span class="form-team">{{ home().name }}</span>
+      <span role="list" class="chips" [attr.aria-label]="'Últimos resultados de liga de ' + home().name">
+        @for (r of form().home; track $index) { <app-form-chip [result]="r" /> }
+      </span>
+    </div>
+    <div class="form-row">
+      <span class="form-team">{{ away().name }}</span>
+      <span role="list" class="chips" [attr.aria-label]="'Últimos resultados de liga de ' + away().name">
+        @for (r of form().away; track $index) { <app-form-chip [result]="r" /> }
+      </span>
+    </div>
+  </div>
+  <p class="note">Últimos 5 partidos de liga. G = ganó · E = empató · P = perdió. El más reciente a la derecha.</p>
+} @else {
+  @for (t of teams(); track t.side) {
+    <div class="team">
+      <span class="form-team">{{ t.name }}</span>
+      @if (t.matches.length) {
+        <ol class="matches" [attr.aria-label]="'Últimos ' + t.matches.length + ' partidos de ' + t.name + ' en todas las competiciones'">
+          @for (m of t.matches; track m.key) {
+            <li class="match">
+              <button
+                type="button"
+                class="chip"
+                [class]="'chip chip--' + m.result"
+                [attr.aria-label]="m.resultText"
+                [attr.aria-describedby]="m.tipId"
+                (keydown.escape)="blur($event)"
+              >
+                <span aria-hidden="true">{{ m.result }}</span>
+              </button>
+              <span class="abbr mono" aria-hidden="true">{{ m.abbr }}</span>
+              <span class="tip" role="tooltip" [id]="m.tipId">
+                @for (line of m.lines; track $index) { <span class="tip-line">{{ line }}<span class="visually-hidden">{{ '. ' }}</span></span> }
+              </span>
+            </li>
+          }
+        </ol>
+      } @else {
+        <p class="muted">Sin partidos registrados.</p>
+      }
+    </div>
+  }
+  <p class="note">
+    Últimos 10 partidos en todas las competiciones. G = ganó · E = empató · P = perdió (por goles; si se
+    definió en penales cuenta como empate). El más reciente a la derecha. Pasa el mouse o enfoca una
+    ficha para ver el partido.
+  </p>
+  @if (legend().length) {
+    <p class="note abbrs">
+      @for (c of legend(); track c.abbr) {
+        <span><b class="mono">{{ c.abbr }}</b> = {{ c.name }}</span>
+      }
+    </p>
+  }
+}

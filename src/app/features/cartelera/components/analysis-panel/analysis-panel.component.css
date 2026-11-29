@@ -95,7 +95,10 @@
 /* Alturas tomadas del panel real: tarjeta de indicador, marcador probable, bloque de forma y botón. */
 .sk-box--indicator { height: 72px; }
 .sk-box--score { height: 74.5px; }
-.sk-box--form { height: 95.5px; }
+.sk-box--form { height: 130px; }
+/* Historial (resumen + 5 filas) y estadísticas (4 filas de barras). */
+.sk-box--h2h { height: 300px; }
+.sk-box--stats { height: 210px; }
 .sk-bar-row { min-height: 21.5px; }
 .sk-pair { display: grid; gap: var(--space-2); }
 .sk-cta { display: block; height: var(--touch-min); margin-top: var(--space-5); border-radius: var(--radius-md); }

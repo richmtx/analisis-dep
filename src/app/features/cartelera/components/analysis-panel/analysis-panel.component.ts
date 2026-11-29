@@ -8,7 +8,6 @@ import {
   outcomeLongLabel,
   signed,
 } from '../../../../core/utils/edge';
-import { FormChipComponent } from '../../../../shared/components/form-chip/form-chip.component';
 import { IndicatorCardComponent } from '../../../../shared/components/indicator-card/indicator-card.component';
 import { ProbabilityBarComponent } from '../../../../shared/components/probability-bar/probability-bar.component';
 import {
@@ -21,6 +20,9 @@ import {
 } from '../../../../core/utils/match-status';
 import { ForecastOriginComponent } from '../../../../shared/components/forecast-origin/forecast-origin.component';
 import { MatchStatusComponent } from '../../../../shared/components/match-status/match-status.component';
+import { HeadToHeadComponent } from '../head-to-head/head-to-head.component';
+import { RecentFormComponent } from '../recent-form/recent-form.component';
+import { StatsComparisonComponent } from '../stats-comparison/stats-comparison.component';
 import { MxDateTimePipe } from '../../../../shared/pipes/mx-date-time.pipe';
 import { MxTimePipe } from '../../../../shared/pipes/mx-time.pipe';
 import { PctPipe } from '../../../../shared/pipes/pct.pipe';
@@ -38,7 +40,9 @@ interface Indicator {
     PctPipe,
     ProbabilityBarComponent,
     IndicatorCardComponent,
-    FormChipComponent,
+    RecentFormComponent,
+    HeadToHeadComponent,
+    StatsComparisonComponent,
     MatchStatusComponent,
     ForecastOriginComponent,
   ],

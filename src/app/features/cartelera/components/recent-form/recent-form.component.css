@@ -1,0 +1,77 @@
+/* Contenedor de consulta: las 10 fichas pasan a dos filas cuando el panel es angosto. */
+:host { display: grid; gap: var(--space-3); container-type: inline-size; font-size: var(--text-sm); }
+
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); }
+
+/* Selector segmentado: el activo lleva borde, fondo y negrita (no solo color). */
+.seg {
+  display: inline-flex; padding: 2px; gap: 2px;
+  border: 1px solid var(--color-border); border-radius: var(--radius-sm);
+  background: var(--color-surface-muted);
+}
+.seg button {
+  min-height: 36px; padding: 0 var(--space-3);
+  border: 1px solid transparent; border-radius: var(--radius-xs);
+  background: transparent; color: var(--color-text-muted);
+  font-size: var(--text-xs); font-weight: 500; cursor: pointer;
+  transition: background-color var(--duration) var(--ease), color var(--duration) var(--ease);
+}
+.seg button:hover { color: var(--color-text); }
+.seg button[aria-pressed='true'] {
+  background: var(--color-surface); color: var(--color-text); font-weight: 700;
+  border-color: var(--color-border-strong);
+}
+
+.league, .team { display: grid; gap: var(--space-2); }
+.form-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.form-team { font-weight: 500; }
+.chips { display: inline-flex; gap: var(--space-1); }
+.note { font-size: var(--text-xs); color: var(--color-text-muted); }
+.abbrs { display: flex; flex-wrap: wrap; gap: 2px var(--space-3); }
+.abbrs b { color: var(--color-text); }
+
+/* ---------- Todas las competiciones ---------- */
+.matches {
+  display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: var(--space-1);
+  margin: 0; padding: 0; list-style: none;
+}
+.match { position: relative; display: grid; justify-items: center; gap: 2px; }
+.chip {
+  display: inline-grid; place-items: center;
+  width: 30px; height: 30px; padding: 0;
+  border: 1px solid transparent; border-radius: var(--radius-xs);
+  font-family: var(--font-mono); font-size: var(--text-sm); font-weight: 600;
+  cursor: help;
+}
+.chip--G { background: var(--color-win-bg); color: var(--color-win-text); border-color: color-mix(in srgb, var(--color-win-text) 25%, transparent); }
+.chip--E { background: var(--color-draw-bg); color: var(--color-draw-text); border-color: color-mix(in srgb, var(--color-draw-text) 20%, transparent); }
+.chip--P { background: var(--color-loss-bg); color: var(--color-loss-text); border-color: color-mix(in srgb, var(--color-loss-text) 25%, transparent); }
+.chip:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.abbr { font-size: 0.6875rem; line-height: 1.2; color: var(--color-text-muted); }
+
+/* Detalle del partido: arriba de la ficha, alineado al borde más cercano del panel. */
+.tip {
+  position: absolute; bottom: calc(100% + 6px); left: 0; z-index: 3;
+  display: grid; width: max-content; max-width: 230px;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--color-text); color: var(--color-surface);
+  font-size: var(--text-xs); line-height: 1.45;
+  box-shadow: 0 4px 12px rgba(17, 24, 39, 0.16);
+  opacity: 0; visibility: hidden; transform: translateY(2px);
+  transition: opacity var(--duration) var(--ease), transform var(--duration) var(--ease), visibility var(--duration);
+  pointer-events: none;
+}
+.tip-line:first-child { font-weight: 600; }
+.match:nth-child(n + 6) .tip { left: auto; right: 0; }
+.match:hover .tip, .chip:focus-visible + .abbr + .tip, .chip:focus + .abbr + .tip {
+  opacity: 1; visibility: visible; transform: none;
+}
+
+@container (max-width: 360px) {
+  .matches { grid-template-columns: repeat(5, minmax(0, 1fr)); row-gap: var(--space-2); }
+  .match:nth-child(n) .tip { left: 0; right: auto; }
+  .match:nth-child(5n + 4) .tip, .match:nth-child(5n) .tip { left: auto; right: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) { .tip, .seg button { transition: none; } }

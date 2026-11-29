@@ -57,12 +57,18 @@
   </section>
 
   @if (showPanel()) {
-    <aside #panel class="panel" aria-label="Análisis del partido seleccionado">
+    <aside #panel class="panel" aria-label="Análisis del partido seleccionado" [attr.aria-busy]="store.analysisLoading()">
+      <!-- Al cambiar de partido, el análisis anterior se queda atenuado hasta que llega el nuevo. -->
+      @if (store.analysisStale() && !stale()) {
+        <div class="stale-status">
+          <p class="stale-pill" role="status"><span class="spinner" aria-hidden="true"></span>Cargando análisis…</p>
+        </div>
+      }
       <app-analysis-panel
         class="stale-target"
-        [class.is-stale]="stale()"
-        [inert]="stale()"
-        [event]="store.selectedEvent()"
+        [class.is-stale]="stale() || store.analysisStale()"
+        [inert]="stale() || store.analysisStale()"
+        [event]="store.panelEvent()"
         [analysis]="store.analysis()"
         [loading]="store.analysisLoading() || (store.boardLoading() && !stale())"
         [error]="store.analysisError()"

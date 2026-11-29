@@ -53,7 +53,7 @@
 /* ---------- Carga sin saltos ----------
    La cartelera anterior se atenúa (solo opacidad) y un aviso flotante indica la carga.
    El aviso va en una capa absoluta: no ocupa espacio ni mueve nada. */
-.list { position: relative; }
+.list, .panel { position: relative; }
 
 .stale-target { display: block; transition: opacity var(--duration) var(--ease); }
 .stale-target.is-stale { opacity: 0.45; }

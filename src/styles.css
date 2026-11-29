@@ -47,6 +47,11 @@
   --color-live: #b42318;
   --color-live-soft: #fdeceb;
 
+  /* Equipos en comparativas lado a lado: neutros (turquesa y ámbar ya son modelo y mercado).
+     Se distinguen también por posición y nombre. */
+  --color-team-home: #1f2937;
+  --color-team-away: #6b7280;
+
   /* Tipografía */
   --font-ui: 'Inter Tight', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;

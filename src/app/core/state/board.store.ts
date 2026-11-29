@@ -108,6 +108,24 @@ export class BoardStore {
   });
 
   /**
+   * true mientras se carga el análisis de otro partido y el del anterior sigue en pantalla
+   * (atenuado): el panel cambia de contenido una sola vez, sin encogerse en medio.
+   */
+  readonly analysisStale = computed(() => {
+    const a = this.analysis();
+    return this.analysisLoading() && !!a && a.eventId !== this.selectedEventId();
+  });
+
+  /** Partido que muestra el panel: el del análisis en pantalla mientras llega el nuevo. */
+  readonly panelEvent = computed(() => {
+    const a = this.analysis();
+    if (this.analysisStale() && a) {
+      return this.board()?.events.find((e) => e.id === a.eventId) ?? this.selectedEvent();
+    }
+    return this.selectedEvent();
+  });
+
+  /**
    * Aplica los parámetros de la URL (?liga=39&fecha=2026-11-28). Sin fecha (o mal formada)
    * se abre el día de hoy si la liga juega, si no su próximo día con partidos.
    * Una liga ausente o mal formada conserva la actual. No hace nada si ya coinciden.
@@ -253,9 +271,9 @@ export class BoardStore {
     this.analysisLoading.set(false);
   }
 
+  /** Pide el análisis del partido elegido; el anterior se queda en pantalla hasta que llega. */
   private loadAnalysis(): void {
     this.analysisSub?.unsubscribe();
-    this.analysis.set(null);
     this.analysisError.set(null);
     const id = this.selectedEventId();
     this.analysisLoading.set(!!id);
@@ -267,6 +285,7 @@ export class BoardStore {
         this.analysisLoading.set(false);
       },
       error: (err: unknown) => {
+        this.analysis.set(null);
         this.analysisLoading.set(false);
         this.analysisError.set(errorMessage(err, 'el análisis'));
       },
