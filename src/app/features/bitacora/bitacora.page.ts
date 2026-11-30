@@ -1,21 +1,31 @@
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, effect, inject, PLATFORM_ID, untracked } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, PLATFORM_ID, signal, untracked } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { LeagueTabsComponent } from '../cartelera/components/league-tabs/league-tabs.component';
 import { JournalGroup } from '../../core/models';
 import { JournalListComponent, journalSectionTitleId } from './components/journal-list/journal-list.component';
 import { JournalSummaryComponent } from './components/journal-summary/journal-summary.component';
+import { EstimateNoticeComponent } from '../../shared/components/estimate-notice/estimate-notice.component';
+import { JournalMarketsViewComponent } from './markets/journal-markets-view.component';
 import { JOURNAL_GROUPS, JournalStore } from './journal.store';
 
 /**
  * Bitácora: pronósticos guardados antes de cada partido, su resultado y cómo les fue
  * frente al mercado, en dos secciones: "Próximos" y "Terminados", cada una con su paginación.
  * Liga, temporada y la página de cada sección van en la URL.
+ * Con ?vista=mercados muestra la bitácora de todos los mercados (JournalMarketsViewComponent).
  */
 @Component({
   selector: 'app-bitacora-page',
-  imports: [LeagueTabsComponent, JournalSummaryComponent, JournalListComponent],
+  imports: [
+    RouterLink,
+    LeagueTabsComponent,
+    JournalSummaryComponent,
+    JournalListComponent,
+    JournalMarketsViewComponent,
+    EstimateNoticeComponent,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './bitacora.page.html',
   styleUrl: './bitacora.page.css',
@@ -28,19 +38,23 @@ export class BitacoraPage {
   private readonly document = inject(DOCUMENT);
 
   protected readonly groups = JOURNAL_GROUPS;
+  /** 1x2: pronósticos previos del resultado. mercados: todos los mercados del modelo. */
+  protected readonly view = signal<'1x2' | 'mercados'>('1x2');
 
   constructor() {
     // URL → estado: ?liga=39|todas&temporada=2026|todas&proximos=2&terminados=3 (también con atrás/adelante).
     // Se suscribe en el constructor para que el servidor ya pida los datos del primer render.
-    this.route.queryParamMap
-      .pipe(takeUntilDestroyed())
-      .subscribe((p) =>
-        this.store.applyRoute(p.get('liga'), p.get('temporada'), p.get('proximos'), p.get('terminados')),
-      );
+    this.route.queryParamMap.pipe(takeUntilDestroyed()).subscribe((p) => {
+      this.view.set(p.get('vista') === 'mercados' ? 'mercados' : '1x2');
+      // La vista Mercados lee la URL por su cuenta; aquí solo se carga el 1X2 cuando se ve.
+      if (this.view() === '1x2') {
+        this.store.applyRoute(p.get('liga'), p.get('temporada'), p.get('proximos'), p.get('terminados'));
+      }
+    });
 
     // Estado → URL, solo en el navegador. Las páginas solo aparecen desde la 2.
     effect(() => {
-      if (!this.isBrowser || !this.store.ready()) return;
+      if (!this.isBrowser || !this.store.ready() || this.view() !== '1x2') return;
       const { league, season, upcoming, finished } = this.store.filters();
       const params: Record<string, string | null> = {
         liga: league == null ? 'todas' : String(league),
@@ -60,6 +74,11 @@ export class BitacoraPage {
         });
       });
     });
+  }
+
+  /** Parámetros para cambiar de vista: conserva liga y temporada; las páginas vuelven a la 1. */
+  protected viewParams(view: '1x2' | 'mercados'): Record<string, string | null> {
+    return { vista: view === 'mercados' ? 'mercados' : null, proximos: null, terminados: null, mercado: null };
   }
 
   /** "Premier League · 2026/27", "Todas las ligas · todas las temporadas"… */

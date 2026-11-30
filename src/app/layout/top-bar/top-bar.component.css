@@ -1,3 +1,6 @@
+/* Elemento de la rejilla del shell: no crece con el menú desplazable. */
+:host { display: block; min-width: 0; }
+
 /* Barra superior: superficie un poco más clara que el fondo, con línea naranja abajo. */
 .bar {
   background: var(--color-surface);
@@ -81,6 +84,13 @@
 
 @media (min-width: 1024px) {
   .nav { order: 0; flex: 1 1 auto; }
+}
+
+/* Pantallas angostas: el menú queda en un renglón y se desplaza dentro de su barra
+   (nunca hay scroll horizontal en la página). */
+@media (max-width: 1023.98px) {
+  .nav ul { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; }
+  .nav-link { white-space: nowrap; }
 }
 
 @media (max-width: 479px) {

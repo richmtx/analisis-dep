@@ -1,0 +1,260 @@
+<header class="intro">
+  <h1>Pronósticos del día</h1>
+  <p class="lead">
+    Probabilidades del modelo para cada partido de las seis ligas, con el acierto histórico de cada mercado.
+    Horas en hora de México.
+  </p>
+</header>
+
+<app-estimate-notice class="notice">
+  La diferencia con el mercado de apuestas indica desacuerdo entre el modelo y las casas, no una apuesta recomendada.
+</app-estimate-notice>
+
+<!-- Día: anterior, fecha, siguiente y Hoy. -->
+<div class="daybar" role="group" aria-label="Día de los pronósticos">
+  <button type="button" class="icon-btn" aria-label="Día anterior" (click)="prevDay()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg>
+  </button>
+  <p class="day" aria-live="polite">
+    <time [attr.datetime]="date()">{{ dateLabel() }}</time>
+    @if (isToday()) {<span class="today-tag">Hoy</span>}
+  </p>
+  <button type="button" class="icon-btn" aria-label="Día siguiente" (click)="nextDay()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+  </button>
+  <button type="button" class="btn btn--ghost today-btn" [disabled]="isToday()" (click)="goToDate(today)">Hoy</button>
+</div>
+
+<div class="filters">
+  <app-league-tabs
+    class="league"
+    [leagues]="leagues()"
+    [activeId]="league()"
+    allLabel="Todas"
+    [loading]="!leagues()"
+    controls="picks-panel"
+    (leagueChange)="setLeague($event)"
+  />
+  <div class="field">
+    <label for="picks-market">Mercado</label>
+    <span class="select-wrap">
+      <select #market id="picks-market" class="select" (change)="setFamily(market)">
+        <option value="" [selected]="family() === null">Todos los mercados</option>
+        @for (f of families; track f.key) {
+          <option [value]="f.key" [selected]="family() === f.key">{{ f.label }}</option>
+        }
+      </select>
+    </span>
+  </div>
+</div>
+
+<div id="picks-panel" class="panel" role="tabpanel" aria-label="Pronósticos" [attr.aria-busy]="loading()">
+  @if (error(); as message) {
+    <div class="surface state" role="alert">
+      <svg class="state-icon state-icon--error" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3 2.5 20h19L12 3Z" /><path d="M12 10v4M12 17v.01" />
+      </svg>
+      <p class="state-title">No se pudieron cargar los pronósticos</p>
+      <p class="state-text">{{ message }}</p>
+      <button type="button" class="btn btn--ghost" (click)="retry()">Reintentar</button>
+    </div>
+  } @else if (!data()) {
+    <!-- Esqueleto con las mismas medidas que el contenido. -->
+    <p class="visually-hidden" role="status">Cargando pronósticos…</p>
+    <div aria-hidden="true" class="sk">
+      <section class="block">
+        <span class="sk-line sk-title"></span>
+        <ol class="top" role="list">
+          @for (i of [1, 2, 3, 4]; track i) { <li class="sk-card"></li> }
+        </ol>
+      </section>
+      <span class="sk-line sk-title"></span>
+      @for (i of [1, 2, 3]; track i) { <div class="sk-fixture"></div> }
+    </div>
+  } @else {
+    @let d = data()!;
+    <div class="content stale-target" [class.is-stale]="stale()" [inert]="stale()">
+      @if (stale()) {
+        <p class="visually-hidden" role="status">Cargando pronósticos…</p>
+      }
+      @if (!d.modelService.available) {
+        <p class="explain" role="status">
+          <strong>El servicio de modelos no respondió.</strong>
+          <span>{{ ' Los partidos se muestran sin probabilidades nuevas.' }}</span>
+        </p>
+      }
+
+      @if (!totalFixtures()) {
+        <div class="surface state">
+          <svg class="state-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3.5" y="5" width="17" height="15" rx="2" /><path d="M3.5 10h17M8 3v4M16 3v4" />
+          </svg>
+          <p class="state-title">No hay partidos este día</p>
+          <p class="state-text">Ninguna de las seis ligas juega el {{ dateLabel() }}. Prueba con el día anterior o el siguiente.</p>
+          @if (!isToday()) {
+            <button type="button" class="btn btn--ghost" (click)="goToDate(today)">Ir a hoy</button>
+          }
+        </div>
+      } @else if (!shownFixtures()) {
+        <div class="surface state">
+          <svg class="state-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 5h16l-6 7v6l-4 2v-8L4 5Z" />
+          </svg>
+          <p class="state-title">Ningún partido coincide con los filtros</p>
+          <p class="state-text">
+            Hay {{ totalFixtures() }} {{ totalFixtures() === 1 ? 'partido' : 'partidos' }} este día, pero ninguno de
+            {{ league() == null ? 'estas ligas' : 'esta liga' }} con {{ familyText() }}.
+          </p>
+          <button type="button" class="btn btn--ghost" (click)="clearFilters()">Quitar filtros</button>
+        </div>
+      } @else {
+        <!-- Lo más probable del día. -->
+        <section class="block" aria-labelledby="top-title">
+          <div class="block-head">
+            <h2 id="top-title" class="section-title">Lo más probable del día</h2>
+            <p class="aside">
+              Hasta {{ topMax }} pronósticos de 60 % o más, máximo 2 por partido. No incluye Doble oportunidad ni
+              Goles totales Más de 0.5, que casi siempre se cumplen.
+            </p>
+          </div>
+          @if (top().length) {
+            <ol class="top" role="list">
+              @for (t of top(); track t.key; let i = $index) {
+                <li class="pick">
+                  <p class="pick-prob">
+                    <span class="rank mono" aria-hidden="true">{{ i + 1 }}</span>
+                    <strong class="mono big">{{ t.pct }}</strong>
+                    <span class="meter" aria-hidden="true"><span class="meter-fill" [style.width.%]="t.probability * 100"></span></span>
+                  </p>
+                  <p class="pick-what">
+                    <span class="pick-market">{{ t.market }}</span>
+                    <strong class="pick-side">{{ t.side }}</strong>
+                  </p>
+                  <p class="pick-match">
+                    <a class="match-link" [routerLink]="['/partido', t.fixture.fixtureId]" [queryParams]="{ liga: t.fixture.league.id, fecha: date() }">
+                      {{ t.fixture.home.name }}<span class="vs">{{ ' vs ' }}</span>{{ t.fixture.away.name }}
+                    </a>
+                  </p>
+                  <p class="pick-meta">
+                    {{ t.fixture.league.name }} ·
+                    <time class="mono" [attr.datetime]="t.fixture.kickoffAt">{{ t.fixture.kickoffAt | mxTime }}</time>
+                  </p>
+                  @if (t.history; as h) {
+                    <p class="pick-history" [class.is-low]="h.lowSample" [attr.title]="h.long">
+                      {{ 'Acierto histórico ' + (h.lowSample ? (h.pct === '—' ? '' : h.pct + ' · ') + h.text : h.pct + ' (' + h.cases + ')') }}
+                    </p>
+                  }
+                  @if (t.status; as st) {
+                    <p class="pick-status" [class.is-pending]="st.tone === 'pending'">{{ st.text }}</p>
+                  }
+                </li>
+              }
+            </ol>
+          } @else {
+            <p class="empty">
+              Ningún pronóstico {{ hasFilters() ? 'con estos filtros ' : '' }}llega a 60 % este día (sin contar Doble
+              oportunidad ni Goles totales Más de 0.5).
+            </p>
+          }
+        </section>
+
+        <!-- Partidos por liga. -->
+        <h2 class="section-title list-title">
+          Partidos del día
+          <span class="count mono">{{ shownFixtures() }}</span>
+        </h2>
+        @for (g of groups(); track g.id) {
+          <section class="league-group" [attr.aria-labelledby]="'lg-' + g.id">
+            <h3 [id]="'lg-' + g.id" class="league-name">
+              {{ g.name }}
+              <span class="muted">{{ ' · ' + g.fixtures.length + (g.fixtures.length === 1 ? ' partido' : ' partidos') }}</span>
+            </h3>
+            <ul class="fixtures" role="list">
+              @for (v of g.fixtures; track v.id) {
+                @let f = v.fixture;
+                @let open = expanded().has(v.id);
+                <li class="fixture surface">
+                  <div class="fx-head">
+                    <p class="fx-top">
+                      @if (v.score) {
+                        <span class="match-score mono" aria-hidden="true">{{ v.score }}</span>
+                        <span class="visually-hidden">Marcador: {{ v.scoreSr }}.</span>
+                      } @else {
+                        <time class="mono when" [attr.datetime]="f.kickoffAt">{{ f.kickoffAt | mxTime }}</time>
+                      }
+                      <app-match-status [status]="f.status" />
+                    </p>
+                    <p class="teams">{{ f.home.name }}<span class="vs">{{ ' vs ' }}</span>{{ f.away.name }}</p>
+                    <p class="sub">
+                      {{ f.round }}@if (v.score) {<span>{{ ' · ' }}</span><time class="mono" [attr.datetime]="f.kickoffAt">{{ f.kickoffAt | mxTime }}</time>}
+                    </p>
+                  </div>
+
+                  <div class="fx-1x2">
+                    @if (v.model; as model) {
+                      <div class="bar-row">
+                        <span class="bar-label">Modelo</span>
+                        <app-outcome-bar size="sm" [probs]="model" [homeName]="f.home.name" [awayName]="f.away.name" [names]="true" [result]="v.result" label="Modelo" />
+                      </div>
+                      @if (v.market; as mk) {
+                        <div class="bar-row">
+                          <span class="bar-label">{{ 'Mercado de apuestas · ' + v.marketLabel }}</span>
+                          <app-outcome-bar size="sm" tone="market" [probs]="mk" [homeName]="f.home.name" [awayName]="f.away.name" [result]="v.result" label="Mercado de apuestas" />
+                        </div>
+                      }
+                      <p class="fx-note">
+                        @if (v.favorite; as fav) {
+                          <span>Más probable: <strong>{{ fav.name }}</strong>{{ ' (' + fav.pct + ')' }}</span>
+                        }
+                        @if (v.favoriteStatus) {<strong>{{ v.favoriteStatus }}</strong>}
+                        @if (v.history; as h) {
+                          <span class="hist" [class.is-low]="h.lowSample" [attr.title]="h.long">
+                            {{ 'Acierto histórico 1X2 ' + (h.lowSample ? (h.pct === '—' ? '' : h.pct + ' · ') + h.text : h.pct + ' (' + h.cases + ')') }}
+                          </span>
+                        }
+                      </p>
+                      @if (v.disagreement) {
+                        <p class="fx-disagree" [attr.title]="v.disagreementNote">{{ v.disagreement }}</p>
+                      }
+                    } @else {
+                      <p class="empty">Sin pronóstico del resultado para este partido.</p>
+                    }
+                  </div>
+
+                  <div class="fx-actions">
+                    @if (f.markets.length && family() !== 'match_result') {
+                      <button
+                        type="button"
+                        class="btn btn--ghost expand"
+                        [attr.aria-expanded]="open"
+                        [attr.aria-controls]="'mk-' + v.id"
+                        (click)="toggle(v.id)"
+                      >
+                        <svg class="chev" [class.is-open]="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                        {{ (open ? 'Ocultar ' : 'Ver ') + v.markets.length + (v.markets.length === 1 ? ' mercado' : ' mercados') }}
+                      </button>
+                    } @else if (!f.markets.length) {
+                      <p class="no-markets">{{ f.unavailableReason ?? 'Este partido no tiene mercados guardados.' }}</p>
+                    }
+                    <a class="detail-link" [routerLink]="['/partido', f.fixtureId]" [queryParams]="v.link">
+                      Análisis del partido
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+                    </a>
+                  </div>
+
+                  @if (f.markets.length && family() !== 'match_result') {
+                    <div class="fx-markets" [id]="'mk-' + v.id" [hidden]="!open">
+                      @if (open) {
+                        <app-market-list [markets]="v.markets" [homeName]="f.home.name" [awayName]="f.away.name" [showOutcome]="v.started" />
+                      }
+                    </div>
+                  }
+                </li>
+              }
+            </ul>
+          </section>
+        }
+      }
+    </div>
+  }
+</div>

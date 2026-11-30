@@ -212,7 +212,7 @@ function pageParam(value: string | null): number {
 }
 
 /** Une las temporadas de varias ligas por año, de la más reciente a la más antigua. */
-function groupByYear(lists: SeasonView[][]): SeasonOption[] {
+export function groupByYear(lists: SeasonView[][]): SeasonOption[] {
   const byYear = new Map<number, { labels: string[]; isCurrent: boolean }>();
   for (const season of lists.flat()) {
     const entry = byYear.get(season.year) ?? { labels: [], isCurrent: false };

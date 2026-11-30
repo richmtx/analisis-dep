@@ -1,0 +1,113 @@
+@let d = defs();
+<section class="surface summary" aria-labelledby="markets-summary-title">
+  <header class="head">
+    <h2 id="markets-summary-title" class="section-title">Resumen por mercado y línea</h2>
+    <p class="scope">{{ scope() }}</p>
+  </header>
+
+  <!-- Qué significan log loss y Brier (texto de definitions del backend). -->
+  <p class="info">
+    <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8v.01" />
+    </svg>
+    <span>
+      <strong>Log loss:</strong>{{ ' ' + (d['logLoss'] ?? 'menor es mejor.') + ' ' }}<strong>Brier:</strong>{{ ' ' + (d['brier'] ?? 'menor es mejor.') }}
+    </span>
+  </p>
+  @if (hasMatchResult()) {
+    <p class="info info--plain">
+      En esta vista el 1X2 se mide por lado (local, empate y visitante por separado), por eso su log loss y su Brier
+      no coinciden con los de la vista 1X2.
+    </p>
+  }
+  <details class="defs">
+    <summary>Qué significa cada número</summary>
+    <dl>
+      @if (d['predictions']) { <div><dt>Casos</dt><dd>{{ d['predictions'] }}</dd></div> }
+      @if (d['favoriteAccuracy']) { <div><dt>Acierto</dt><dd>{{ d['favoriteAccuracy'] }}</dd></div> }
+      @if (d['calibration']) { <div><dt>Calibración</dt><dd>{{ d['calibration'] }}</dd></div> }
+      @if (d['lowSample']) { <div><dt>Pocos datos</dt><dd>{{ d['lowSample'] }}</dd></div> }
+      @if (d['matchResult']) { <div><dt>1X2</dt><dd>{{ d['matchResult'] }}</dd></div> }
+    </dl>
+  </details>
+
+  <p class="awaiting" [class.has-some]="awaiting() > 0">
+    @if (awaiting() > 0) {
+      <strong class="mono">{{ awaiting() }}</strong>
+      {{ awaiting() === 1 ? ' partido terminado espera calificación' : ' partidos terminados esperan calificación' }}
+      (por ejemplo, faltan sus estadísticas). Se cuentan cuando lleguen los datos.
+    } @else {
+      Ningún partido terminado espera calificación.
+    }
+  </p>
+
+  @if (!rows().length) {
+    <p class="empty">Todavía no hay mercados guardados con estos filtros.</p>
+  } @else {
+    <table class="table">
+      <caption class="visually-hidden">Resumen por mercado y línea de {{ scope() }}</caption>
+      <thead>
+        <tr>
+          <th scope="col">Liga</th>
+          <th scope="col">Mercado</th>
+          <th scope="col" class="num">Línea</th>
+          <th scope="col" class="num">Casos</th>
+          <th scope="col" class="num">Acierto</th>
+          <th scope="col" class="num" [attr.title]="d['logLoss']">Log loss</th>
+          <th scope="col" class="num" [attr.title]="d['brier']">Brier</th>
+          <th scope="col" class="num">Por calificar</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (r of visibleRows(); track r.key) {
+          <tr [class.is-low]="r.low">
+            <td data-label="Liga">{{ r.league }}</td>
+            <th scope="row" data-label="Mercado">
+              {{ r.market }}
+              @if (r.low) {
+                <span class="low-tag">{{ 'Pocos datos (' + r.cases + (r.cases === 1 ? ' caso)' : ' casos)') }}</span>
+              }
+            </th>
+            <td class="num mono" data-label="Línea">{{ r.line }}</td>
+            <td class="num mono" data-label="Casos">{{ r.cases }}</td>
+            <td class="num mono" data-label="Acierto">{{ r.accuracy }}</td>
+            <td class="num mono" data-label="Log loss">{{ r.logLoss }}</td>
+            <td class="num mono" data-label="Brier">{{ r.brier }}</td>
+            <td class="num mono" data-label="Por calificar">{{ r.item.awaitingGrading }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    @if (hiddenCount() > 0) {
+      <button type="button" class="btn btn--ghost more" [attr.aria-expanded]="showAll()" (click)="showAll.set(!showAll())">
+        {{ showAll() ? 'Ver menos' : 'Ver las ' + rows().length + ' filas' }}
+      </button>
+    }
+
+    @if (selected(); as s) {
+      <div class="calib">
+        <div class="calib-head">
+          <h3 class="sub-title">Calibración</h3>
+          <div class="field">
+            <label for="calib-market">Mercado de la gráfica</label>
+            <span class="select-wrap">
+              <select #pick id="calib-market" class="select" (change)="choose(pick)">
+                @for (r of rows(); track r.key) {
+                  <option [value]="r.key" [selected]="r.key === s.key">{{ r.title + ' (' + r.cases + ')' }}</option>
+                }
+              </select>
+            </span>
+          </div>
+        </div>
+        <p class="note">{{ d['calibration'] ?? 'Probabilidad media predicha contra frecuencia con la que ocurrió, en rangos de 10 %.' }}</p>
+        @if (s.low) {
+          <p class="low-note" role="note">
+            <strong>{{ 'Pocos datos (' + s.cases + (s.cases === 1 ? ' caso).' : ' casos).') }}</strong>
+            {{ ' ' + (s.item.warning ?? d['lowSample'] ?? '') }}
+          </p>
+        }
+        <app-calibration-chart [bins]="s.item.calibration" [lowSample]="s.low" [label]="s.title" />
+      </div>
+    }
+  }
+</section>

@@ -1,0 +1,128 @@
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { CalibrationBin } from '../../../core/models';
+
+/** Medidas del dibujo (unidades del viewBox). */
+const W = 360;
+const L = 40;
+const R = 12;
+const T = 12;
+const PLOT = 200;
+const CASES_Y = T + PLOT + 56;
+const H = CASES_Y + 14;
+
+const x = (p: number) => L + p * (W - L - R);
+const y = (p: number) => T + (1 - p) * PLOT;
+
+/**
+ * Gráfica de calibración: por rango de 10 %, probabilidad media predicha (eje x) contra
+ * frecuencia con la que ocurrió (eje y). La diagonal punteada es la calibración ideal.
+ * Debajo, el número de casos de cada rango. Con pocos casos se muestra atenuada.
+ * Incluye una tabla oculta con los mismos datos para lectores de pantalla.
+ */
+@Component({
+  selector: 'app-calibration-chart',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '[class.is-low]': 'lowSample()' },
+  template: `
+    <figure>
+      <svg [attr.viewBox]="'0 0 ' + w + ' ' + h" role="img" [attr.aria-label]="summary()">
+        @for (t of ticks; track t) {
+          <line class="grid" [attr.x1]="x(0)" [attr.x2]="x(1)" [attr.y1]="y(t)" [attr.y2]="y(t)" />
+          <text class="tick" [attr.x]="x(0) - 6" [attr.y]="y(t) + 4" text-anchor="end">{{ t * 100 }}</text>
+          <text class="tick" [attr.x]="x(t)" [attr.y]="y(0) + 16" text-anchor="middle">{{ t * 100 }}</text>
+        }
+        <line class="ideal" [attr.x1]="x(0)" [attr.y1]="y(0)" [attr.x2]="x(1)" [attr.y2]="y(1)" />
+        <text class="ideal-label" [attr.x]="x(0.9) + 4" [attr.y]="y(0.8)" text-anchor="start">Ideal</text>
+        @if (path()) {
+          <polyline class="line" [attr.points]="path()" />
+        }
+        @for (p of points(); track p.range) {
+          <circle class="dot" [attr.cx]="p.cx" [attr.cy]="p.cy" r="4.5" />
+        }
+        <text class="axis" [attr.x]="x(0.5)" [attr.y]="y(0) + 36" text-anchor="middle">Probabilidad predicha (%)</text>
+        <text class="axis" [attr.x]="12" [attr.y]="y(0.5)" text-anchor="middle" [attr.transform]="'rotate(-90 12 ' + y(0.5) + ')'">Ocurrió (%)</text>
+        <text class="cases-label" [attr.x]="x(0) - 6" [attr.y]="casesY" text-anchor="end">n</text>
+        @for (b of bins(); track b.range) {
+          <text class="cases" [class.is-zero]="!b.cases" [attr.x]="x((b.from + b.to) / 2)" [attr.y]="casesY" text-anchor="middle">{{ b.cases }}</text>
+        }
+        @if (!points().length) {
+          <text class="no-data" [attr.x]="x(0.5)" [attr.y]="y(0.55)" text-anchor="middle">Todavía no hay casos calificados</text>
+        }
+      </svg>
+      <figcaption>
+        <span class="key"><span class="swatch swatch--model" aria-hidden="true"></span>Modelo (punto = rango de 10 %)</span>
+        <span class="key"><span class="swatch swatch--ideal" aria-hidden="true"></span>Ideal: predicho = ocurrido</span>
+        <span class="key">n = casos en cada rango</span>
+      </figcaption>
+    </figure>
+    <table class="visually-hidden">
+      <caption>Calibración por rango de probabilidad</caption>
+      <thead><tr><th scope="col">Rango</th><th scope="col">Casos</th><th scope="col">Predicho</th><th scope="col">Ocurrió</th></tr></thead>
+      <tbody>
+        @for (b of bins(); track b.range) {
+          <tr>
+            <th scope="row">{{ b.range }}</th>
+            <td>{{ b.cases }}</td>
+            <td>{{ b.predicted == null ? '—' : pct(b.predicted) }}</td>
+            <td>{{ b.observed == null ? '—' : pct(b.observed) }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  `,
+  styles: `
+    :host { display: block; min-width: 0; }
+    figure { margin: 0; display: grid; gap: var(--space-2); }
+    svg { display: block; width: 100%; max-width: 520px; height: auto; overflow: visible; }
+    :host(.is-low) svg { opacity: 0.55; }
+    .grid { stroke: var(--color-border); stroke-width: 1; }
+    .tick, .cases-label { fill: var(--color-text-muted); font-size: 11px; font-family: var(--font-mono); }
+    .axis { fill: var(--color-text-muted); font-size: 11px; }
+    .ideal { stroke: var(--color-text-muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .ideal-label { fill: var(--color-text-muted); font-size: 11px; }
+    .line { fill: none; stroke: var(--seg-home); stroke-width: 2; stroke-linejoin: round; }
+    .dot { fill: var(--seg-home); stroke: var(--color-surface); stroke-width: 2; }
+    .cases { fill: var(--color-text); font-size: 11px; font-family: var(--font-mono); font-weight: 600; }
+    .cases.is-zero { fill: var(--color-text-muted); font-weight: 400; }
+    .no-data { fill: var(--color-text); font-size: 13px; font-weight: 600; }
+    figcaption { display: flex; flex-wrap: wrap; gap: 2px var(--space-4); font-size: var(--text-xs); color: var(--color-text-muted); }
+    .key { display: inline-flex; align-items: center; gap: 6px; }
+    .swatch { display: inline-block; width: 16px; }
+    .swatch--model { height: 8px; border-radius: 4px; background: var(--seg-home); }
+    .swatch--ideal { border-top: 2px dashed var(--color-text-muted); }
+  `,
+})
+export class CalibrationChartComponent {
+  readonly bins = input.required<readonly CalibrationBin[]>();
+  readonly lowSample = input(false);
+  /** "Liga MX · Goles totales 2.5", para el texto alternativo. */
+  readonly label = input('');
+
+  protected readonly w = W;
+  protected readonly h = H;
+  protected readonly casesY = CASES_Y;
+  protected readonly ticks = [0, 0.2, 0.4, 0.6, 0.8, 1];
+  protected readonly x = x;
+  protected readonly y = y;
+
+  protected readonly points = computed(() =>
+    this.bins()
+      .filter((b) => b.cases > 0 && b.predicted != null && b.observed != null)
+      .map((b) => ({ range: b.range, cx: x(b.predicted!), cy: y(b.observed!) })),
+  );
+
+  protected readonly path = computed(() => {
+    const pts = this.points();
+    return pts.length > 1 ? pts.map((p) => `${p.cx},${p.cy}`).join(' ') : '';
+  });
+
+  protected readonly summary = computed(() => {
+    const n = this.bins().reduce((a, b) => a + b.cases, 0);
+    const base = `Gráfica de calibración${this.label() ? ` de ${this.label()}` : ''}: ${n} probabilidades en rangos de 10 %.`;
+    return this.lowSample() ? `${base} Pocos datos.` : base;
+  });
+
+  protected pct(v: number): string {
+    return `${Math.round(v * 100)} %`;
+  }
+}

@@ -2,13 +2,34 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { DailyBoard, EventAnalysis, FullAnalysis, JournalGroup, JournalPage, League, SeasonView } from '../models';
+import {
+  DailyBoard,
+  EventAnalysis,
+  FullAnalysis,
+  JournalGroup,
+  JournalMarketsPage,
+  JournalMarketsSummary,
+  JournalPage,
+  League,
+  PicksResponse,
+  SeasonView,
+} from '../models';
 
 /** Filtros de la bitácora: null = todas las ligas o todas las temporadas. */
 export interface JournalQuery {
   league: number | null;
   season: number | null;
   /** Sección: próximos o terminados. */
+  group: JournalGroup;
+  page: number;
+  pageSize: number;
+}
+
+/** Filtros de la bitácora de mercados; market es un mercado o una familia (corners). */
+export interface JournalMarketsQuery {
+  league: number | null;
+  season: number | null;
+  market: string | null;
   group: JournalGroup;
   page: number;
   pageSize: number;
@@ -54,5 +75,32 @@ export class EventsService {
     if (query.league != null) params = params.set('league', query.league);
     if (query.season != null) params = params.set('season', query.season);
     return this.http.get<JournalPage>(`${this.baseUrl}/journal`, { params });
+  }
+
+  /**
+   * Pronósticos del día (hora de México): todos los partidos de las seis ligas con sus
+   * mercados y el acierto histórico de cada uno. Los filtros de liga y mercado se aplican
+   * en la página, para distinguir "día sin partidos" de "filtro sin resultados".
+   */
+  getPicks(date: string): Observable<PicksResponse> {
+    return this.http.get<PicksResponse>(`${this.baseUrl}/picks`, { params: new HttpParams().set('date', date) });
+  }
+
+  /** Una sección de la bitácora de mercados (próximos o terminados). */
+  getJournalMarkets(query: JournalMarketsQuery): Observable<JournalMarketsPage> {
+    let params = new HttpParams().set('group', query.group).set('page', query.page).set('pageSize', query.pageSize);
+    if (query.league != null) params = params.set('league', query.league);
+    if (query.season != null) params = params.set('season', query.season);
+    if (query.market) params = params.set('market', query.market);
+    return this.http.get<JournalMarketsPage>(`${this.baseUrl}/journal/markets`, { params });
+  }
+
+  /** Resumen por liga, mercado y línea: acierto, log loss, Brier y calibración. */
+  getJournalMarketsSummary(query: Pick<JournalMarketsQuery, 'league' | 'season' | 'market'>): Observable<JournalMarketsSummary> {
+    let params = new HttpParams();
+    if (query.league != null) params = params.set('league', query.league);
+    if (query.season != null) params = params.set('season', query.season);
+    if (query.market) params = params.set('market', query.market);
+    return this.http.get<JournalMarketsSummary>(`${this.baseUrl}/journal/markets/summary`, { params });
   }
 }

@@ -1,11 +1,38 @@
 <header class="intro">
   <h1>Bitácora de pronósticos</h1>
-  <p class="lead">
-    Cada pronóstico se guarda antes de que empiece el partido. Aquí se compara con lo que pasó y con el
-    mercado. Horas en hora de México.
-  </p>
+  @if (view() === '1x2') {
+    <p class="lead">
+      Cada pronóstico se guarda antes de que empiece el partido. Aquí se compara con lo que pasó y con el
+      mercado. Horas en hora de México.
+    </p>
+  } @else {
+    <p class="lead">
+      Cada mercado del modelo (goles, córners, tiros a puerta, tarjetas…) se guarda antes de que empiece el partido.
+      Aquí se compara con lo que pasó. Horas en hora de México.
+    </p>
+  }
 </header>
 
+<app-estimate-notice class="notice">
+  La diferencia con el mercado de apuestas indica desacuerdo, no una oportunidad.
+</app-estimate-notice>
+
+<nav class="views" aria-label="Vista de la bitácora">
+  <a class="view-link" [class.is-active]="view() === '1x2'" [attr.aria-current]="view() === '1x2' ? 'page' : null"
+     [routerLink]="[]" [queryParams]="viewParams('1x2')" queryParamsHandling="merge">
+    <span class="view-name" data-text="Resultado (1X2)">Resultado (1X2)</span>
+    <span class="view-sub">Pronóstico previo contra el mercado</span>
+  </a>
+  <a class="view-link" [class.is-active]="view() === 'mercados'" [attr.aria-current]="view() === 'mercados' ? 'page' : null"
+     [routerLink]="[]" [queryParams]="viewParams('mercados')" queryParamsHandling="merge">
+    <span class="view-name" data-text="Mercados">Mercados</span>
+    <span class="view-sub">Goles, córners, tiros a puerta y más</span>
+  </a>
+</nav>
+
+@if (view() === 'mercados') {
+  <app-journal-markets-view />
+} @else {
 <div class="filters">
   <app-league-tabs
     class="league"
@@ -16,7 +43,7 @@
     controls="journal-panel"
     (leagueChange)="onLeague($event)"
   />
-  <div class="season-field">
+  <div class="field season-field">
     <label for="journal-season">Temporada</label>
     <span class="select-wrap">
       <select
@@ -89,3 +116,4 @@
     }
   }
 </div>
+}

@@ -1,0 +1,108 @@
+@let data = page();
+@let finished = group() === 'finished';
+<section class="list-section" [attr.aria-labelledby]="titleId()" [attr.aria-busy]="loading()">
+  <header class="list-head">
+    <h2 [id]="titleId()">
+      {{ title() }}
+      @if (data) {
+        <span class="count mono">{{ data.total }}<span class="visually-hidden">{{ data.total === 1 ? ' partido' : ' partidos' }}</span></span>
+      }
+    </h2>
+    @if (stale()) {
+      <p class="meta" role="status"><span class="spinner" aria-hidden="true"></span>{{ ' Cargando…' }}</p>
+    } @else if (data?.total) {
+      <p class="meta">{{ finished ? 'Del más reciente al más antiguo' : 'Del que empieza más pronto al más lejano' }}</p>
+    }
+  </header>
+
+  @if (error(); as message) {
+    <div class="surface state" role="alert">
+      <svg class="state-icon state-icon--error" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3 2.5 20h19L12 3Z" /><path d="M12 10v4M12 17v.01" />
+      </svg>
+      <p class="state-title">No se pudo cargar {{ title() }}</p>
+      <p class="state-text">{{ message }}</p>
+      <button type="button" class="btn btn--ghost" (click)="retry.emit()">Reintentar</button>
+    </div>
+  } @else if (!data) {
+    <p class="visually-hidden" role="status">Cargando {{ title() }}…</p>
+    <div class="sk" aria-hidden="true">
+      @for (i of skeleton; track i) { <span class="sk-row"></span> }
+    </div>
+  } @else if (!data.total) {
+    <div class="surface state stale-target" [class.is-stale]="stale()">
+      <svg class="state-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        @if (finished) {
+          <path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6" />
+        } @else {
+          <rect x="3.5" y="5" width="17" height="15" rx="2" /><path d="M3.5 10h17M8 3v4M16 3v4" />
+        }
+      </svg>
+      <p class="state-title">{{ finished ? 'Todavía no hay partidos terminados con mercados' : 'No hay partidos próximos con mercados' }}</p>
+      <p class="state-text">
+        {{ finished
+          ? 'Aparecerán aquí con su resultado y si se cumplió cada mercado cuando terminen los partidos.'
+          : 'Los mercados se guardan antes de cada partido.' }}
+      </p>
+    </div>
+  } @else {
+    <div class="stale-target content" [class.is-stale]="stale()" [inert]="stale()">
+      <ul class="items" role="list">
+        @for (v of items(); track v.id) {
+          @let e = v.item;
+          @let open = expanded().has(v.id);
+          <li class="surface item">
+            <div class="item-head">
+              <p class="item-top">
+                @if (v.score) {
+                  <span class="match-score mono" aria-hidden="true">{{ v.score }}</span>
+                  <span class="visually-hidden">Marcador: {{ v.scoreSr }}.</span>
+                }
+                <time class="mono when" [attr.datetime]="e.kickoffAt">{{ e.kickoffAt | mxCompactDateTime }}</time>
+                <app-match-status [status]="e.status" />
+              </p>
+              <p class="teams">{{ e.home.name }}<span class="vs">{{ ' vs ' }}</span>{{ e.away.name }}</p>
+              <p class="sub">{{ v.competition }}</p>
+            </div>
+            <div class="item-counts">
+              <p class="counts mono">{{ v.counts }}</p>
+              @if (v.hits) { <p class="hits">{{ v.hits }}</p> }
+            </div>
+            <div class="actions">
+              <button
+                type="button"
+                class="btn btn--ghost expand"
+                [attr.aria-expanded]="open"
+                [attr.aria-controls]="'jm-' + group() + '-' + v.id"
+                (click)="toggle(v.id)"
+              >
+                <svg class="chev" [class.is-open]="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                {{ open ? 'Ocultar mercados' : 'Ver mercados' }}
+              </button>
+              <a class="detail-link" [routerLink]="['/partido', e.fixtureId]" [queryParams]="v.link">Análisis del partido</a>
+            </div>
+            <div class="markets" [id]="'jm-' + group() + '-' + v.id" [hidden]="!open">
+              @if (open) {
+                <app-market-list [markets]="e.markets" [homeName]="e.home.name" [awayName]="e.away.name" [showOutcome]="true" />
+              }
+            </div>
+          </li>
+        }
+      </ul>
+
+      @if (data.totalPages > 1) {
+        <nav class="pager" [attr.aria-label]="'Páginas de ' + title()">
+          <button type="button" class="btn btn--ghost" [disabled]="data.page <= 1" (click)="pageChange.emit(data.page - 1)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg>
+            Anteriores
+          </button>
+          <p class="pager-status" aria-live="polite">Página <span class="mono">{{ data.page }}</span> de <span class="mono">{{ data.totalPages }}</span></p>
+          <button type="button" class="btn btn--ghost" [disabled]="data.page >= data.totalPages" (click)="pageChange.emit(data.page + 1)">
+            Siguientes
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+          </button>
+        </nav>
+      }
+    </div>
+  }
+</section>

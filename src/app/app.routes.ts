@@ -16,6 +16,11 @@ export const routes: Routes = [
     loadComponent: () => import('./features/partido/partido.page').then((m) => m.PartidoPage),
   },
   {
+    path: 'pronosticos',
+    title: 'Pronósticos del día · analisis-dep',
+    loadComponent: () => import('./features/pronosticos/pronosticos.page').then((m) => m.PronosticosPage),
+  },
+  {
     path: 'bitacora',
     title: 'Bitácora de pronósticos · analisis-dep',
     loadComponent: () => import('./features/bitacora/bitacora.page').then((m) => m.BitacoraPage),
