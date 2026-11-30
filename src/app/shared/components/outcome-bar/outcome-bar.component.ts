@@ -25,14 +25,14 @@ const ORDER: OutcomeKey[] = ['home', 'draw', 'away'];
   template: `
     @if (names()) {
       <div class="names" aria-hidden="true">
-        <span class="name name--home" [attr.title]="homeName()">{{ homeName() }}</span>
-        <span class="name name--draw">Empate</span>
-        <span class="name name--away" [attr.title]="awayName()">{{ awayName() }}</span>
+        <span class="name name--home" [class.is-fav]="favorite() === 'home'" [attr.title]="homeName()">{{ homeName() }}</span>
+        <span class="name name--draw" [class.is-fav]="favorite() === 'draw'">Empate</span>
+        <span class="name name--away" [class.is-fav]="favorite() === 'away'" [attr.title]="awayName()">{{ awayName() }}</span>
       </div>
     }
     <div class="bar" aria-hidden="true">
       @for (s of segments(); track s.key) {
-        <span class="seg mono" [class]="'seg mono seg--' + s.key" [class.is-result]="s.result" [style.flex-grow]="s.grow">{{ s.pct }}&nbsp;%</span>
+        <span class="seg mono" [class]="'seg mono seg--' + s.key" [class.is-result]="s.result" [class.is-fav]="s.favorite" [style.flex-grow]="s.grow">{{ s.pct }}&nbsp;%</span>
       }
     </div>
     <span class="fallback mono" aria-hidden="true">
@@ -53,6 +53,9 @@ const ORDER: OutcomeKey[] = ['home', 'draw', 'away'];
     .name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .name--draw { color: var(--color-text-muted); font-weight: 500; }
     .name--away { text-align: right; }
+    /* Opción más probable (si se indica): nombre en negritas y con el color del texto. */
+    .name.is-fav { font-weight: 800; color: var(--color-text); }
+    .seg.is-fav { font-weight: 800; }
 
     .bar {
       display: flex; gap: 2px;
@@ -114,6 +117,8 @@ export class OutcomeBarComponent {
   readonly tone = input<'model' | 'market'>('model');
   /** Resultado del partido (al minuto 90), o null si no ha terminado. */
   readonly result = input<OutcomeKey | null>(null);
+  /** Opción más probable para resaltar (negritas en su segmento y su nombre); null = ninguna. */
+  readonly favorite = input<OutcomeKey | null>(null);
   /** Para lectores de pantalla: "Modelo", "Mercado"… */
   readonly label = input('Probabilidad');
 
@@ -124,6 +129,7 @@ export class OutcomeBarComponent {
       grow: Math.max(0, p[key]),
       pct: Math.round(p[key] * 100),
       result: key === this.result(),
+      favorite: key === this.favorite(),
     }));
   });
 

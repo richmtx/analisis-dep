@@ -27,6 +27,8 @@ interface Row {
   /** Barra apilada de tres segmentos para resultados (local, empate, visitante). */
   triple: OutcomeTriple | null;
   result: OutcomeKey | null;
+  /** Resultado más probable (para resaltarlo en la barra). */
+  favoriteOutcome: OutcomeKey | null;
   sides: SideChip[];
   favorite: SideChip;
   history: HistoryView | null;
@@ -72,10 +74,20 @@ const UNIT_LABEL: Record<string, string> = {
         </h4>
         <ul class="rows" role="list">
           @for (r of g.rows; track r.key) {
-            <li class="row">
+            <li class="row" [class.row--result]="!!r.triple">
               <div class="sides">
                 @if (r.triple) {
-                  <app-outcome-bar size="sm" [probs]="r.triple" [homeName]="homeName()" [awayName]="awayName()" [result]="r.result" label="Modelo" />
+                  <!-- Mismas etiquetas que la barra del 1X2: local, Empate y visitante. -->
+                  <app-outcome-bar
+                    size="sm"
+                    [probs]="r.triple"
+                    [homeName]="homeName()"
+                    [awayName]="awayName()"
+                    [names]="true"
+                    [favorite]="r.favoriteOutcome"
+                    [result]="r.result"
+                    [label]="g.name"
+                  />
                 } @else {
                   @for (s of r.sides; track s.key) {
                     <span class="chip" [class.is-fav]="s.favorite">
@@ -86,6 +98,13 @@ const UNIT_LABEL: Record<string, string> = {
                   }
                 }
               </div>
+              @if (r.triple) {
+                <!-- Lado más probable con el mismo estilo que en los demás mercados. -->
+                <span class="chip is-fav">
+                  <span class="chip-name">{{ 'Más probable: ' + r.favorite.name }}</span>
+                  <span class="mono">{{ r.favorite.pct }}</span>
+                </span>
+              }
               @if (r.history; as h) {
                 <p class="history" [class.is-low]="h.lowSample" [attr.title]="h.long">
                   <span class="k">Acierto histórico</span>
@@ -121,7 +140,17 @@ const UNIT_LABEL: Record<string, string> = {
     }
     .row:last-child { border-bottom: 0; }
     .sides { display: flex; flex-wrap: wrap; gap: var(--space-1); min-width: 0; }
-    .sides app-outcome-bar { flex: 1 1 100%; max-width: 420px; }
+    /*
+     * Resultado (1X2, descanso): la barra va sola en su renglón y debajo el lado más probable,
+     * el acierto y el estado. --mk-result-indent (lo pone la página) la alinea con la barra
+     * principal del 1X2 para que midan lo mismo; sin él, ocupa todo el ancho.
+     */
+    .row--result {
+      display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-3);
+      padding-left: var(--mk-result-indent, 0);
+    }
+    .row--result .sides { flex: 1 1 100%; }
+    .sides app-outcome-bar { flex: 1 1 100%; min-width: 0; }
     .chip {
       display: inline-flex; align-items: baseline; gap: 6px;
       padding: 2px var(--space-2); border: 1px solid var(--color-border); border-radius: var(--radius-xs);
@@ -188,10 +217,12 @@ function toRow(m: MarketItem, home: string, away: string, showOutcome: boolean):
   const a = p('away');
   const isResult = (m.market === 'match_result' || m.market === 'first_half_result') && h != null && d != null && a != null;
   const actual = m.actual;
+  const fav = m.favoriteSide;
   return {
     key: `${m.market}|${m.line}`,
     triple: isResult ? { home: h!, draw: d!, away: a! } : null,
     result: isResult && (actual === 'home' || actual === 'draw' || actual === 'away') ? actual : null,
+    favoriteOutcome: isResult && (fav === 'home' || fav === 'draw' || fav === 'away') ? fav : null,
     sides,
     favorite: sides.find((s) => s.favorite) ?? sides[0],
     history: historyView(m.history),

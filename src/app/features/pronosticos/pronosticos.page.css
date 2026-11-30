@@ -104,6 +104,9 @@ h1 { font-size: var(--text-xl); font-weight: 700; letter-spacing: -0.02em; line-
 
 @media (min-width: 900px) {
   .fixture { grid-template-columns: minmax(180px, 0.8fr) minmax(0, 1.6fr); }
+  /* Barras de resultado de los mercados: mismo inicio y ancho que la barra del 1X2
+     (columna derecha = 2/3 del ancho sin el espacio entre columnas). */
+  .fx-markets { --mk-result-indent: calc((100% - var(--space-5)) / 3 + var(--space-5)); }
 }
 @media (max-width: 639.98px) {
   .block { padding: var(--space-4); }
