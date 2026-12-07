@@ -309,7 +309,8 @@
           </dl>
           @if (lv.total.withoutMarket) {
             <p class="note">
-              Los {{ lv.total.withoutMarket }} sin momio no entran en la comparación. Contándolos, el modelo lleva
+              {{ lv.total.withoutMarket === 1 ? 'El partido sin momio no entra' : 'Los ' + lv.total.withoutMarket + ' partidos sin momio no entran' }}
+              en la comparación. Contándolos, el modelo lleva
               {{ p(lv.total.modelAllMatches.accuracy) }} de acierto y log loss {{ f3(lv.total.modelAllMatches.logLoss) }} en
               {{ matches(lv.total.modelAllMatches.matches) }}.
             </p>

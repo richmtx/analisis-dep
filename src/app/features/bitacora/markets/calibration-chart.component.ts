@@ -89,7 +89,8 @@ const polyline = (pts: readonly { cx: number; cy: number }[]) =>
         }
       </figcaption>
     </figure>
-    <table class="visually-hidden">
+    <div class="visually-hidden">
+    <table>
       <caption>Calibración por rango de probabilidad</caption>
       <thead>
         <tr>
@@ -115,6 +116,7 @@ const polyline = (pts: readonly { cx: number; cy: number }[]) =>
         }
       </tbody>
     </table>
+    </div>
   `,
   styles: `
     :host { display: block; min-width: 0; }

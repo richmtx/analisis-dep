@@ -65,7 +65,8 @@ const ROW = 46;
         <span>Si la barra cruza la línea del 0, no hay partidos suficientes para separarlos.</span>
       </figcaption>
     </figure>
-    <table class="visually-hidden">
+    <div class="visually-hidden">
+    <table>
       <caption>Diferencia de log loss modelo − mercado con intervalo de confianza del 95 %</caption>
       <thead><tr><th scope="col">Fila</th><th scope="col">Diferencia</th><th scope="col">Desde</th><th scope="col">Hasta</th><th scope="col">Lectura</th></tr></thead>
       <tbody>
@@ -77,11 +78,12 @@ const ROW = 46;
         }
       </tbody>
     </table>
+    </div>
   `,
   styles: `
     :host { display: block; min-width: 0; }
     figure { margin: 0; display: grid; gap: var(--space-2); }
-    svg { display: block; width: 100%; max-width: 640px; height: auto; }
+    svg { display: block; width: 100%; max-width: 520px; height: auto; }
     .side--model { fill: color-mix(in srgb, var(--seg-home) 7%, transparent); }
     .side--market { fill: color-mix(in srgb, var(--mkt-home) 7%, transparent); }
     .side-label { fill: var(--color-text-muted); font-size: 11px; font-weight: 600; }

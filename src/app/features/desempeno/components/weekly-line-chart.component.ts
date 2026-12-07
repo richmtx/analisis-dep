@@ -57,7 +57,8 @@ const H = BASE + 30;
         }
       </figcaption>
     </figure>
-    <table class="visually-hidden">
+    <div class="visually-hidden">
+    <table>
       <caption>Log loss acumulado por semana (lunes a domingo, hora de México)</caption>
       <thead><tr><th scope="col">Semana</th><th scope="col">Partidos con momio (acumulado)</th><th scope="col">Modelo</th><th scope="col">Mercado</th></tr></thead>
       <tbody>
@@ -66,11 +67,12 @@ const H = BASE + 30;
         }
       </tbody>
     </table>
+    </div>
   `,
   styles: `
     :host { display: block; min-width: 0; }
     figure { margin: 0; display: grid; gap: var(--space-2); }
-    svg { display: block; width: 100%; max-width: 640px; height: auto; overflow: visible; }
+    svg { display: block; width: 100%; max-width: 560px; height: auto; overflow: visible; }
     .grid { stroke: var(--color-border); stroke-width: 1; }
     .tick { fill: var(--color-text-muted); font-size: 10px; font-family: var(--font-mono); }
     .line { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }

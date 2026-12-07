@@ -1,4 +1,15 @@
-import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
+import {
+  afterNextRender,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  ElementRef,
+  inject,
+  Injector,
+  input,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { HistDiff, HistNewMarket, JournalMarketsSummary } from '../../../core/models';
 import { CalibrationChartComponent } from '../../bitacora/markets/calibration-chart.component';
@@ -59,7 +70,7 @@ interface Col {
     </table>
 
     @if (selected(); as s) {
-      <section class="detail" aria-live="polite" [attr.aria-label]="'Detalle: ' + s.title">
+      <section #detail class="detail" aria-live="polite" [attr.aria-label]="'Detalle: ' + s.title">
         <div class="detail-head">
           <h3 class="detail-title">{{ s.title }}</h3>
           <span class="status" [class.is-ok]="s.cell.aprobado">{{ s.cell.aprobado ? 'Aprobado' : 'No aprobado' }}</span>
@@ -168,6 +179,7 @@ interface Col {
     .cell--none { cursor: default; border-style: dotted; }
 
     .detail {
+      scroll-margin-top: var(--space-4);
       display: grid; gap: var(--space-3); padding: var(--space-4);
       border: 1px solid var(--color-border-strong); border-radius: var(--radius-md); background: var(--color-surface-raised);
     }
@@ -229,6 +241,8 @@ export class NewMarketsComponent {
   readonly summaryError = input(false);
 
   private readonly chosen = signal<string | null>(null);
+  private readonly injector = inject(Injector);
+  private readonly detail = viewChild<ElementRef<HTMLElement>>('detail');
 
   protected readonly f3 = fmt3;
   protected readonly p = pct;
@@ -242,6 +256,19 @@ export class NewMarketsComponent {
 
   protected choose(marketId: string, leagueId: number): void {
     this.chosen.set(`${marketId}|${leagueId}`);
+    // Lleva el detalle a la vista (en celular queda debajo de toda la cuadrícula).
+    afterNextRender(
+      () => {
+        const el = this.detail()?.nativeElement;
+        if (!el) return;
+        // Solo si el inicio del detalle no se alcanza a ver (en escritorio suele estar justo debajo).
+        const top = el.getBoundingClientRect().top;
+        if (top >= 0 && top < window.innerHeight * 0.6) return;
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      },
+      { injector: this.injector },
+    );
   }
 
   /** Celda elegida; si no hay (o ya no existe con el filtro), la primera aprobada. */

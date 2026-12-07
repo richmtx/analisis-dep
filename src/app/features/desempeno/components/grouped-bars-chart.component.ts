@@ -31,11 +31,11 @@ const H = BASE + 46;
           <g [class.is-thin]="g.thin">
             @if (g.model != null) {
               <rect class="bar bar--model" [attr.x]="g.xModel" [attr.y]="sy(g.model)" [attr.width]="bw()" [attr.height]="base - sy(g.model)" rx="2" />
-              <text class="val val--model" [attr.x]="g.xModel + bw() / 2" [attr.y]="sy(g.model) - 4" text-anchor="middle">{{ p(g.model) }}</text>
+              <text class="val val--model" [attr.x]="g.xModel + bw() / 2" [attr.y]="sy(g.model) - 4" text-anchor="middle">{{ n(g.model) }}</text>
             }
             @if (g.market != null) {
               <rect class="bar bar--market" [attr.x]="g.xMarket" [attr.y]="sy(g.market)" [attr.width]="bw()" [attr.height]="base - sy(g.market)" rx="2" />
-              <text class="val" [attr.x]="g.xMarket + bw() / 2" [attr.y]="sy(g.market) - 4" text-anchor="middle">{{ p(g.market) }}</text>
+              <text class="val" [attr.x]="g.xMarket + bw() / 2" [attr.y]="sy(g.market) - 4" text-anchor="middle">{{ n(g.market) }}</text>
             }
             @if (g.model == null && g.market == null) {
               <text class="empty" [attr.x]="g.cx" [attr.y]="base - 8" text-anchor="middle">Sin partidos</text>
@@ -49,10 +49,11 @@ const H = BASE + 46;
       <figcaption>
         <span class="key"><span class="sw sw--model" aria-hidden="true"></span>Modelo</span>
         <span class="key"><span class="sw sw--market" aria-hidden="true"></span>Mercado</span>
-        <span class="key">Grupos: puntos de desacuerdo · n = partidos</span>
+        <span class="key">Acierto en %. Grupos: puntos de desacuerdo · n = partidos</span>
       </figcaption>
     </figure>
-    <table class="visually-hidden">
+    <div class="visually-hidden">
+    <table>
       <caption>Acierto del modelo y del mercado por grupo de desacuerdo</caption>
       <thead><tr><th scope="col">Desacuerdo (puntos)</th><th scope="col">Partidos</th><th scope="col">Acierto modelo</th><th scope="col">Acierto mercado</th></tr></thead>
       <tbody>
@@ -61,6 +62,7 @@ const H = BASE + 46;
         }
       </tbody>
     </table>
+    </div>
   `,
   styles: `
     :host { display: block; min-width: 0; }
@@ -98,6 +100,8 @@ export class GroupedBarsChartComponent {
   protected readonly base = BASE;
   protected readonly ticks = [0, 0.25, 0.5, 0.75];
   protected readonly p = pct;
+  /** Valor sobre la barra: solo el número (el eje dice %), para que quepan juntas en celular. */
+  protected readonly n = (v: number) => String(Math.round(v * 100));
 
   /** Eje hasta 80 % (los aciertos de 1X2 rara vez pasan de ahí) o más si hace falta. */
   private readonly max = computed(() => {
