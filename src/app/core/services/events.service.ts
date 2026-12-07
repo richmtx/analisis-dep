@@ -11,6 +11,7 @@ import {
   JournalMarketsSummary,
   JournalPage,
   League,
+  PerformanceResponse,
   PicksResponse,
   SeasonView,
 } from '../models';
@@ -102,5 +103,12 @@ export class EventsService {
     if (query.season != null) params = params.set('season', query.season);
     if (query.market) params = params.set('market', query.market);
     return this.http.get<JournalMarketsSummary>(`${this.baseUrl}/journal/markets/summary`, { params });
+  }
+
+  /** Desempeño del modelo: evaluación histórica y bitácora real; league opcional. */
+  getPerformance(league: number | null): Observable<PerformanceResponse> {
+    let params = new HttpParams();
+    if (league != null) params = params.set('league', league);
+    return this.http.get<PerformanceResponse>(`${this.baseUrl}/performance`, { params });
   }
 }

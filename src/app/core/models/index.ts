@@ -9,3 +9,4 @@ export * from './journal.model';
 export * from './match-history.model';
 export * from './full-analysis.model';
 export * from './markets.model';
+export * from './performance.model';

@@ -1,0 +1,476 @@
+<header class="intro">
+  <h1>Desempeño del modelo</h1>
+  <p class="lead">
+    Qué tan confiable es el modelo, explicado sin estadística: cómo le fue de 2023 a 2025 contra el mercado de apuestas
+    y cómo va en los partidos reales de la bitácora.
+  </p>
+</header>
+
+<app-estimate-notice class="notice">
+  El mercado de apuestas predice mejor que el modelo. Cuando el modelo se aleja mucho del mercado, tómalo como señal de
+  cautela, no como una oportunidad.
+</app-estimate-notice>
+
+<app-league-tabs
+  class="league"
+  [leagues]="leagues()"
+  [activeId]="league()"
+  allLabel="Todas"
+  [loading]="!leagues()"
+  controls="perf-panel"
+  (leagueChange)="setLeague($event)"
+/>
+
+<div id="perf-panel" class="panel" role="tabpanel" aria-label="Desempeño del modelo" [attr.aria-busy]="loading()">
+  @if (error(); as message) {
+    <div class="surface state" role="alert">
+      <svg class="state-icon state-icon--error" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3 2.5 20h19L12 3Z" /><path d="M12 10v4M12 17v.01" />
+      </svg>
+      <p class="state-title">No se pudo cargar el desempeño del modelo</p>
+      <p class="state-text">{{ message }}</p>
+      <button type="button" class="btn btn--ghost" (click)="retry()">Reintentar</button>
+    </div>
+  } @else if (!data()) {
+    <!-- Esqueleto con las mismas medidas que el contenido. -->
+    <p class="visually-hidden" role="status">Cargando desempeño del modelo…</p>
+    <div class="sk" aria-hidden="true">
+      <section class="sk-block">
+        <span class="sk-line sk-title"></span>
+        <div class="cards">
+          @for (i of [1, 2, 3, 4]; track i) { <div class="sk-card"></div> }
+        </div>
+      </section>
+      <div class="sk-section sk-section--seasons"></div>
+      <div class="sk-section sk-section--dis"></div>
+      <div class="sk-section sk-section--live"></div>
+      <div class="sk-section sk-section--cal"></div>
+      <div class="sk-section sk-section--markets"></div>
+    </div>
+  } @else {
+    @let d = data()!;
+    @let st = status()!;
+    @let lv = live()!;
+    <div class="content stale-target" [class.is-stale]="stale()" [inert]="stale()">
+      @if (stale()) {
+        <p class="visually-hidden" role="status">Cargando desempeño del modelo…</p>
+      }
+
+      <!-- Estado del histórico. -->
+      @if (!hist()) {
+        <p class="explain" role="status">
+          <strong>La evaluación histórica no está disponible.</strong>
+          {{ ' ' + (st.reason ?? 'El servicio de modelos no respondió.') }}
+          La bitácora real sí está al día.
+        </p>
+      } @else if (st.stale) {
+        <p class="explain" role="status">
+          <strong>Los datos históricos pueden no estar actualizados.</strong>
+          La última actualización falló{{ st.reason ? ' (' + st.reason + ')' : '' }}; se muestra la copia del
+          {{ st.fetchedAt | mxDateTime }}.
+        </p>
+      }
+
+      <!-- 1. En resumen -->
+      <section class="block" aria-labelledby="sum-title">
+        <h2 id="sum-title" class="section-title">En resumen · {{ leagueName() }}</h2>
+        <ul class="cards" role="list">
+          @for (c of cards(); track c.id) {
+            <li class="card" [class.is-low]="c.low">
+              <p class="kicker">
+                {{ c.kicker }}
+                @if (c.low) { <span class="low-tag">Pocos datos</span> }
+              </p>
+              <p class="card-title">{{ c.title }}</p>
+              @if (c.figures.length) {
+                <div class="figs">
+                  @for (f of c.figures; track f.label) {
+                    <span class="fig">
+                      <span [class]="'fig-value mono fig--' + f.kind">{{ f.value }}</span>
+                      <span class="fig-label">{{ f.label }}</span>
+                    </span>
+                  }
+                </div>
+              }
+              <p class="card-detail">{{ c.detail }}</p>
+            </li>
+          }
+        </ul>
+      </section>
+
+      <!-- 2. Evaluación histórica por temporada -->
+      <section class="block" aria-labelledby="seasons-title">
+        <div class="block-head">
+          <h2 id="seasons-title" class="section-title">Evaluación histórica por temporada</h2>
+          <p class="aside">
+            Cada partido se predijo solo con partidos anteriores, como en el servicio real, y se comparó contra los momios de
+            cierre de Pinnacle sin margen. Log loss y Brier: más bajo es mejor.
+          </p>
+        </div>
+        @if (seasons().length) {
+          <table class="rtable seasons">
+            <caption class="visually-hidden">Modelo contra mercado por temporada</caption>
+            <thead>
+              <tr>
+                <th scope="col">Temporada</th>
+                <th scope="col" class="num">Partidos</th>
+                <th scope="col">Acierto</th>
+                <th scope="col">Log loss</th>
+                <th scope="col">Brier</th>
+                <th scope="col">Diferencia de log loss (IC 95 %)</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (s of seasons(); track s.season) {
+                <tr [class.is-selection]="s.isSelection">
+                  <th scope="row">
+                    <span class="season mono">{{ s.season }}</span>
+                    <span class="role" [class.role--final]="s.isFinal">{{ s.tag }}</span>
+                    @if (s.note) { <span class="row-note">{{ s.note }}</span> }
+                  </th>
+                  <td class="num" data-label="Partidos">
+                    <span class="mono">{{ s.withMarket.toLocaleString('es-MX') }}</span>
+                    @if (s.partial) { <span class="of"> de {{ s.matches.toLocaleString('es-MX') }}</span> }
+                  </td>
+                  <td data-label="Acierto">
+                    <span class="vs"><span class="tag tag--model">Modelo</span><span class="mono">{{ s.model.accuracy }}</span></span>
+                    <span class="vs"><span class="tag">Mercado</span><span class="mono">{{ s.market.accuracy }}</span></span>
+                  </td>
+                  <td data-label="Log loss">
+                    <span class="vs"><span class="tag tag--model">Modelo</span><span class="mono">{{ s.model.logLoss }}</span></span>
+                    <span class="vs"><span class="tag">Mercado</span><span class="mono">{{ s.market.logLoss }}</span></span>
+                  </td>
+                  <td data-label="Brier">
+                    <span class="vs"><span class="tag tag--model">Modelo</span><span class="mono">{{ s.model.brier }}</span></span>
+                    <span class="vs"><span class="tag">Mercado</span><span class="mono">{{ s.market.brier }}</span></span>
+                  </td>
+                  <td data-label="Diferencia">
+                    <span class="verdict" [class]="'verdict verdict--' + s.verdict">{{ s.verdictText }}</span>
+                    <span class="mono small">{{ s.diffText }}</span>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+
+          <div class="sub-block">
+            <h3 class="sub-title">¿Quién gana cada temporada?</h3>
+            <app-ci-diff-chart [rows]="ciRows()" [label]="leagueName()" />
+          </div>
+          @if (seasonsNote()) { <p class="note">{{ seasonsNote() }}</p> }
+        } @else {
+          <p class="empty">
+            {{ hist() ? 'No hay temporadas evaluadas para esta liga.' : 'La evaluación histórica no está disponible en este momento.' }}
+          </p>
+        }
+      </section>
+
+      <!-- 3. Desempeño según el desacuerdo con el mercado -->
+      <section class="block" aria-labelledby="dis-title">
+        <div class="block-head">
+          <h2 id="dis-title" class="section-title">Desempeño según el desacuerdo con el mercado</h2>
+          <p class="aside">
+            Desacuerdo: la mayor diferencia, en puntos, entre la probabilidad del modelo y la del mercado en local, empate o
+            visitante. Ejemplo: modelo 55 % y mercado 48 % para el local son 7 puntos.
+          </p>
+        </div>
+
+        @if (histBarsV().length) {
+          <div class="sub-head">
+            <h3 class="sub-title">Histórico · {{ periodLabel() }} · {{ matches(histDisMatches()) }}</h3>
+            <div class="seg" role="group" aria-label="Periodo del histórico">
+              @for (pr of periods; track pr.key) {
+                <button type="button" class="seg-btn" [class.is-active]="period() === pr.key" [attr.aria-pressed]="period() === pr.key" (click)="setPeriod(pr.key)">
+                  {{ pr.label }}
+                </button>
+              }
+            </div>
+          </div>
+          <div class="dis-grid">
+            <app-grouped-bars-chart [bars]="histBarsV()" [label]="'histórico ' + periodLabel()" />
+            @if (histFav(); as f) {
+              <div class="fav">
+                <h4 class="fav-title">Cuando eligen un favorito distinto</h4>
+                <p class="fav-lead">{{ matches(f.matches) }} en los que el resultado más probable del modelo no fue el del mercado.</p>
+                <div class="fav-bar" aria-hidden="true">
+                  @if (f.matches) {
+                    <span class="fav-seg fav-seg--market" [style.flex-grow]="f.marketRight"></span>
+                    <span class="fav-seg fav-seg--model" [style.flex-grow]="f.modelRight"></span>
+                    <span class="fav-seg fav-seg--none" [style.flex-grow]="f.neither"></span>
+                  }
+                </div>
+                <dl class="fav-list">
+                  <div><dt><span class="sw sw--market" aria-hidden="true"></span>Tuvo razón el mercado</dt><dd class="mono">{{ f.marketRight }}</dd></div>
+                  <div><dt><span class="sw sw--model" aria-hidden="true"></span>Tuvo razón el modelo</dt><dd class="mono">{{ f.modelRight }}</dd></div>
+                  <div><dt><span class="sw sw--none" aria-hidden="true"></span>Ninguno (fue el tercer resultado)</dt><dd class="mono">{{ f.neither }}</dd></div>
+                </dl>
+              </div>
+            }
+          </div>
+          <p class="conclusion"><strong>Conclusión:</strong> {{ histConclusion() }}</p>
+          @if (histDisMean() != null) {
+            <p class="note">En promedio, modelo y mercado difieren {{ histDisMean()!.toFixed(1) }} puntos por partido.</p>
+          }
+        } @else {
+          <p class="empty">
+            {{ hist() ? 'No hay datos de desacuerdo para esta liga.' : 'El desacuerdo histórico no está disponible en este momento.' }}
+          </p>
+        }
+
+        @if (lv.disagreement.matches > 0) {
+          <div class="sub-block live-dis">
+            <h3 class="sub-title">
+              Bitácora real · {{ matches(lv.disagreement.matches) }}
+              @if (lv.lowSample) { <span class="low-tag">Pocos datos</span> }
+            </h3>
+            @if (lv.warning) { <p class="low-note">{{ lv.warning }}</p> }
+            <div class="dis-grid">
+              <app-grouped-bars-chart [bars]="liveBarsV()" [minMatches]="10" label="bitácora real" />
+              @if (liveFav(); as f) {
+                <div class="fav">
+                  <h4 class="fav-title">Cuando eligen un favorito distinto</h4>
+                  @if (f.matches) {
+                    <p class="fav-lead">{{ matches(f.matches) }} en la bitácora real.</p>
+                    <div class="fav-bar" aria-hidden="true">
+                      <span class="fav-seg fav-seg--market" [style.flex-grow]="f.marketRight"></span>
+                      <span class="fav-seg fav-seg--model" [style.flex-grow]="f.modelRight"></span>
+                      <span class="fav-seg fav-seg--none" [style.flex-grow]="f.neither"></span>
+                    </div>
+                    <dl class="fav-list">
+                      <div><dt><span class="sw sw--market" aria-hidden="true"></span>Tuvo razón el mercado</dt><dd class="mono">{{ f.marketRight }}</dd></div>
+                      <div><dt><span class="sw sw--model" aria-hidden="true"></span>Tuvo razón el modelo</dt><dd class="mono">{{ f.modelRight }}</dd></div>
+                      <div><dt><span class="sw sw--none" aria-hidden="true"></span>Ninguno (fue el tercer resultado)</dt><dd class="mono">{{ f.neither }}</dd></div>
+                    </dl>
+                  } @else {
+                    <p class="fav-lead">Todavía no hay partidos en los que eligieran un favorito distinto.</p>
+                  }
+                </div>
+              }
+            </div>
+            <p class="conclusion"><strong>Conclusión:</strong> {{ liveConclusion() }}</p>
+            <p class="note">Los grupos con menos de 10 partidos se ven atenuados: con tan pocos, el resultado puede ser azar.</p>
+          </div>
+        }
+      </section>
+
+      <!-- 4. Bitácora real -->
+      <section class="block" aria-labelledby="live-title">
+        <div class="block-head">
+          <h2 id="live-title" class="section-title">
+            Bitácora real
+            @if (lv.lowSample) { <span class="low-tag">Pocos datos</span> }
+          </h2>
+          <p class="aside">
+            Partidos terminados de la bitácora de pronósticos@if (lv.since) {, desde el {{ lv.since | mxDateTime }}}.
+            Modelo y mercado se comparan en los mismos partidos: los que tenían momio antes del inicio.
+          </p>
+        </div>
+
+        @if (lv.warning) { <p class="low-note">{{ lv.warning }}</p> }
+
+        @if (lv.total.withMarket) {
+          <div class="tiles">
+            <div class="tile">
+              <p class="tile-label">Acierto del lado más probable</p>
+              <p class="tile-vals">
+                <span class="vs"><span class="tag tag--model">Modelo</span><span class="mono big">{{ p(lv.total.model.accuracy) }}</span></span>
+                <span class="vs"><span class="tag">Mercado</span><span class="mono big">{{ p(lv.total.market.accuracy) }}</span></span>
+              </p>
+              <p class="tile-note">{{ lv.total.model.favoriteHits }} y {{ lv.total.market.favoriteHits }} de {{ lv.total.withMarket }} partidos. Más alto es mejor.</p>
+            </div>
+            <div class="tile">
+              <p class="tile-label">Log loss</p>
+              <p class="tile-vals">
+                <span class="vs"><span class="tag tag--model">Modelo</span><span class="mono big">{{ f3(lv.total.model.logLoss) }}</span></span>
+                <span class="vs"><span class="tag">Mercado</span><span class="mono big">{{ f3(lv.total.market.logLoss) }}</span></span>
+              </p>
+              <p class="tile-note">Diferencia {{ s3(lv.total.difference.logLoss) }}. Más bajo es mejor.</p>
+            </div>
+            <div class="tile">
+              <p class="tile-label">Brier</p>
+              <p class="tile-vals">
+                <span class="vs"><span class="tag tag--model">Modelo</span><span class="mono big">{{ f3(lv.total.model.brier) }}</span></span>
+                <span class="vs"><span class="tag">Mercado</span><span class="mono big">{{ f3(lv.total.market.brier) }}</span></span>
+              </p>
+              <p class="tile-note">Diferencia {{ s3(lv.total.difference.brier) }}. Más bajo es mejor.</p>
+            </div>
+          </div>
+
+          <dl class="counts">
+            <div><dt>Partidos con momio (comparados)</dt><dd class="mono">{{ lv.total.withMarket }}</dd></div>
+            <div>
+              <dt>Partidos sin momio (aparte)</dt>
+              <dd class="mono">{{ lv.total.withoutMarket }}</dd>
+            </div>
+            <div><dt>Pendientes de jugar</dt><dd class="mono">{{ lv.pending }}</dd></div>
+            @if (lv.excluded) {
+              <div><dt>Excluidos (suspendidos o cancelados)</dt><dd class="mono">{{ lv.excluded }}</dd></div>
+            }
+          </dl>
+          @if (lv.total.withoutMarket) {
+            <p class="note">
+              Los {{ lv.total.withoutMarket }} sin momio no entran en la comparación. Contándolos, el modelo lleva
+              {{ p(lv.total.modelAllMatches.accuracy) }} de acierto y log loss {{ f3(lv.total.modelAllMatches.logLoss) }} en
+              {{ matches(lv.total.modelAllMatches.matches) }}.
+            </p>
+          }
+
+          <div class="sub-block">
+            <h3 class="sub-title">Semana a semana</h3>
+            @if (weeks().length) {
+              <app-weekly-line-chart [points]="weeks()" />
+              @if (weeks().length < 4) {
+                <p class="note">Con {{ weeks().length }} {{ weeks().length === 1 ? 'semana' : 'semanas' }} todavía no se ve una tendencia.</p>
+              }
+            } @else {
+              <p class="empty">Todavía no hay semanas con partidos calificados.</p>
+            }
+          </div>
+
+          @if (liveLeagues().length) {
+            <div class="sub-block">
+              <h3 class="sub-title">Por liga</h3>
+              <table class="rtable leagues">
+                <caption class="visually-hidden">Bitácora real por liga: modelo contra mercado</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Liga</th>
+                    <th scope="col" class="num">Con momio</th>
+                    <th scope="col">Acierto</th>
+                    <th scope="col">Log loss</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (l of liveLeagues(); track l.league.id) {
+                    <tr [class.is-low]="l.lowSample">
+                      <th scope="row">
+                        {{ l.league.name }}
+                        @if (l.lowSample) { <span class="low-tag">Pocos datos</span> }
+                      </th>
+                      <td class="num" data-label="Con momio"><span class="mono">{{ l.withMarket }}</span></td>
+                      <td data-label="Acierto">
+                        <span class="vs"><span class="tag tag--model">Modelo</span><span class="mono">{{ p(l.model.accuracy) }}</span></span>
+                        <span class="vs"><span class="tag">Mercado</span><span class="mono">{{ p(l.market.accuracy) }}</span></span>
+                      </td>
+                      <td data-label="Log loss">
+                        <span class="vs"><span class="tag tag--model">Modelo</span><span class="mono">{{ f3(l.model.logLoss) }}</span></span>
+                        <span class="vs"><span class="tag">Mercado</span><span class="mono">{{ f3(l.market.logLoss) }}</span></span>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          }
+        } @else {
+          <p class="empty">
+            Todavía no hay partidos terminados con momio en la bitácora{{ league() == null ? '' : ' de esta liga' }}.
+            @if (lv.total.withoutMarket) { {{ ' Hay ' + matches(lv.total.withoutMarket) + ' sin momio, que se cuentan aparte.' }} }
+          </p>
+        }
+
+        <div class="diffs">
+          <h3 class="sub-title">En qué se diferencia del histórico</h3>
+          <ul class="diff-list">
+            <li><strong>Otro momio.</strong> El histórico usa el momio de cierre de Pinnacle. La bitácora usa el último momio que se capturó antes del partido (Pinnacle si lo hay; si no, el promedio de las casas), que puede ser de minutos u horas antes.</li>
+            <li><strong>La primera predicción.</strong> La bitácora guarda la primera predicción del modelo antes del partido, que puede ser de días antes, mientras que el mercado es la última captura. Eso pone al modelo en ligera desventaja.</li>
+            <li><strong>Más partidos.</strong> Entran todos los partidos con pronóstico previo, también liguillas y desempates; el histórico deja fuera la promoción y los desempates europeos. Suspendidos y cancelados no cuentan.</li>
+            <li><strong>Sin intervalo de confianza.</strong> Con pocos partidos, una diferencia entre modelo y mercado puede ser puro azar.</li>
+          </ul>
+          @if (liveTech().length) {
+            <details class="defs">
+              <summary>Detalle técnico</summary>
+              <dl>
+                @for (t of liveTech(); track t.title) {
+                  <dt>{{ t.title }}</dt>
+                  <dd>{{ t.text }}</dd>
+                }
+              </dl>
+            </details>
+          }
+        </div>
+      </section>
+
+      <!-- 5. Calibración -->
+      <section class="block" aria-labelledby="cal-title">
+        <div class="block-head">
+          <h2 id="cal-title" class="section-title">Calibración</h2>
+          <p class="aside">Si los puntos siguen la diagonal, cuando el modelo dice 60 % pasa cerca del 60 % de las veces.</p>
+        </div>
+        <div class="seg" role="group" aria-label="Datos de la gráfica de calibración">
+          @for (o of calOptions(); track o.key) {
+            <button type="button" class="seg-btn" [class.is-active]="calActive() === o.key" [attr.aria-pressed]="calActive() === o.key" (click)="setCal(o.key)">
+              {{ o.label }}
+            </button>
+          }
+        </div>
+        @let cal = calView();
+        @if (cal.low) {
+          <p class="low-note">Pocos datos: con tan pocas probabilidades, cada punto puede moverse mucho por azar.</p>
+        }
+        <div class="cal-chart">
+          <app-calibration-chart
+            [bins]="cal.model"
+            [compare]="cal.market"
+            [lowSample]="cal.low"
+            seriesLabel="Modelo"
+            compareLabel="Mercado"
+            [label]="leagueName() + ', ' + cal.label"
+          />
+        </div>
+        <p class="note">{{ cal.note }}</p>
+      </section>
+
+      <!-- 6. Mercados nuevos -->
+      <section class="block" aria-labelledby="mk-title">
+        <div class="block-head">
+          <h2 id="mk-title" class="section-title">Mercados nuevos</h2>
+          @if (newMarkets(); as nm) {
+            <p class="aside">
+              Córners, tiros a puerta, tarjetas y primer tiempo, evaluados en {{ nm.temporada ?? 2025 }}.
+              {{ nm.aprobados ?? 0 }} de {{ nm.combinaciones ?? 0 }} combinaciones de mercado y liga están aprobadas.
+              Elige una celda para ver sus métricas.
+            </p>
+          }
+        </div>
+        @if (newMarkets()?.mercados?.length) {
+          <app-new-markets
+            [markets]="newMarkets()!.mercados!"
+            [cols]="marketCols()"
+            [season]="newMarkets()!.temporada ?? 2025"
+            [summary]="summary()"
+            [summaryError]="summaryError()"
+          />
+        } @else {
+          <p class="empty">
+            {{ hist() ? 'No hay mercados nuevos evaluados para esta liga.' : 'La evaluación de los mercados nuevos no está disponible en este momento.' }}
+          </p>
+        }
+        <a class="detail-link" routerLink="/bitacora" [queryParams]="{ vista: 'mercados', liga: league() }">
+          Ir a Bitácora › Mercados
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+        </a>
+      </section>
+
+      <!-- 7. Glosario -->
+      @if (glossary().length) {
+        <details class="block glossary">
+          <summary>
+            <span class="section-title">Glosario</span>
+            <span class="aside">Qué significa cada medida</span>
+          </summary>
+          <dl>
+            @for (g of glossary(); track g.key) {
+              <div class="term">
+                <dt>{{ g.title }}</dt>
+                <dd>{{ g.text }}</dd>
+              </div>
+            }
+          </dl>
+        </details>
+      }
+
+      <p class="note foot">Datos generados el {{ d.generatedAt | mxDateTime }}.</p>
+    </div>
+  }
+</div>

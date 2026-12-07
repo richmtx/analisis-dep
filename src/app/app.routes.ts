@@ -40,8 +40,7 @@ export const routes: Routes = [
   {
     path: 'desempeno',
     title: 'Desempeño del modelo · analisis-dep',
-    data: { section: 'Desempeño del modelo' },
-    loadComponent: comingSoon,
+    loadComponent: () => import('./features/desempeno/desempeno.page').then((m) => m.DesempenoPage),
   },
   { path: '**', redirectTo: 'cartelera' },
 ];
