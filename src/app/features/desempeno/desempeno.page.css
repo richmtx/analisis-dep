@@ -181,7 +181,18 @@ h1 { font-size: var(--text-xl); font-weight: 700; letter-spacing: -0.02em; line-
 .defs dd { color: var(--color-text-muted); max-width: 75ch; margin: 0; }
 
 /* ---------- 5. Calibración ---------- */
-.cal-chart { max-width: 560px; }
+/* La gráfica conserva su proporción (casi cuadrada); en escritorio el panel va al lado. */
+.cal-grid { display: grid; gap: var(--space-5); grid-template-columns: minmax(0, 1fr); align-items: start; }
+.cal-chart { min-width: 0; max-width: 560px; }
+.cal-side { display: grid; gap: var(--space-2); align-content: start; min-width: 0; }
+.read-list { display: grid; gap: var(--space-1); margin: 0 0 var(--space-2); padding-left: 1.2em; font-size: var(--text-sm); color: var(--color-text-muted); max-width: 60ch; }
+.read-list strong { color: var(--color-text); }
+.dev-list { display: grid; gap: var(--space-2); margin: 0 0 var(--space-2); font-size: var(--text-sm); }
+.dev-list li { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: var(--space-2); align-items: baseline; }
+.dev-range { font-weight: 700; }
+@media (min-width: 900px) {
+  .cal-grid { grid-template-columns: minmax(0, 560px) minmax(0, 1fr); gap: var(--space-6); }
+}
 
 /* ---------- 6. Mercados nuevos ---------- */
 .detail-link {

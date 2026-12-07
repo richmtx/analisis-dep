@@ -409,17 +409,43 @@
         @if (cal.low) {
           <p class="low-note">Pocos datos: con tan pocas probabilidades, cada punto puede moverse mucho por azar.</p>
         }
-        <div class="cal-chart">
-          <app-calibration-chart
-            [bins]="cal.model"
-            [compare]="cal.market"
-            [lowSample]="cal.low"
-            seriesLabel="Modelo"
-            compareLabel="Mercado"
-            [label]="leagueName() + ', ' + cal.label"
-          />
+        <div class="cal-grid">
+          <div class="cal-chart">
+            <app-calibration-chart
+              [bins]="cal.model"
+              [compare]="cal.market"
+              [lowSample]="cal.low"
+              seriesLabel="Modelo"
+              compareLabel="Mercado"
+              [label]="leagueName() + ', ' + cal.label"
+            />
+          </div>
+          <div class="cal-side">
+            <h3 class="sub-title">Cómo leerla</h3>
+            <ul class="read-list">
+              <li>Cada punto junta todas las veces que se dijo una probabilidad de un rango de 10 % (por ejemplo, de 60 a 70 %).</li>
+              <li>Hacia la derecha está lo que se dijo; hacia arriba, lo que de verdad pasó.</li>
+              <li>Un punto <strong>arriba</strong> de la diagonal: pasó más de lo que se dijo. <strong>Abajo</strong>: pasó menos.</li>
+              <li>Las casillas de abajo dicen cuántos casos hay en cada rango; con pocos casos el punto se mueve mucho por azar.</li>
+            </ul>
+            @if (calDeviations().length) {
+              <h3 class="sub-title">Donde más se desvía el modelo</h3>
+              <ul class="dev-list" role="list">
+                @for (d of calDeviations(); track d.range) {
+                  <li>
+                    <span class="dev-range mono">{{ d.range }}</span>
+                    <span>
+                      Dijo <strong class="mono">{{ d.said }}</strong> y pasó <strong class="mono">{{ d.happened }}</strong>
+                      ({{ d.gap > 0 ? '+' : '' }}{{ d.gap }} puntos, {{ d.cases }} casos).
+                      @if (d.market) { <span class="muted">Mercado: {{ d.market }}.</span> }
+                    </span>
+                  </li>
+                }
+              </ul>
+            }
+            <p class="note">{{ cal.note }}</p>
+          </div>
         </div>
-        <p class="note">{{ cal.note }}</p>
       </section>
 
       <!-- 6. Mercados nuevos -->

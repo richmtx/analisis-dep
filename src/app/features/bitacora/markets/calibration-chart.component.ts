@@ -7,19 +7,26 @@ const L = 40;
 const R = 12;
 const T = 12;
 const PLOT = 200;
-const CASES_Y = T + PLOT + 56;
-/** Segunda fila de casos (serie de comparación). */
-const CASES2_Y = CASES_Y + 18;
-const H = CASES_Y + 14;
-const H2 = CASES2_Y + 14;
+/** Franja de casos: una casilla por rango de 10 %, alineada con las marcas del eje x. */
+const STRIP_TOP = T + PLOT + 62;
+const ROW_H = 20;
+const H = STRIP_TOP + ROW_H + 2;
+const H2 = STRIP_TOP + 2 * ROW_H + 2;
 
 const x = (p: number) => L + p * (W - L - R);
 const y = (p: number) => T + (1 - p) * PLOT;
 
-const toPoints = (bins: readonly CalibrationBin[]) =>
+const pctText = (v: number) => `${Math.round(v * 100)} %`;
+
+const toPoints = (bins: readonly CalibrationBin[], who: string) =>
   bins
     .filter((b) => b.cases > 0 && b.predicted != null && b.observed != null)
-    .map((b) => ({ range: b.range, cx: x(b.predicted!), cy: y(b.observed!) }));
+    .map((b) => ({
+      range: b.range,
+      cx: x(b.predicted!),
+      cy: y(b.observed!),
+      tip: `${who} · rango ${b.range}: dijo ${pctText(b.predicted!)} en promedio y pasó ${pctText(b.observed!)} de las veces (${b.cases} casos)`,
+    }));
 
 const polyline = (pts: readonly { cx: number; cy: number }[]) =>
   pts.length > 1 ? pts.map((p) => `${p.cx},${p.cy}`).join(' ') : '';
@@ -27,7 +34,9 @@ const polyline = (pts: readonly { cx: number; cy: number }[]) =>
 /**
  * Gráfica de calibración: por rango de 10 %, probabilidad media predicha (eje x) contra
  * frecuencia con la que ocurrió (eje y). La diagonal punteada es la calibración ideal.
- * Debajo, el número de casos de cada rango. Con pocos casos se muestra atenuada.
+ * Debajo, una franja con una casilla por rango de 10 % (alineada con las marcas del eje x)
+ * con el número de casos de ese rango; cada punto dice además su rango y sus casos al pasar
+ * el cursor. Con pocos casos se muestra atenuada.
  * Con `compare` dibuja además una segunda serie (mercado o referencia) en gris, con línea
  * discontinua y marcas cuadradas, para que se distinga también sin color.
  * Incluye una tabla oculta con los mismos datos para lectores de pantalla.
@@ -44,6 +53,10 @@ const polyline = (pts: readonly { cx: number; cy: number }[]) =>
           <text class="tick" [attr.x]="x(0) - 6" [attr.y]="y(t) + 4" text-anchor="end">{{ t * 100 }}</text>
           <text class="tick" [attr.x]="x(t)" [attr.y]="y(0) + 16" text-anchor="middle">{{ t * 100 }}</text>
         }
+        @for (b of strip(); track b.range) {
+          <line class="minor" [attr.x1]="x(b.from)" [attr.x2]="x(b.from)" [attr.y1]="y(0)" [attr.y2]="y(0) + 5" />
+        }
+        <line class="minor" [attr.x1]="x(1)" [attr.x2]="x(1)" [attr.y1]="y(0)" [attr.y2]="y(0) + 5" />
         <line class="ideal" [attr.x1]="x(0)" [attr.y1]="y(0)" [attr.x2]="x(1)" [attr.y2]="y(1)" />
         <text class="ideal-label" [attr.x]="x(0.9) + 4" [attr.y]="y(0.8)" text-anchor="start">Ideal</text>
         @if (path()) {
@@ -53,24 +66,29 @@ const polyline = (pts: readonly { cx: number; cy: number }[]) =>
           <polyline class="line line--cmp" [attr.points]="comparePath()" />
         }
         @for (p of comparePoints(); track p.range) {
-          <rect class="dot dot--cmp" [attr.x]="p.cx - 4" [attr.y]="p.cy - 4" width="8" height="8" />
+          <rect class="dot dot--cmp" [attr.x]="p.cx - 4" [attr.y]="p.cy - 4" width="8" height="8"><title>{{ p.tip }}</title></rect>
         }
         @for (p of points(); track p.range) {
-          <circle class="dot" [attr.cx]="p.cx" [attr.cy]="p.cy" r="4.5" />
+          <circle class="dot" [attr.cx]="p.cx" [attr.cy]="p.cy" r="4.5"><title>{{ p.tip }}</title></circle>
         }
-        <text class="axis" [attr.x]="x(0.5)" [attr.y]="y(0) + 36" text-anchor="middle">Probabilidad predicha (%)</text>
+        <text class="axis" [attr.x]="x(0.5)" [attr.y]="y(0) + 34" text-anchor="middle">Probabilidad predicha (%)</text>
+        <text class="strip-title" [attr.x]="x(0)" [attr.y]="stripTop - 6">Casos en cada rango de 10 %</text>
         <text class="axis" [attr.x]="12" [attr.y]="y(0.5)" text-anchor="middle" [attr.transform]="'rotate(-90 12 ' + y(0.5) + ')'">Ocurrió (%)</text>
         @if (compare()) {
-          <circle class="dot" [attr.cx]="x(0) - 12" [attr.cy]="casesY - 4" r="4" />
-          <rect class="dot dot--cmp" [attr.x]="x(0) - 16" [attr.y]="cases2Y - 8" width="8" height="8" />
+          <circle class="dot" [attr.cx]="x(0) - 12" [attr.cy]="stripTop + rowH / 2" r="4" />
+          <rect class="dot dot--cmp" [attr.x]="x(0) - 16" [attr.y]="stripTop + rowH * 1.5 - 4" width="8" height="8" />
         } @else {
-          <text class="cases-label" [attr.x]="x(0) - 6" [attr.y]="casesY" text-anchor="end">n</text>
+          <text class="cases-label" [attr.x]="x(0) - 6" [attr.y]="stripTop + 14" text-anchor="end">n</text>
         }
-        @for (b of bins(); track b.range) {
-          <text class="cases" [class.is-zero]="!b.cases" [attr.x]="x((b.from + b.to) / 2)" [attr.y]="casesY" text-anchor="middle">{{ b.cases }}</text>
-        }
-        @for (b of compare() ?? []; track b.range) {
-          <text class="cases" [class.is-zero]="!b.cases" [attr.x]="x((b.from + b.to) / 2)" [attr.y]="cases2Y" text-anchor="middle">{{ b.cases }}</text>
+        @for (c of strip(); track c.range; let i = $index) {
+          <g>
+            <title>{{ c.tip }}</title>
+            <rect class="cell" [class.is-alt]="i % 2 === 1" [attr.x]="x(c.from)" [attr.y]="stripTop" [attr.width]="x(c.to) - x(c.from)" [attr.height]="rowH * c.rows" />
+            <text class="cases" [class.is-zero]="!c.cases" [attr.x]="x((c.from + c.to) / 2)" [attr.y]="stripTop + 14" text-anchor="middle">{{ c.cases }}</text>
+            @if (c.cmpCases != null) {
+              <text class="cases" [class.is-zero]="!c.cmpCases" [attr.x]="x((c.from + c.to) / 2)" [attr.y]="stripTop + rowH + 14" text-anchor="middle">{{ c.cmpCases }}</text>
+            }
+          </g>
         }
         @if (!points().length) {
           <text class="no-data" [attr.x]="x(0.5)" [attr.y]="y(0.55)" text-anchor="middle">Todavía no hay casos calificados</text>
@@ -81,11 +99,11 @@ const polyline = (pts: readonly { cx: number; cy: number }[]) =>
           <span class="key"><span class="swatch swatch--model" aria-hidden="true"></span>{{ seriesLabel() }} (círculo)</span>
           <span class="key"><span class="swatch swatch--cmp" aria-hidden="true"></span>{{ compareLabel() }} (cuadro)</span>
           <span class="key"><span class="swatch swatch--ideal" aria-hidden="true"></span>Ideal: predicho = ocurrido</span>
-          <span class="key">Números de abajo: casos en cada rango de 10 %</span>
+          <span class="key">Casillas de abajo: casos de cada rango (fila de arriba {{ seriesLabel().toLowerCase() }}, de abajo {{ compareLabel().toLowerCase() }})</span>
         } @else {
           <span class="key"><span class="swatch swatch--model" aria-hidden="true"></span>Modelo (punto = rango de 10 %)</span>
           <span class="key"><span class="swatch swatch--ideal" aria-hidden="true"></span>Ideal: predicho = ocurrido</span>
-          <span class="key">n = casos en cada rango</span>
+          <span class="key">Casillas de abajo: casos de cada rango de 10 %</span>
         }
       </figcaption>
     </figure>
@@ -124,6 +142,10 @@ const polyline = (pts: readonly { cx: number; cy: number }[]) =>
     svg { display: block; width: 100%; max-width: 520px; height: auto; overflow: visible; }
     :host(.is-low) svg { opacity: 0.55; }
     .grid { stroke: var(--color-border); stroke-width: 1; }
+    .minor { stroke: var(--color-text-muted); stroke-width: 1; }
+    .cell { fill: transparent; stroke: var(--color-border-strong); stroke-width: 1; }
+    .cell.is-alt { fill: color-mix(in srgb, var(--color-text) 5%, transparent); }
+    .strip-title { fill: var(--color-text-muted); font-size: 10px; }
     .tick, .cases-label { fill: var(--color-text-muted); font-size: 11px; font-family: var(--font-mono); }
     .axis { fill: var(--color-text-muted); font-size: 11px; }
     .ideal { stroke: var(--color-text-muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
@@ -155,13 +177,24 @@ export class CalibrationChartComponent {
 
   protected readonly w = W;
   protected readonly h = computed(() => (this.compare() ? H2 : H));
-  protected readonly casesY = CASES_Y;
-  protected readonly cases2Y = CASES2_Y;
+  protected readonly stripTop = STRIP_TOP;
+  protected readonly rowH = ROW_H;
   protected readonly ticks = [0, 0.2, 0.4, 0.6, 0.8, 1];
   protected readonly x = x;
   protected readonly y = y;
 
-  protected readonly points = computed(() => toPoints(this.bins()));
+  protected readonly points = computed(() => toPoints(this.bins(), this.seriesLabel()));
+
+  /** Casillas de la franja de casos: un rango cada una, con los casos de las dos series. */
+  protected readonly strip = computed(() => {
+    const cmp = this.compare();
+    return this.bins().map((b, i) => {
+      const c = cmp ? (cmp[i] ?? null) : null;
+      const cmpCases = cmp ? (c?.cases ?? 0) : null;
+      const tip = `Rango ${b.range}: ${b.cases} casos ${cmp ? `de ${this.seriesLabel().toLowerCase()} y ${cmpCases} de ${this.compareLabel().toLowerCase()}` : ''}`.trim();
+      return { range: b.range, from: b.from, to: b.to, cases: b.cases, cmpCases, rows: cmp ? 2 : 1, tip };
+    });
+  });
 
   protected readonly path = computed(() => polyline(this.points()));
 
@@ -171,7 +204,7 @@ export class CalibrationChartComponent {
     return this.bins().map((b, i): { b: CalibrationBin; c: CalibrationBin | null } => ({ b, c: cmp[i] ?? null }));
   });
 
-  protected readonly comparePoints = computed(() => toPoints(this.compare() ?? []));
+  protected readonly comparePoints = computed(() => toPoints(this.compare() ?? [], this.compareLabel()));
   protected readonly comparePath = computed(() => polyline(this.comparePoints()));
 
   protected readonly summary = computed(() => {

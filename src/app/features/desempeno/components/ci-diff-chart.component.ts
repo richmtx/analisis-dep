@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { signed3 } from '../performance-view';
+import { chartWidth } from './chart-width';
 
 export interface CiRow {
   key: string | number;
@@ -11,9 +12,7 @@ export interface CiRow {
   hi: number | null;
 }
 
-const W = 360;
-const LABEL_W = 78;
-const R = 14;
+const R = 16;
 const TOP = 34;
 const ROW = 46;
 
@@ -23,13 +22,15 @@ const ROW = 46;
  * A la izquierda del cero gana el modelo (naranja); a la derecha, el mercado (gris).
  * Si la barra cruza el cero no hay diferencia clara. El lado se dice también con texto
  * arriba de la gráfica y en la tabla oculta, no solo con color.
+ * Se dibuja al ancho real del contenedor (escala 1:1): llena el espacio sin agrandar el texto;
+ * con espacio, escribe el valor junto a cada barra.
  */
 @Component({
   selector: 'app-ci-diff-chart',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <figure>
-      <svg [attr.viewBox]="'0 0 ' + w + ' ' + h()" role="img" [attr.aria-label]="summary()">
+      <svg [attr.viewBox]="'0 0 ' + w() + ' ' + h()" [attr.height]="h()" role="img" [attr.aria-label]="summary()">
         <rect class="side side--model" [attr.x]="x0()" y="20" [attr.width]="sx(0) - x0()" [attr.height]="h() - 40" />
         <rect class="side side--market" [attr.x]="sx(0)" y="20" [attr.width]="x1() - sx(0)" [attr.height]="h() - 40" />
         <text class="side-label side-label--model" [attr.x]="sx(0) - 8" y="13" text-anchor="end">← Mejor el modelo</text>
@@ -54,6 +55,9 @@ const ROW = 46;
                 <line class="cap" [attr.x1]="r.x2" [attr.x2]="r.x2" [attr.y1]="row / 2 - 6" [attr.y2]="row / 2 + 6" />
                 <circle class="dot" [attr.cx]="r.cx" [attr.cy]="row / 2" r="6" />
               </g>
+              @if (wide()) {
+                <text class="val" [attr.x]="r.x2 + 10" [attr.y]="row / 2 + 4">{{ s3(r.mean) }}</text>
+              }
             } @else {
               <text class="row-sub" [attr.x]="sx(0) + 8" [attr.y]="row / 2 + 4">Sin datos</text>
             }
@@ -83,7 +87,8 @@ const ROW = 46;
   styles: `
     :host { display: block; min-width: 0; }
     figure { margin: 0; display: grid; gap: var(--space-2); }
-    svg { display: block; width: 100%; max-width: 520px; height: auto; }
+    svg { display: block; width: 100%; }
+    .val { fill: var(--color-text-muted); font-size: 11px; font-family: var(--font-mono); }
     .side--model { fill: color-mix(in srgb, var(--seg-home) 7%, transparent); }
     .side--market { fill: color-mix(in srgb, var(--mkt-home) 7%, transparent); }
     .side-label { fill: var(--color-text-muted); font-size: 11px; font-weight: 600; }
@@ -109,7 +114,12 @@ export class CiDiffChartComponent {
   /** Para el texto alternativo: "Liga MX, temporadas 2023 a 2025". */
   readonly label = input('');
 
-  protected readonly w = W;
+  protected readonly w = chartWidth(360, 280);
+  /** Con espacio: columna de etiquetas más ancha y el valor escrito junto a cada barra. */
+  protected readonly wide = computed(() => this.w() >= 560);
+  private readonly labelW = computed(() => (this.wide() ? 150 : 84));
+  /** Margen derecho: deja lugar para el valor escrito. */
+  private readonly right = computed(() => (this.wide() ? 70 : R));
   protected readonly top = TOP;
   protected readonly row = ROW;
   protected readonly h = computed(() => TOP + this.rows().length * ROW + 24);
@@ -122,11 +132,11 @@ export class CiDiffChartComponent {
     return Math.ceil(m * 1.15 * 100) / 100;
   });
 
-  protected readonly x0 = () => LABEL_W;
-  protected readonly x1 = () => W - R;
+  protected readonly x0 = () => this.labelW();
+  protected readonly x1 = () => this.w() - this.right();
   protected readonly sx = (v: number) => {
     const s = this.span();
-    return LABEL_W + ((v + s) / (2 * s)) * (W - R - LABEL_W);
+    return this.labelW() + ((v + s) / (2 * s)) * (this.w() - this.right() - this.labelW());
   };
 
   protected readonly ticks = computed(() => {

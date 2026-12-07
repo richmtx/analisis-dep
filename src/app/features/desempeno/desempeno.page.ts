@@ -146,7 +146,8 @@ export class DesempenoPage {
     this.seasons().map((s) => ({
       key: s.season,
       label: String(s.season),
-      sub: s.tag,
+      // Corta en la gráfica; la etiqueta completa está en la tabla de arriba.
+      sub: s.isSelection ? 'Selección' : s.tag,
       mean: s.diff?.media ?? null,
       lo: s.diff?.desde ?? null,
       hi: s.diff?.hasta ?? null,
@@ -229,6 +230,28 @@ export class DesempenoPage {
       note: `Temporada ${src}: ${matchesText(s?.partidos_con_mercado ?? 0)} con momio de cierre.${optimistic}`,
       label: `temporada ${src}`,
     };
+  });
+
+  /**
+   * Rangos con más desvío entre lo que dijo el modelo y lo que pasó (con 20 casos o más),
+   * junto al mercado en el mismo rango. Para el panel al lado de la gráfica.
+   */
+  protected readonly calDeviations = computed(() => {
+    const { model, market } = this.calView();
+    return model
+      .map((b, i) => ({ b, m: market[i] }))
+      .filter(({ b }) => b.cases >= 20 && b.predicted != null && b.observed != null)
+      .map(({ b, m }) => ({
+        range: b.range,
+        said: pct(b.predicted),
+        happened: pct(b.observed),
+        // Con los mismos redondeos que se muestran, para que la resta cuadre a la vista.
+        gap: Math.round(b.observed! * 100) - Math.round(b.predicted! * 100),
+        cases: b.cases,
+        market: m?.cases && m.predicted != null && m.observed != null ? `${pct(m.predicted)} → ${pct(m.observed)}` : null,
+      }))
+      .sort((a, c) => Math.abs(c.gap) - Math.abs(a.gap))
+      .slice(0, 3);
   });
 
   // ----------------------------------------------------------------- 6. mercados nuevos

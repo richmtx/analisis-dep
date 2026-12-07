@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { fmt3, WeekPointView } from '../performance-view';
+import { chartWidth } from './chart-width';
 
-const W = 360;
 const L = 40;
 const R = 52;
 const T = 14;
@@ -13,16 +13,18 @@ const H = BASE + 30;
  * Log loss acumulado semana a semana: modelo (naranja, línea continua, círculos) contra
  * mercado (gris, línea discontinua, cuadros). Más bajo es mejor. El último valor de cada
  * línea va escrito al final. Las semanas con pocos datos llevan la marca hueca.
+ * El eje y usa pasos iguales y redondos (0.01, 0.02, 0.05…). Se dibuja al ancho real del
+ * contenedor (escala 1:1).
  */
 @Component({
   selector: 'app-weekly-line-chart',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <figure>
-      <svg [attr.viewBox]="'0 0 ' + w + ' ' + h" role="img" [attr.aria-label]="summary()">
+      <svg [attr.viewBox]="'0 0 ' + w() + ' ' + h" [attr.height]="h" role="img" [attr.aria-label]="summary()">
         @for (t of ticks(); track t) {
-          <line class="grid" [attr.x1]="l" [attr.x2]="w - r" [attr.y1]="sy(t)" [attr.y2]="sy(t)" />
-          <text class="tick" [attr.x]="l - 5" [attr.y]="sy(t) + 3.5" text-anchor="end">{{ t.toFixed(2) }}</text>
+          <line class="grid" [attr.x1]="l" [attr.x2]="w() - r" [attr.y1]="sy(t)" [attr.y2]="sy(t)" />
+          <text class="tick" [attr.x]="l - 5" [attr.y]="sy(t) + 3.5" text-anchor="end">{{ t.toFixed(decimals()) }}</text>
         }
         <text class="tick" [attr.x]="l" y="8" text-anchor="start">Log loss acumulado (más bajo es mejor)</text>
         @for (p of pts(); track p.key; let i = $index) {
@@ -72,7 +74,7 @@ const H = BASE + 30;
   styles: `
     :host { display: block; min-width: 0; }
     figure { margin: 0; display: grid; gap: var(--space-2); }
-    svg { display: block; width: 100%; max-width: 560px; height: auto; overflow: visible; }
+    svg { display: block; width: 100%; overflow: visible; }
     .grid { stroke: var(--color-border); stroke-width: 1; }
     .tick { fill: var(--color-text-muted); font-size: 10px; font-family: var(--font-mono); }
     .line { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
@@ -97,21 +99,35 @@ const H = BASE + 30;
 export class WeeklyLineChartComponent {
   readonly points = input.required<readonly WeekPointView[]>();
 
-  protected readonly w = W;
+  protected readonly w = chartWidth(360, 280);
   protected readonly h = H;
   protected readonly l = L;
   protected readonly r = R;
   protected readonly base = BASE;
   protected readonly f3 = fmt3;
 
-  private readonly domain = computed(() => {
+  /**
+   * Escala "bonita": paso de 1, 2 o 5 × 10^k para unas 4 divisiones, y extremos que son
+   * múltiplos del paso. Ejemplo: valores de 1.023 a 1.072 → 1.00, 1.02 … 1.10.
+   */
+  private readonly scale = computed(() => {
     const vals = this.points().flatMap((p) => [p.model, p.market]).filter((v): v is number => v != null);
-    if (!vals.length) return { lo: 0.9, hi: 1.1 };
-    const lo = Math.min(...vals);
-    const hi = Math.max(...vals);
-    const pad = Math.max(0.02, (hi - lo) * 0.2);
-    return { lo: Math.floor((lo - pad) * 50) / 50, hi: Math.ceil((hi + pad) * 50) / 50 };
+    const vMin = vals.length ? Math.min(...vals) : 0.9;
+    const vMax = vals.length ? Math.max(...vals) : 1.1;
+    const span = Math.max(vMax - vMin, 0.02);
+    const raw = span / 4;
+    const mag = 10 ** Math.floor(Math.log10(raw));
+    const step = [1, 2, 5, 10].map((m) => m * mag).find((s) => s >= raw)!;
+    let lo = Math.floor((vMin - span * 0.1) / step) * step;
+    let hi = Math.ceil((vMax + span * 0.1) / step) * step;
+    if (hi - lo < step * 2) hi = lo + step * 2;
+    lo = Math.round(lo / step) * step;
+    hi = Math.round(hi / step) * step;
+    return { lo, hi, step };
   });
+
+  private readonly domain = computed(() => ({ lo: this.scale().lo, hi: this.scale().hi }));
+  protected readonly decimals = computed(() => Math.max(0, -Math.floor(Math.log10(this.scale().step) + 1e-9)));
 
   protected readonly sy = (v: number) => {
     const { lo, hi } = this.domain();
@@ -119,15 +135,16 @@ export class WeeklyLineChartComponent {
   };
 
   protected readonly ticks = computed(() => {
-    const { lo, hi } = this.domain();
-    const step = (hi - lo) / 4;
-    return [0, 1, 2, 3, 4].map((i) => Math.round((lo + i * step) * 1000) / 1000);
+    const { lo, hi, step } = this.scale();
+    const n = Math.round((hi - lo) / step);
+    return Array.from({ length: n + 1 }, (_, i) => Math.round((lo + i * step) * 1e6) / 1e6);
   });
 
   /** Con una sola semana el punto va al centro. */
   private readonly sx = (i: number) => {
     const n = this.points().length;
-    return n <= 1 ? L + (W - L - R) / 2 : L + 10 + (i / (n - 1)) * (W - L - R - 20);
+    const w = this.w();
+    return n <= 1 ? L + (w - L - R) / 2 : L + 10 + (i / (n - 1)) * (w - L - R - 20);
   };
 
   protected readonly pts = computed(() =>
