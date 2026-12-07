@@ -1,0 +1,2561 @@
+{
+  "league": {
+    "id": 262,
+    "name": "Liga MX"
+  },
+  "season": {
+    "year": 2026,
+    "label": "Apertura 2026"
+  },
+  "filters": {
+    "last": "season"
+  },
+  "generatedAt": "2026-12-07T01:39:15.472Z",
+  "teamA": {
+    "team": {
+      "apiFootballId": 2295,
+      "id": 13,
+      "name": "Cruz Azul",
+      "logo": "https://media.api-sports.io/football/teams/2295.png"
+    },
+    "model": {
+      "rating": {
+        "team_id": 2295,
+        "db_id": 13,
+        "name": "Cruz Azul",
+        "elo": 1630.022521573291,
+        "attack": 0.27990114821701545,
+        "defense": -0.16897705926987913,
+        "expected_goals": {
+          "home": {
+            "for": 2.0395514791943787,
+            "against": 1.0402934567828777
+          },
+          "away": {
+            "for": 1.5963487985341376,
+            "against": 1.3291155795813874
+          }
+        },
+        "ranks": {
+          "elo": 1,
+          "attack": 2,
+          "defense": 5,
+          "xg_for_home": 2,
+          "xg_against_home": 5,
+          "xg_for_away": 2,
+          "xg_against_away": 5
+        },
+        "matches": {
+          "history": 185,
+          "season": 21
+        },
+        "flags": {
+          "newly_promoted": false,
+          "few_matches": false,
+          "insufficient_history": false
+        }
+      },
+      "history": [
+        {
+          "date": "2026-07-16",
+          "last_match_date": "2026-05-24",
+          "season_matches": 0,
+          "elo": 1618.6159918844146,
+          "attack": 0.19186116945231552,
+          "defense": -0.23701182047944747,
+          "expected_goals": {
+            "home": {
+              "for": 1.9095937490580288,
+              "against": 0.9293561305959026
+            },
+            "away": {
+              "for": 1.395407295977039,
+              "against": 1.271809788261201
+            }
+          },
+          "ranks": {
+            "elo": 1,
+            "attack": 2,
+            "defense": 3,
+            "xg_for_home": 2,
+            "xg_against_home": 3,
+            "xg_for_away": 2,
+            "xg_against_away": 3
+          }
+        },
+        {
+          "date": "2026-07-23",
+          "last_match_date": "2026-07-21",
+          "season_matches": 2,
+          "elo": 1626.2042803354254,
+          "attack": 0.1997781334927776,
+          "defense": -0.2250562400331681,
+          "expected_goals": {
+            "home": {
+              "for": 1.9170393483997379,
+              "against": 0.9547335310361627
+            },
+            "away": {
+              "for": 1.428225960411456,
+              "against": 1.2814931229128954
+            }
+          },
+          "ranks": {
+            "elo": 1,
+            "attack": 2,
+            "defense": 4,
+            "xg_for_home": 2,
+            "xg_against_home": 4,
+            "xg_for_away": 2,
+            "xg_against_away": 4
+          }
+        },
+        {
+          "date": "2026-07-30",
+          "last_match_date": "2026-07-26",
+          "season_matches": 2,
+          "elo": 1626.2042803354254,
+          "attack": 0.20450101961986455,
+          "defense": -0.2178891433813445,
+          "expected_goals": {
+            "home": {
+              "for": 1.9090699148392738,
+              "against": 0.9565350250587906
+            },
+            "away": {
+              "for": 1.4273693829211238,
+              "against": 1.2793410456182366
+            }
+          },
+          "ranks": {
+            "elo": 1,
+            "attack": 2,
+            "defense": 4,
+            "xg_for_home": 2,
+            "xg_against_home": 4,
+            "xg_for_away": 2,
+            "xg_against_away": 4
+          }
+        },
+        {
+          "date": "2026-08-06",
+          "last_match_date": "2026-08-02",
+          "season_matches": 3,
+          "elo": 1615.6043972865864,
+          "attack": 0.19567256545295475,
+          "defense": -0.1915366648863295,
+          "expected_goals": {
+            "home": {
+              "for": 1.9127760640056393,
+              "against": 0.9976010490320472
+            },
+            "away": {
+              "for": 1.4364351178766446,
+              "against": 1.3284187947424464
+            }
+          },
+          "ranks": {
+            "elo": 1,
+            "attack": 2,
+            "defense": 5,
+            "xg_for_home": 2,
+            "xg_against_home": 5,
+            "xg_for_away": 2,
+            "xg_against_away": 5
+          }
+        },
+        {
+          "date": "2026-08-13",
+          "last_match_date": "2026-08-02",
+          "season_matches": 3,
+          "elo": 1615.6043972865864,
+          "attack": 0.19567256545295447,
+          "defense": -0.1915366648863294,
+          "expected_goals": {
+            "home": {
+              "for": 1.912776064005637,
+              "against": 0.997601049032047
+            },
+            "away": {
+              "for": 1.4364351178766437,
+              "against": 1.3284187947424453
+            }
+          },
+          "ranks": {
+            "elo": 1,
+            "attack": 2,
+            "defense": 5,
+            "xg_for_home": 2,
+            "xg_against_home": 5,
+            "xg_for_away": 2,
+            "xg_against_away": 5
+          }
+        },
+        {
+          "date": "2026-08-20",
+          "last_match_date": "2026-08-17",
+          "season_matches": 4,
+          "elo": 1606.8058409449989,
+          "attack": 0.20141491440988168,
+          "defense": -0.17355947822559656,
+          "expected_goals": {
+            "home": {
+              "for": 1.9013426987932303,
+              "against": 0.9990239659395849
+            },
+            "away": {
+              "for": 1.4209470953321968,
+              "against": 1.336775260527637
+            }
+          },
+          "ranks": {
+            "elo": 1,
+            "attack": 3,
+            "defense": 5,
+            "xg_for_home": 3,
+            "xg_against_home": 5,
+            "xg_for_away": 3,
+            "xg_against_away": 5
+          }
+        },
+        {
+          "date": "2026-08-27",
+          "last_match_date": "2026-08-23",
+          "season_matches": 5,
+          "elo": 1590.8374287155575,
+          "attack": 0.18114595901012698,
+          "defense": -0.1637080589140679,
+          "expected_goals": {
+            "home": {
+              "for": 1.8670581525588332,
+              "against": 1.0083731979102124
+            },
+            "away": {
+              "for": 1.3921048848005344,
+              "against": 1.352406288158268
+            }
+          },
+          "ranks": {
+            "elo": 3,
+            "attack": 3,
+            "defense": 5,
+            "xg_for_home": 3,
+            "xg_against_home": 5,
+            "xg_for_away": 3,
+            "xg_against_away": 5
+          }
+        },
+        {
+          "date": "2026-09-03",
+          "last_match_date": "2026-08-30",
+          "season_matches": 6,
+          "elo": 1598.812816068615,
+          "attack": 0.1981961677392267,
+          "defense": -0.16525865537780846,
+          "expected_goals": {
+            "home": {
+              "for": 1.8880098671165269,
+              "against": 1.0051087057833417
+            },
+            "away": {
+              "for": 1.4138229016439292,
+              "against": 1.3422155998726315
+            }
+          },
+          "ranks": {
+            "elo": 2,
+            "attack": 2,
+            "defense": 5,
+            "xg_for_home": 2,
+            "xg_against_home": 5,
+            "xg_for_away": 2,
+            "xg_against_away": 5
+          }
+        },
+        {
+          "date": "2026-09-10",
+          "last_match_date": "2026-09-06",
+          "season_matches": 7,
+          "elo": 1601.8215328359825,
+          "attack": 0.18631478747821187,
+          "defense": -0.17560435889140788,
+          "expected_goals": {
+            "home": {
+              "for": 1.8484220912323497,
+              "against": 0.9949691397631931
+            },
+            "away": {
+              "for": 1.3973929322970673,
+              "against": 1.3161100901015292
+            }
+          },
+          "ranks": {
+            "elo": 2,
+            "attack": 3,
+            "defense": 5,
+            "xg_for_home": 3,
+            "xg_against_home": 5,
+            "xg_for_away": 3,
+            "xg_against_away": 5
+          }
+        },
+        {
+          "date": "2026-09-17",
+          "last_match_date": "2026-09-15",
+          "season_matches": 8,
+          "elo": 1608.7824715617828,
+          "attack": 0.21560819886525917,
+          "defense": -0.15238854674852392,
+          "expected_goals": {
+            "home": {
+              "for": 1.906868207056325,
+              "against": 1.0174481944065485
+            },
+            "away": {
+              "for": 1.4386487121350655,
+              "against": 1.348584680801885
+            }
+          },
+          "ranks": {
+            "elo": 2,
+            "attack": 2,
+            "defense": 5,
+            "xg_for_home": 2,
+            "xg_against_home": 5,
+            "xg_for_away": 2,
+            "xg_against_away": 5
+          }
+        },
+        {
+          "date": "2026-09-24",
+          "last_match_date": "2026-09-20",
+          "season_matches": 9,
+          "elo": 1599.5489446795475,
+          "attack": 0.1988605058770298,
+          "defense": -0.16344621957533587,
+          "expected_goals": {
+            "home": {
+              "for": 1.8786290310360716,
+              "against": 1.0074287165321085
+            },
+            "away": {
+              "for": 1.416486552882942,
+              "against": 1.3361121076121019
+            }
+          },
+          "ranks": {
+            "elo": 2,
+            "attack": 3,
+            "defense": 5,
+            "xg_for_home": 3,
+            "xg_against_home": 5,
+            "xg_for_away": 3,
+            "xg_against_away": 5
+          }
+        },
+        {
+          "date": "2026-10-01",
+          "last_match_date": "2026-09-27",
+          "season_matches": 10,
+          "elo": 1599.3663339151706,
+          "attack": 0.19870564785246028,
+          "defense": -0.14948356670427604,
+          "expected_goals": {
+            "home": {
+              "for": 1.9025346527856435,
+              "against": 1.044310870306481
+            },
+            "away": {
+              "for": 1.4474283002057955,
+              "against": 1.372667384461341
+            }
+          },
+          "ranks": {
+            "elo": 2,
+            "attack": 3,
+            "defense": 6,
+            "xg_for_home": 3,
+            "xg_against_home": 6,
+            "xg_for_away": 3,
+            "xg_against_away": 6
+          }
+        },
+        {
+          "date": "2026-10-08",
+          "last_match_date": "2026-09-27",
+          "season_matches": 10,
+          "elo": 1599.3663339151706,
+          "attack": 0.19870564785246064,
+          "defense": -0.14948356670427607,
+          "expected_goals": {
+            "home": {
+              "for": 1.9025346527856501,
+              "against": 1.0443108703064812
+            },
+            "away": {
+              "for": 1.4474283002057964,
+              "against": 1.3726673844613453
+            }
+          },
+          "ranks": {
+            "elo": 2,
+            "attack": 3,
+            "defense": 6,
+            "xg_for_home": 3,
+            "xg_against_home": 6,
+            "xg_for_away": 3,
+            "xg_against_away": 6
+          }
+        },
+        {
+          "date": "2026-10-15",
+          "last_match_date": "2026-10-11",
+          "season_matches": 11,
+          "elo": 1598.2199007830097,
+          "attack": 0.21545821930128276,
+          "defense": -0.13229213356527508,
+          "expected_goals": {
+            "home": {
+              "for": 1.9372147702583942,
+              "against": 1.0657162462049843
+            },
+            "away": {
+              "for": 1.4768877323321477,
+              "against": 1.3978863848997847
+            }
+          },
+          "ranks": {
+            "elo": 2,
+            "attack": 2,
+            "defense": 5,
+            "xg_for_home": 2,
+            "xg_against_home": 5,
+            "xg_for_away": 2,
+            "xg_against_away": 5
+          }
+        },
+        {
+          "date": "2026-10-22",
+          "last_match_date": "2026-10-21",
+          "season_matches": 13,
+          "elo": 1611.3778402169762,
+          "attack": 0.24382418435439698,
+          "defense": -0.15337737415676406,
+          "expected_goals": {
+            "home": {
+              "for": 1.9840213469931018,
+              "against": 1.0519621796483494
+            },
+            "away": {
+              "for": 1.5319701053316368,
+              "against": 1.3623734649834465
+            }
+          },
+          "ranks": {
+            "elo": 2,
+            "attack": 3,
+            "defense": 5,
+            "xg_for_home": 3,
+            "xg_against_home": 5,
+            "xg_for_away": 3,
+            "xg_against_away": 5
+          }
+        },
+        {
+          "date": "2026-10-29",
+          "last_match_date": "2026-10-28",
+          "season_matches": 14,
+          "elo": 1619.5029030056078,
+          "attack": 0.25882004762092115,
+          "defense": -0.1531800498460167,
+          "expected_goals": {
+            "home": {
+              "for": 2.0012196448653192,
+              "against": 1.0539334614678066
+            },
+            "away": {
+              "for": 1.5579101783265816,
+              "against": 1.3538343717195633
+            }
+          },
+          "ranks": {
+            "elo": 1,
+            "attack": 2,
+            "defense": 5,
+            "xg_for_home": 2,
+            "xg_against_home": 5,
+            "xg_for_away": 2,
+            "xg_against_away": 5
+          }
+        },
+        {
+          "date": "2026-11-05",
+          "last_match_date": "2026-11-01",
+          "season_matches": 15,
+          "elo": 1623.8280932561104,
+          "attack": 0.2512555989236269,
+          "defense": -0.1605085650927123,
+          "expected_goals": {
+            "home": {
+              "for": 2.0107261192261636,
+              "against": 1.0547509942846753
+            },
+            "away": {
+              "for": 1.5590655504342843,
+              "against": 1.3603118694382035
+            }
+          },
+          "ranks": {
+            "elo": 1,
+            "attack": 3,
+            "defense": 5,
+            "xg_for_home": 3,
+            "xg_against_home": 5,
+            "xg_for_away": 3,
+            "xg_against_away": 5
+          }
+        },
+        {
+          "date": "2026-11-12",
+          "last_match_date": "2026-11-08",
+          "season_matches": 16,
+          "elo": 1629.417618870205,
+          "attack": 0.26948754143305664,
+          "defense": -0.15230070056870498,
+          "expected_goals": {
+            "home": {
+              "for": 2.036018137224657,
+              "against": 1.0663575545568493
+            },
+            "away": {
+              "for": 1.592693747953412,
+              "against": 1.3631768974004816
+            }
+          },
+          "ranks": {
+            "elo": 1,
+            "attack": 2,
+            "defense": 5,
+            "xg_for_home": 2,
+            "xg_against_home": 5,
+            "xg_for_away": 2,
+            "xg_against_away": 5
+          }
+        },
+        {
+          "date": "2026-11-19",
+          "last_match_date": "2026-11-14",
+          "season_matches": 16,
+          "elo": 1629.417618870205,
+          "attack": 0.27085573817744457,
+          "defense": -0.15087594802548604,
+          "expected_goals": {
+            "home": {
+              "for": 2.0347936559312294,
+              "against": 1.0668543223194153
+            },
+            "away": {
+              "for": 1.593374893136946,
+              "against": 1.3624090703378373
+            }
+          },
+          "ranks": {
+            "elo": 1,
+            "attack": 2,
+            "defense": 5,
+            "xg_for_home": 2,
+            "xg_against_home": 5,
+            "xg_for_away": 2,
+            "xg_against_away": 5
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "last_match_date": "2026-11-25",
+          "season_matches": 17,
+          "elo": 1621.405956441419,
+          "attack": 0.263664040042887,
+          "defense": -0.15031583948977906,
+          "expected_goals": {
+            "home": {
+              "for": 2.0070703946232027,
+              "against": 1.0576998217065394
+            },
+            "away": {
+              "for": 1.5673991684853181,
+              "against": 1.3543952563129869
+            }
+          },
+          "ranks": {
+            "elo": 1,
+            "attack": 2,
+            "defense": 6,
+            "xg_for_home": 2,
+            "xg_against_home": 6,
+            "xg_for_away": 2,
+            "xg_against_away": 6
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "last_match_date": "2026-12-02",
+          "season_matches": 20,
+          "elo": 1619.8644287560128,
+          "attack": 0.27599113962363464,
+          "defense": -0.1537913028231947,
+          "expected_goals": {
+            "home": {
+              "for": 2.033819940872101,
+              "against": 1.0607105448861673
+            },
+            "away": {
+              "for": 1.5969568834094914,
+              "against": 1.3508782109865052
+            }
+          },
+          "ranks": {
+            "elo": 1,
+            "attack": 2,
+            "defense": 5,
+            "xg_for_home": 2,
+            "xg_against_home": 5,
+            "xg_for_away": 2,
+            "xg_against_away": 5
+          }
+        },
+        {
+          "date": "2026-12-06",
+          "last_match_date": "2026-12-05",
+          "season_matches": 21,
+          "elo": 1630.022521573291,
+          "attack": 0.27990114821701545,
+          "defense": -0.16897705926987913,
+          "expected_goals": {
+            "home": {
+              "for": 2.0395514791943787,
+              "against": 1.0402934567828777
+            },
+            "away": {
+              "for": 1.5963487985341376,
+              "against": 1.3291155795813874
+            }
+          },
+          "ranks": {
+            "elo": 1,
+            "attack": 2,
+            "defense": 5,
+            "xg_for_home": 2,
+            "xg_against_home": 5,
+            "xg_for_away": 2,
+            "xg_against_away": 5
+          }
+        }
+      ]
+    },
+    "stats": {
+      "total": {
+        "matches": 21,
+        "withStats": 21,
+        "withoutStats": 0,
+        "measures": {
+          "goalsFor": {
+            "average": 2.1904761904761907,
+            "matches": 21,
+            "leagueAverage": 1.475609756097561
+          },
+          "goalsAgainst": {
+            "average": 1.4761904761904763,
+            "matches": 21,
+            "leagueAverage": 1.475609756097561
+          },
+          "xgFor": {
+            "average": 1.8942857142857144,
+            "matches": 21,
+            "leagueAverage": 1.4752760736196313
+          },
+          "xgAgainst": {
+            "average": 1.369047619047619,
+            "matches": 21,
+            "leagueAverage": 1.4752760736196313
+          },
+          "shots": {
+            "average": 17.857142857142858,
+            "matches": 21,
+            "leagueAverage": 14.637195121951219
+          },
+          "shotsOnTarget": {
+            "average": 6.666666666666667,
+            "matches": 21,
+            "leagueAverage": 4.978658536585366
+          },
+          "corners": {
+            "average": 5.333333333333333,
+            "matches": 21,
+            "leagueAverage": 5.475609756097561
+          },
+          "cards": {
+            "average": 2.3333333333333335,
+            "matches": 21,
+            "leagueAverage": 2.1189024390243905
+          },
+          "fouls": {
+            "average": 11.80952380952381,
+            "matches": 21,
+            "leagueAverage": 12.042682926829269
+          },
+          "possession": {
+            "average": 53.857142857142854,
+            "matches": 21,
+            "leagueAverage": 50
+          }
+        }
+      },
+      "home": {
+        "matches": 10,
+        "withStats": 10,
+        "withoutStats": 0,
+        "measures": {
+          "goalsFor": {
+            "average": 2.3,
+            "matches": 10,
+            "leagueAverage": 1.5426829268292683
+          },
+          "goalsAgainst": {
+            "average": 1.5,
+            "matches": 10,
+            "leagueAverage": 1.4085365853658536
+          },
+          "xgFor": {
+            "average": 1.816,
+            "matches": 10,
+            "leagueAverage": 1.5333742331288343
+          },
+          "xgAgainst": {
+            "average": 1.401,
+            "matches": 10,
+            "leagueAverage": 1.4171779141104304
+          },
+          "shots": {
+            "average": 18.2,
+            "matches": 10,
+            "leagueAverage": 15.951219512195122
+          },
+          "shotsOnTarget": {
+            "average": 7.4,
+            "matches": 10,
+            "leagueAverage": 5.304878048780488
+          },
+          "corners": {
+            "average": 5.7,
+            "matches": 10,
+            "leagueAverage": 6.146341463414634
+          },
+          "cards": {
+            "average": 2.2,
+            "matches": 10,
+            "leagueAverage": 2.024390243902439
+          },
+          "fouls": {
+            "average": 11.1,
+            "matches": 10,
+            "leagueAverage": 12.03048780487805
+          },
+          "possession": {
+            "average": 54.8,
+            "matches": 10,
+            "leagueAverage": 52.292682926829265
+          }
+        }
+      },
+      "away": {
+        "matches": 11,
+        "withStats": 11,
+        "withoutStats": 0,
+        "measures": {
+          "goalsFor": {
+            "average": 2.090909090909091,
+            "matches": 11,
+            "leagueAverage": 1.4085365853658536
+          },
+          "goalsAgainst": {
+            "average": 1.4545454545454546,
+            "matches": 11,
+            "leagueAverage": 1.5426829268292683
+          },
+          "xgFor": {
+            "average": 1.9654545454545451,
+            "matches": 11,
+            "leagueAverage": 1.4171779141104304
+          },
+          "xgAgainst": {
+            "average": 1.34,
+            "matches": 11,
+            "leagueAverage": 1.5333742331288343
+          },
+          "shots": {
+            "average": 17.545454545454547,
+            "matches": 11,
+            "leagueAverage": 13.323170731707316
+          },
+          "shotsOnTarget": {
+            "average": 6,
+            "matches": 11,
+            "leagueAverage": 4.652439024390244
+          },
+          "corners": {
+            "average": 5,
+            "matches": 11,
+            "leagueAverage": 4.804878048780488
+          },
+          "cards": {
+            "average": 2.4545454545454546,
+            "matches": 11,
+            "leagueAverage": 2.2134146341463414
+          },
+          "fouls": {
+            "average": 12.454545454545455,
+            "matches": 11,
+            "leagueAverage": 12.054878048780488
+          },
+          "possession": {
+            "average": 53,
+            "matches": 11,
+            "leagueAverage": 47.707317073170735
+          }
+        }
+      }
+    },
+    "form": {
+      "league": [
+        {
+          "fixtureId": "12343",
+          "date": "2026-12-06T03:00:00.000Z",
+          "competition": {
+            "id": 262,
+            "name": "Liga MX"
+          },
+          "opponent": {
+            "apiFootballId": 2281,
+            "id": 10,
+            "name": "Toluca",
+            "logo": "https://media.api-sports.io/football/teams/2281.png"
+          },
+          "venue": "home",
+          "score": {
+            "home": 2,
+            "away": 0
+          },
+          "penalties": null,
+          "result": "G",
+          "resultText": "Ganó"
+        },
+        {
+          "fixtureId": "12340",
+          "date": "2026-12-03T02:00:00.000Z",
+          "competition": {
+            "id": 262,
+            "name": "Liga MX"
+          },
+          "opponent": {
+            "apiFootballId": 2281,
+            "id": 10,
+            "name": "Toluca",
+            "logo": "https://media.api-sports.io/football/teams/2281.png"
+          },
+          "venue": "away",
+          "score": {
+            "home": 2,
+            "away": 1
+          },
+          "penalties": null,
+          "result": "P",
+          "resultText": "Perdió"
+        },
+        {
+          "fixtureId": "6952",
+          "date": "2026-11-30T03:00:00.000Z",
+          "competition": {
+            "id": 262,
+            "name": "Liga MX"
+          },
+          "opponent": {
+            "apiFootballId": 2289,
+            "id": 16,
+            "name": "Leon",
+            "logo": "https://media.api-sports.io/football/teams/2289.png"
+          },
+          "venue": "home",
+          "score": {
+            "home": 2,
+            "away": 2
+          },
+          "penalties": null,
+          "result": "E",
+          "resultText": "Empató"
+        },
+        {
+          "fixtureId": "6948",
+          "date": "2026-11-27T03:10:00.000Z",
+          "competition": {
+            "id": 262,
+            "name": "Liga MX"
+          },
+          "opponent": {
+            "apiFootballId": 2289,
+            "id": 16,
+            "name": "Leon",
+            "logo": "https://media.api-sports.io/football/teams/2289.png"
+          },
+          "venue": "away",
+          "score": {
+            "home": 0,
+            "away": 4
+          },
+          "penalties": null,
+          "result": "G",
+          "resultText": "Ganó"
+        },
+        {
+          "fixtureId": "6943",
+          "date": "2026-11-22T23:07:00.000Z",
+          "competition": {
+            "id": 262,
+            "name": "Liga MX"
+          },
+          "opponent": {
+            "apiFootballId": 2278,
+            "id": 9,
+            "name": "Guadalajara Chivas",
+            "logo": "https://media.api-sports.io/football/teams/2278.png"
+          },
+          "venue": "away",
+          "score": {
+            "home": 1,
+            "away": 0
+          },
+          "penalties": null,
+          "result": "P",
+          "resultText": "Perdió"
+        }
+      ],
+      "allCompetitions": [
+        {
+          "fixtureId": "12343",
+          "date": "2026-12-06T03:00:00.000Z",
+          "competition": {
+            "id": 262,
+            "name": "Liga MX"
+          },
+          "opponent": {
+            "apiFootballId": 2281,
+            "id": 10,
+            "name": "Toluca",
+            "logo": "https://media.api-sports.io/football/teams/2281.png"
+          },
+          "venue": "home",
+          "score": {
+            "home": 2,
+            "away": 0
+          },
+          "penalties": null,
+          "result": "G",
+          "resultText": "Ganó"
+        },
+        {
+          "fixtureId": "12340",
+          "date": "2026-12-03T02:00:00.000Z",
+          "competition": {
+            "id": 262,
+            "name": "Liga MX"
+          },
+          "opponent": {
+            "apiFootballId": 2281,
+            "id": 10,
+            "name": "Toluca",
+            "logo": "https://media.api-sports.io/football/teams/2281.png"
+          },
+          "venue": "away",
+          "score": {
+            "home": 2,
+            "away": 1
+          },
+          "penalties": null,
+          "result": "P",
+          "resultText": "Perdió"
+        },
+        {
+          "fixtureId": "6952",
+          "date": "2026-11-30T03:00:00.000Z",
+          "competition": {
+            "id": 262,
+            "name": "Liga MX"
+          },
+          "opponent": {
+            "apiFootballId": 2289,
+            "id": 16,
+            "name": "Leon",
+            "logo": "https://media.api-sports.io/football/teams/2289.png"
+          },
+          "venue": "home",
+          "score": {
+            "home": 2,
+            "away": 2
+          },
+          "penalties": null,
+          "result": "E",
+          "resultText": "Empató"
+        },
+        {
+          "fixtureId": "6948",
+          "date": "2026-11-27T03:10:00.000Z",
+          "competition": {
+            "id": 262,
+            "name": "Liga MX"
+          },
+          "opponent": {
+            "apiFootballId": 2289,
+            "id": 16,
+            "name": "Leon",
+            "logo": "https://media.api-sports.io/football/teams/2289.png"
+          },
+          "venue": "away",
+          "score": {
+            "home": 0,
+            "away": 4
+          },
+          "penalties": null,
+          "result": "G",
+          "resultText": "Ganó"
+        },
+        {
+          "fixtureId": "6943",
+          "date": "2026-11-22T23:07:00.000Z",
+          "competition": {
+            "id": 262,
+            "name": "Liga MX"
+          },
+          "opponent": {
+            "apiFootballId": 2278,
+            "id": 9,
+            "name": "Guadalajara Chivas",
+            "logo": "https://media.api-sports.io/football/teams/2278.png"
+          },
+          "venue": "away",
+          "score": {
+            "home": 1,
+            "away": 0
+          },
+          "penalties": null,
+          "result": "P",
+          "resultText": "Perdió"
+        }
+      ],
+      "allCompetitionsReason": null
+    },
+    "standing": {
+      "group": "Liga MX: Apertura",
+      "fetchedAt": "2026-12-06T23:16:44.857Z",
+      "rank": 2,
+      "points": 32,
+      "played": 17,
+      "win": 10,
+      "draw": 2,
+      "lose": 5,
+      "goalsFor": 37,
+      "goalsAgainst": 27,
+      "goalsDiff": 10,
+      "form": "LWWWW",
+      "description": "Promotion - Liga MX (Apertura - Play Offs: Quarter-finals)"
+    },
+    "standingReason": null
+  },
+  "teamB": {
+    "team": {
+      "apiFootballId": 2287,
+      "id": 8,
+      "name": "Club America",
+      "logo": "https://media.api-sports.io/football/teams/2287.png"
+    },
+    "model": {
+      "rating": {
+        "team_id": 2287,
+        "db_id": 8,
+        "name": "Club America",
+        "elo": 1574.8350302365536,
+        "attack": 0.22474746654307615,
+        "defense": -0.221776301951879,
+        "expected_goals": {
+          "home": {
+            "for": 1.9301085384390921,
+            "against": 0.986791607281254
+          },
+          "away": {
+            "for": 1.5106882458268558,
+            "against": 1.2607597312912944
+          }
+        },
+        "ranks": {
+          "elo": 4,
+          "attack": 3,
+          "defense": 2,
+          "xg_for_home": 3,
+          "xg_against_home": 2,
+          "xg_for_away": 3,
+          "xg_against_away": 2
+        },
+        "matches": {
+          "history": 192,
+          "season": 19
+        },
+        "flags": {
+          "newly_promoted": false,
+          "few_matches": false,
+          "insufficient_history": false
+        }
+      },
+      "history": [
+        {
+          "date": "2026-07-16",
+          "last_match_date": "2026-05-24",
+          "season_matches": 0,
+          "elo": 1567.8483918671998,
+          "attack": 0.16439047974512422,
+          "defense": -0.2966626172144134,
+          "expected_goals": {
+            "home": {
+              "for": 1.857849865746424,
+              "against": 0.8755403310298178
+            },
+            "away": {
+              "for": 1.3575962210660455,
+              "against": 1.1981636816740915
+            }
+          },
+          "ranks": {
+            "elo": 4,
+            "attack": 4,
+            "defense": 1,
+            "xg_for_home": 4,
+            "xg_against_home": 1,
+            "xg_for_away": 4,
+            "xg_against_away": 1
+          }
+        },
+        {
+          "date": "2026-07-23",
+          "last_match_date": "2026-07-21",
+          "season_matches": 1,
+          "elo": 1573.5636262523165,
+          "attack": 0.1577284447281674,
+          "defense": -0.31812729612504964,
+          "expected_goals": {
+            "home": {
+              "for": 1.838099764173216,
+              "against": 0.8698851751579393
+            },
+            "away": {
+              "for": 1.3694146670540617,
+              "against": 1.167605235859842
+            }
+          },
+          "ranks": {
+            "elo": 3,
+            "attack": 4,
+            "defense": 1,
+            "xg_for_home": 4,
+            "xg_against_home": 1,
+            "xg_for_away": 4,
+            "xg_against_away": 1
+          }
+        },
+        {
+          "date": "2026-07-30",
+          "last_match_date": "2026-07-26",
+          "season_matches": 2,
+          "elo": 1572.2517028961763,
+          "attack": 0.15697028193113227,
+          "defense": -0.3139455767234758,
+          "expected_goals": {
+            "home": {
+              "for": 1.8204531073521808,
+              "against": 0.8689286124459414
+            },
+            "away": {
+              "for": 1.3611125544854084,
+              "against": 1.1621697172519843
+            }
+          },
+          "ranks": {
+            "elo": 3,
+            "attack": 4,
+            "defense": 1,
+            "xg_for_home": 4,
+            "xg_against_home": 1,
+            "xg_for_away": 4,
+            "xg_against_away": 1
+          }
+        },
+        {
+          "date": "2026-08-06",
+          "last_match_date": "2026-08-02",
+          "season_matches": 3,
+          "elo": 1578.5793697762676,
+          "attack": 0.15042195418757362,
+          "defense": -0.3323166761614434,
+          "expected_goals": {
+            "home": {
+              "for": 1.8281508878784765,
+              "against": 0.8665964689069523
+            },
+            "away": {
+              "for": 1.3728842521307656,
+              "against": 1.1539713574583983
+            }
+          },
+          "ranks": {
+            "elo": 3,
+            "attack": 5,
+            "defense": 1,
+            "xg_for_home": 5,
+            "xg_against_home": 1,
+            "xg_for_away": 5,
+            "xg_against_away": 1
+          }
+        },
+        {
+          "date": "2026-08-13",
+          "last_match_date": "2026-08-02",
+          "season_matches": 3,
+          "elo": 1578.5793697762676,
+          "attack": 0.1504219541875737,
+          "defense": -0.33231667616144306,
+          "expected_goals": {
+            "home": {
+              "for": 1.828150887878475,
+              "against": 0.8665964689069525
+            },
+            "away": {
+              "for": 1.3728842521307654,
+              "against": 1.1539713574583976
+            }
+          },
+          "ranks": {
+            "elo": 3,
+            "attack": 5,
+            "defense": 1,
+            "xg_for_home": 5,
+            "xg_against_home": 1,
+            "xg_for_away": 5,
+            "xg_against_away": 1
+          }
+        },
+        {
+          "date": "2026-08-20",
+          "last_match_date": "2026-08-17",
+          "season_matches": 4,
+          "elo": 1586.6957409118204,
+          "attack": 0.16767653183153428,
+          "defense": -0.3363658822284239,
+          "expected_goals": {
+            "home": {
+              "for": 1.8382645323280684,
+              "against": 0.848926291301558
+            },
+            "away": {
+              "for": 1.3738063366070914,
+              "against": 1.1359323729096888
+            }
+          },
+          "ranks": {
+            "elo": 3,
+            "attack": 4,
+            "defense": 1,
+            "xg_for_home": 4,
+            "xg_against_home": 1,
+            "xg_for_away": 4,
+            "xg_against_away": 1
+          }
+        },
+        {
+          "date": "2026-08-27",
+          "last_match_date": "2026-08-23",
+          "season_matches": 5,
+          "elo": 1591.3195271708892,
+          "attack": 0.1701309925003957,
+          "defense": -0.33722634813485713,
+          "expected_goals": {
+            "home": {
+              "for": 1.8466054194148676,
+              "against": 0.8477411375884484
+            },
+            "away": {
+              "for": 1.3768550385768297,
+              "against": 1.1369703673015978
+            }
+          },
+          "ranks": {
+            "elo": 2,
+            "attack": 4,
+            "defense": 1,
+            "xg_for_home": 4,
+            "xg_against_home": 1,
+            "xg_for_away": 4,
+            "xg_against_away": 1
+          }
+        },
+        {
+          "date": "2026-09-03",
+          "last_match_date": "2026-08-30",
+          "season_matches": 6,
+          "elo": 1596.806521625521,
+          "attack": 0.1692699383355596,
+          "defense": -0.3469478075394091,
+          "expected_goals": {
+            "home": {
+              "for": 1.8341791734930395,
+              "against": 0.8381204518472167
+            },
+            "away": {
+              "for": 1.3735121655710827,
+              "against": 1.1192205764100918
+            }
+          },
+          "ranks": {
+            "elo": 3,
+            "attack": 4,
+            "defense": 1,
+            "xg_for_home": 4,
+            "xg_against_home": 1,
+            "xg_for_away": 4,
+            "xg_against_away": 1
+          }
+        },
+        {
+          "date": "2026-09-10",
+          "last_match_date": "2026-09-06",
+          "season_matches": 6,
+          "elo": 1596.806521625521,
+          "attack": 0.1729963276732188,
+          "defense": -0.34212514574632774,
+          "expected_goals": {
+            "home": {
+              "for": 1.8239671683475926,
+              "against": 0.8423460659626929
+            },
+            "away": {
+              "for": 1.3789051980500449,
+              "against": 1.114225670390827
+            }
+          },
+          "ranks": {
+            "elo": 3,
+            "attack": 4,
+            "defense": 1,
+            "xg_for_home": 4,
+            "xg_against_home": 1,
+            "xg_for_away": 4,
+            "xg_against_away": 1
+          }
+        },
+        {
+          "date": "2026-09-17",
+          "last_match_date": "2026-09-15",
+          "season_matches": 7,
+          "elo": 1589.8455828997207,
+          "attack": 0.19850282158381694,
+          "defense": -0.30081151262684513,
+          "expected_goals": {
+            "home": {
+              "for": 1.8745278921371655,
+              "against": 0.87710791550952
+            },
+            "away": {
+              "for": 1.4142493581386428,
+              "against": 1.1625695585966827
+            }
+          },
+          "ranks": {
+            "elo": 3,
+            "attack": 3,
+            "defense": 1,
+            "xg_for_home": 3,
+            "xg_against_home": 1,
+            "xg_for_away": 3,
+            "xg_against_away": 1
+          }
+        },
+        {
+          "date": "2026-09-24",
+          "last_match_date": "2026-09-20",
+          "season_matches": 8,
+          "elo": 1589.3333232724308,
+          "attack": 0.20417926681608184,
+          "defense": -0.28410716927996377,
+          "expected_goals": {
+            "home": {
+              "for": 1.8886476293919336,
+              "against": 0.8929187477647024
+            },
+            "away": {
+              "for": 1.4240405774483917,
+              "against": 1.1842421507588927
+            }
+          },
+          "ranks": {
+            "elo": 3,
+            "attack": 2,
+            "defense": 1,
+            "xg_for_home": 2,
+            "xg_against_home": 1,
+            "xg_for_away": 2,
+            "xg_against_away": 1
+          }
+        },
+        {
+          "date": "2026-10-01",
+          "last_match_date": "2026-09-27",
+          "season_matches": 9,
+          "elo": 1596.6085247477426,
+          "attack": 0.21359867319641881,
+          "defense": -0.278348529933533,
+          "expected_goals": {
+            "home": {
+              "for": 1.931081194130675,
+              "against": 0.9180460285368583
+            },
+            "away": {
+              "for": 1.4691462078167266,
+              "against": 1.206701832412201
+            }
+          },
+          "ranks": {
+            "elo": 3,
+            "attack": 2,
+            "defense": 1,
+            "xg_for_home": 2,
+            "xg_against_home": 1,
+            "xg_for_away": 2,
+            "xg_against_away": 1
+          }
+        },
+        {
+          "date": "2026-10-08",
+          "last_match_date": "2026-09-27",
+          "season_matches": 9,
+          "elo": 1596.6085247477426,
+          "attack": 0.2135986731964192,
+          "defense": -0.27834852993353326,
+          "expected_goals": {
+            "home": {
+              "for": 1.9310811941306818,
+              "against": 0.9180460285368583
+            },
+            "away": {
+              "for": 1.4691462078167274,
+              "against": 1.2067018324122045
+            }
+          },
+          "ranks": {
+            "elo": 3,
+            "attack": 2,
+            "defense": 1,
+            "xg_for_home": 2,
+            "xg_against_home": 1,
+            "xg_for_away": 2,
+            "xg_against_away": 1
+          }
+        },
+        {
+          "date": "2026-10-15",
+          "last_match_date": "2026-10-11",
+          "season_matches": 10,
+          "elo": 1594.2692292312101,
+          "attack": 0.20269570539423107,
+          "defense": -0.28434146729111975,
+          "expected_goals": {
+            "home": {
+              "for": 1.9126481392507397,
+              "against": 0.9153926052437089
+            },
+            "away": {
+              "for": 1.4581587010874109,
+              "against": 1.2007087855372691
+            }
+          },
+          "ranks": {
+            "elo": 3,
+            "attack": 3,
+            "defense": 1,
+            "xg_for_home": 3,
+            "xg_against_home": 1,
+            "xg_for_away": 3,
+            "xg_against_away": 1
+          }
+        },
+        {
+          "date": "2026-10-22",
+          "last_match_date": "2026-10-21",
+          "season_matches": 12,
+          "elo": 1612.0876237763543,
+          "attack": 0.2711915941895333,
+          "defense": -0.24033920530220237,
+          "expected_goals": {
+            "home": {
+              "for": 2.0390686881766418,
+              "against": 0.964346442852643
+            },
+            "away": {
+              "for": 1.5744751324065636,
+              "against": 1.2489042193824824
+            }
+          },
+          "ranks": {
+            "elo": 1,
+            "attack": 2,
+            "defense": 2,
+            "xg_for_home": 2,
+            "xg_against_home": 2,
+            "xg_for_away": 2,
+            "xg_against_away": 2
+          }
+        },
+        {
+          "date": "2026-10-29",
+          "last_match_date": "2026-10-28",
+          "season_matches": 14,
+          "elo": 1600.3128368537305,
+          "attack": 0.2556924651416894,
+          "defense": -0.22524949511321085,
+          "expected_goals": {
+            "home": {
+              "for": 1.9949704429082407,
+              "against": 0.9806495441907057
+            },
+            "away": {
+              "for": 1.5530452973724442,
+              "against": 1.2596972276480418
+            }
+          },
+          "ranks": {
+            "elo": 2,
+            "attack": 3,
+            "defense": 3,
+            "xg_for_home": 3,
+            "xg_against_home": 3,
+            "xg_for_away": 3,
+            "xg_against_away": 3
+          }
+        },
+        {
+          "date": "2026-11-05",
+          "last_match_date": "2026-11-01",
+          "season_matches": 15,
+          "elo": 1599.767613998585,
+          "attack": 0.2532418079662377,
+          "defense": -0.2231317034491382,
+          "expected_goals": {
+            "home": {
+              "for": 2.014723810437351,
+              "against": 0.9907248583042879
+            },
+            "away": {
+              "for": 1.5621652578429865,
+              "against": 1.277737391480538
+            }
+          },
+          "ranks": {
+            "elo": 2,
+            "attack": 2,
+            "defense": 2,
+            "xg_for_home": 2,
+            "xg_against_home": 2,
+            "xg_for_away": 2,
+            "xg_against_away": 2
+          }
+        },
+        {
+          "date": "2026-11-12",
+          "last_match_date": "2026-11-08",
+          "season_matches": 16,
+          "elo": 1598.5995864076338,
+          "attack": 0.26150846137182726,
+          "defense": -0.21598959914227184,
+          "expected_goals": {
+            "home": {
+              "for": 2.019837225743069,
+              "against": 1.0005599446735822
+            },
+            "away": {
+              "for": 1.5800360824435942,
+              "against": 1.2790646019384648
+            }
+          },
+          "ranks": {
+            "elo": 3,
+            "attack": 3,
+            "defense": 2,
+            "xg_for_home": 3,
+            "xg_against_home": 2,
+            "xg_for_away": 3,
+            "xg_against_away": 2
+          }
+        },
+        {
+          "date": "2026-11-19",
+          "last_match_date": "2026-11-14",
+          "season_matches": 16,
+          "elo": 1598.5995864076338,
+          "attack": 0.2632764480103998,
+          "defense": -0.21476320841401744,
+          "expected_goals": {
+            "home": {
+              "for": 2.0194296620163352,
+              "against": 1.000827514651599
+            },
+            "away": {
+              "for": 1.5813438932903803,
+              "against": 1.2780906026987735
+            }
+          },
+          "ranks": {
+            "elo": 3,
+            "attack": 3,
+            "defense": 2,
+            "xg_for_home": 3,
+            "xg_against_home": 2,
+            "xg_for_away": 3,
+            "xg_against_away": 2
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "last_match_date": "2026-11-25",
+          "season_matches": 18,
+          "elo": 1588.6668040403936,
+          "attack": 0.24171445738391203,
+          "defense": -0.23293321370977338,
+          "expected_goals": {
+            "home": {
+              "for": 1.9634960063528089,
+              "against": 0.9738277846615181
+            },
+            "away": {
+              "for": 1.53337023749952,
+              "against": 1.2469962695874306
+            }
+          },
+          "ranks": {
+            "elo": 4,
+            "attack": 3,
+            "defense": 2,
+            "xg_for_home": 3,
+            "xg_against_home": 2,
+            "xg_for_away": 3,
+            "xg_against_away": 2
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "last_match_date": "2026-12-02",
+          "season_matches": 19,
+          "elo": 1574.8350302365536,
+          "attack": 0.2218913253223313,
+          "defense": -0.2255250672252669,
+          "expected_goals": {
+            "home": {
+              "for": 1.9267139876171884,
+              "against": 0.9872867494203501
+            },
+            "away": {
+              "for": 1.5128572117191723,
+              "against": 1.2573686235303472
+            }
+          },
+          "ranks": {
+            "elo": 4,
+            "attack": 3,
+            "defense": 2,
+            "xg_for_home": 3,
+            "xg_against_home": 2,
+            "xg_for_away": 3,
+            "xg_against_away": 2
+          }
+        },
+        {
+          "date": "2026-12-06",
+          "last_match_date": "2026-12-05",
+          "season_matches": 19,
+          "elo": 1574.8350302365536,
+          "attack": 0.22474746654307615,
+          "defense": -0.221776301951879,
+          "expected_goals": {
+            "home": {
+              "for": 1.9301085384390921,
+              "against": 0.986791607281254
+            },
+            "away": {
+              "for": 1.5106882458268558,
+              "against": 1.2607597312912944
+            }
+          },
+          "ranks": {
+            "elo": 4,
+            "attack": 3,
+            "defense": 2,
+            "xg_for_home": 3,
+            "xg_against_home": 2,
+            "xg_for_away": 3,
+            "xg_against_away": 2
+          }
+        }
+      ]
+    },
+    "stats": {
+      "total": {
+        "matches": 19,
+        "withStats": 19,
+        "withoutStats": 0,
+        "measures": {
+          "goalsFor": {
+            "average": 2,
+            "matches": 19,
+            "leagueAverage": 1.475609756097561
+          },
+          "goalsAgainst": {
+            "average": 1.368421052631579,
+            "matches": 19,
+            "leagueAverage": 1.475609756097561
+          },
+          "xgFor": {
+            "average": 1.7984210526315783,
+            "matches": 19,
+            "leagueAverage": 1.4752760736196313
+          },
+          "xgAgainst": {
+            "average": 1.4305263157894736,
+            "matches": 19,
+            "leagueAverage": 1.4752760736196313
+          },
+          "shots": {
+            "average": 18.36842105263158,
+            "matches": 19,
+            "leagueAverage": 14.637195121951219
+          },
+          "shotsOnTarget": {
+            "average": 6.842105263157895,
+            "matches": 19,
+            "leagueAverage": 4.978658536585366
+          },
+          "corners": {
+            "average": 6.2631578947368425,
+            "matches": 19,
+            "leagueAverage": 5.475609756097561
+          },
+          "cards": {
+            "average": 2.473684210526316,
+            "matches": 19,
+            "leagueAverage": 2.1189024390243905
+          },
+          "fouls": {
+            "average": 13.789473684210526,
+            "matches": 19,
+            "leagueAverage": 12.042682926829269
+          },
+          "possession": {
+            "average": 55.421052631578945,
+            "matches": 19,
+            "leagueAverage": 50
+          }
+        }
+      },
+      "home": {
+        "matches": 9,
+        "withStats": 9,
+        "withoutStats": 0,
+        "measures": {
+          "goalsFor": {
+            "average": 1.6666666666666667,
+            "matches": 9,
+            "leagueAverage": 1.5426829268292683
+          },
+          "goalsAgainst": {
+            "average": 1.1111111111111112,
+            "matches": 9,
+            "leagueAverage": 1.4085365853658536
+          },
+          "xgFor": {
+            "average": 1.5966666666666667,
+            "matches": 9,
+            "leagueAverage": 1.5333742331288343
+          },
+          "xgAgainst": {
+            "average": 1.3766666666666667,
+            "matches": 9,
+            "leagueAverage": 1.4171779141104304
+          },
+          "shots": {
+            "average": 19.444444444444443,
+            "matches": 9,
+            "leagueAverage": 15.951219512195122
+          },
+          "shotsOnTarget": {
+            "average": 6.333333333333333,
+            "matches": 9,
+            "leagueAverage": 5.304878048780488
+          },
+          "corners": {
+            "average": 5.777777777777778,
+            "matches": 9,
+            "leagueAverage": 6.146341463414634
+          },
+          "cards": {
+            "average": 1.7777777777777777,
+            "matches": 9,
+            "leagueAverage": 2.024390243902439
+          },
+          "fouls": {
+            "average": 13.11111111111111,
+            "matches": 9,
+            "leagueAverage": 12.03048780487805
+          },
+          "possession": {
+            "average": 56.666666666666664,
+            "matches": 9,
+            "leagueAverage": 52.292682926829265
+          }
+        }
+      },
+      "away": {
+        "matches": 10,
+        "withStats": 10,
+        "withoutStats": 0,
+        "measures": {
+          "goalsFor": {
+            "average": 2.3,
+            "matches": 10,
+            "leagueAverage": 1.4085365853658536
+          },
+          "goalsAgainst": {
+            "average": 1.6,
+            "matches": 10,
+            "leagueAverage": 1.5426829268292683
+          },
+          "xgFor": {
+            "average": 1.98,
+            "matches": 10,
+            "leagueAverage": 1.4171779141104304
+          },
+          "xgAgainst": {
+            "average": 1.479,
+            "matches": 10,
+            "leagueAverage": 1.5333742331288343
+          },
+          "shots": {
+            "average": 17.4,
+            "matches": 10,
+            "leagueAverage": 13.323170731707316
+          },
+          "shotsOnTarget": {
+            "average": 7.3,
+            "matches": 10,
+            "leagueAverage": 4.652439024390244
+          },
+          "corners": {
+            "average": 6.7,
+            "matches": 10,
+            "leagueAverage": 4.804878048780488
+          },
+          "cards": {
+            "average": 3.1,
+            "matches": 10,
+            "leagueAverage": 2.2134146341463414
+          },
+          "fouls": {
+            "average": 14.4,
+            "matches": 10,
+            "leagueAverage": 12.054878048780488
+          },
+          "possession": {
+            "average": 54.3,
+            "matches": 10,
+            "leagueAverage": 47.707317073170735
+          }
+        }
+      }
+    },
+    "form": {
+      "league": [
+        {
+          "fixtureId": "6950",
+          "date": "2026-11-29T03:10:00.000Z",
+          "competition": {
+            "id": 262,
+            "name": "Liga MX"
+          },
+          "opponent": {
+            "apiFootballId": 2282,
+            "id": 18,
+            "name": "Monterrey",
+            "logo": "https://media.api-sports.io/football/teams/2282.png"
+          },
+          "venue": "home",
+          "score": {
+            "home": 0,
+            "away": 2
+          },
+          "penalties": null,
+          "result": "P",
+          "resultText": "Perdió"
+        },
+        {
+          "fixtureId": "6946",
+          "date": "2026-11-26T03:10:00.000Z",
+          "competition": {
+            "id": 262,
+            "name": "Liga MX"
+          },
+          "opponent": {
+            "apiFootballId": 2282,
+            "id": 18,
+            "name": "Monterrey",
+            "logo": "https://media.api-sports.io/football/teams/2282.png"
+          },
+          "venue": "away",
+          "score": {
+            "home": 0,
+            "away": 0
+          },
+          "penalties": null,
+          "result": "E",
+          "resultText": "Empató"
+        },
+        {
+          "fixtureId": "6942",
+          "date": "2026-11-22T03:00:00.000Z",
+          "competition": {
+            "id": 262,
+            "name": "Liga MX"
+          },
+          "opponent": {
+            "apiFootballId": 2279,
+            "id": 11,
+            "name": "Tigres UANL",
+            "logo": "https://media.api-sports.io/football/teams/2279.png"
+          },
+          "venue": "away",
+          "score": {
+            "home": 1,
+            "away": 0
+          },
+          "penalties": null,
+          "result": "P",
+          "resultText": "Perdió"
+        },
+        {
+          "fixtureId": "6932",
+          "date": "2026-11-08T03:10:00.000Z",
+          "competition": {
+            "id": 262,
+            "name": "Liga MX"
+          },
+          "opponent": {
+            "apiFootballId": 2286,
+            "id": 15,
+            "name": "U.N.A.M. - Pumas",
+            "logo": "https://media.api-sports.io/football/teams/2286.png"
+          },
+          "venue": "away",
+          "score": {
+            "home": 2,
+            "away": 2
+          },
+          "penalties": null,
+          "result": "E",
+          "resultText": "Empató"
+        },
+        {
+          "fixtureId": "6923",
+          "date": "2026-11-01T03:10:00.000Z",
+          "competition": {
+            "id": 262,
+            "name": "Liga MX"
+          },
+          "opponent": {
+            "apiFootballId": 2281,
+            "id": 10,
+            "name": "Toluca",
+            "logo": "https://media.api-sports.io/football/teams/2281.png"
+          },
+          "venue": "home",
+          "score": {
+            "home": 2,
+            "away": 2
+          },
+          "penalties": null,
+          "result": "E",
+          "resultText": "Empató"
+        }
+      ],
+      "allCompetitions": [
+        {
+          "fixtureId": "6950",
+          "date": "2026-11-29T03:10:00.000Z",
+          "competition": {
+            "id": 262,
+            "name": "Liga MX"
+          },
+          "opponent": {
+            "apiFootballId": 2282,
+            "id": 18,
+            "name": "Monterrey",
+            "logo": "https://media.api-sports.io/football/teams/2282.png"
+          },
+          "venue": "home",
+          "score": {
+            "home": 0,
+            "away": 2
+          },
+          "penalties": null,
+          "result": "P",
+          "resultText": "Perdió"
+        },
+        {
+          "fixtureId": "6946",
+          "date": "2026-11-26T03:10:00.000Z",
+          "competition": {
+            "id": 262,
+            "name": "Liga MX"
+          },
+          "opponent": {
+            "apiFootballId": 2282,
+            "id": 18,
+            "name": "Monterrey",
+            "logo": "https://media.api-sports.io/football/teams/2282.png"
+          },
+          "venue": "away",
+          "score": {
+            "home": 0,
+            "away": 0
+          },
+          "penalties": null,
+          "result": "E",
+          "resultText": "Empató"
+        },
+        {
+          "fixtureId": "6942",
+          "date": "2026-11-22T03:00:00.000Z",
+          "competition": {
+            "id": 262,
+            "name": "Liga MX"
+          },
+          "opponent": {
+            "apiFootballId": 2279,
+            "id": 11,
+            "name": "Tigres UANL",
+            "logo": "https://media.api-sports.io/football/teams/2279.png"
+          },
+          "venue": "away",
+          "score": {
+            "home": 1,
+            "away": 0
+          },
+          "penalties": null,
+          "result": "P",
+          "resultText": "Perdió"
+        },
+        {
+          "fixtureId": "6932",
+          "date": "2026-11-08T03:10:00.000Z",
+          "competition": {
+            "id": 262,
+            "name": "Liga MX"
+          },
+          "opponent": {
+            "apiFootballId": 2286,
+            "id": 15,
+            "name": "U.N.A.M. - Pumas",
+            "logo": "https://media.api-sports.io/football/teams/2286.png"
+          },
+          "venue": "away",
+          "score": {
+            "home": 2,
+            "away": 2
+          },
+          "penalties": null,
+          "result": "E",
+          "resultText": "Empató"
+        },
+        {
+          "fixtureId": "6923",
+          "date": "2026-11-01T03:10:00.000Z",
+          "competition": {
+            "id": 262,
+            "name": "Liga MX"
+          },
+          "opponent": {
+            "apiFootballId": 2281,
+            "id": 10,
+            "name": "Toluca",
+            "logo": "https://media.api-sports.io/football/teams/2281.png"
+          },
+          "venue": "home",
+          "score": {
+            "home": 2,
+            "away": 2
+          },
+          "penalties": null,
+          "result": "E",
+          "resultText": "Empató"
+        }
+      ],
+      "allCompetitionsReason": null
+    },
+    "standing": {
+      "group": "Liga MX: Apertura",
+      "fetchedAt": "2026-12-06T23:16:44.857Z",
+      "rank": 3,
+      "points": 30,
+      "played": 17,
+      "win": 8,
+      "draw": 6,
+      "lose": 3,
+      "goalsFor": 38,
+      "goalsAgainst": 24,
+      "goalsDiff": 14,
+      "form": "LDDDL",
+      "description": "Promotion - Liga MX (Apertura - Play Offs: Quarter-finals)"
+    },
+    "standingReason": null
+  },
+  "modelLeague": {
+    "league": {
+      "api_football_id": 262,
+      "name": "Liga MX",
+      "season": 2026,
+      "model_version": "elo-k15-ha20-reg0.25_dc-xi0.002-l2_10_t2023",
+      "cutoff_date": "2026-12-06",
+      "cutoff_rule": "Solo partidos jugados antes de esta fecha (fecha local de México).",
+      "history_matches": 1523,
+      "last_match_date": "2026-12-05",
+      "season_matches_played": 164,
+      "home_advantage": {
+        "single_for_league": true,
+        "dixon_coles_log": 0.24501089994517689,
+        "dixon_coles_multiplier": 1.277635239283054,
+        "elo_points": 20,
+        "note": "El modelo usa una sola ventaja de local para toda la liga; no hay ventaja propia por equipo."
+      },
+      "dixon_coles": {
+        "mu": 0.19888633489087196,
+        "home": 0.24501089994517689,
+        "rho": -0.05809825538812975
+      },
+      "averages": {
+        "elo": 1504.3193648389215,
+        "attack": 0.009593567713362113,
+        "defense": -0.011068462510393262,
+        "model_goals_average_teams": {
+          "home": 1.556472962490452,
+          "away": 1.2182451725140802
+        },
+        "observed_season": {
+          "matches": 164,
+          "home_goals": 1.5426829268292683,
+          "away_goals": 1.4085365853658536
+        }
+      },
+      "thresholds": {
+        "few_matches": 5,
+        "min_team_matches": 10
+      }
+    },
+    "nTeams": 18,
+    "history": {
+      "api_football_id": 262,
+      "name": "Liga MX",
+      "season": 2026,
+      "model_version": "elo-k15-ha20-reg0.25_dc-xi0.002-l2_10_t2023",
+      "cutoff_date": "2026-12-06",
+      "cutoff_rule": "Solo partidos jugados antes de esta fecha (fecha local de México).",
+      "frequency": "cada 7 días desde el primer partido de la temporada",
+      "point_rule": "Cada punto usa solo partidos jugados antes de su fecha, con el mismo ajuste que /predictions.",
+      "n_points": 22
+    },
+    "definitions": {
+      "elo": {
+        "title": "Elo",
+        "text": "Puntuación de fuerza general del equipo. Sube al ganar y baja al perder, más cuando el resultado sorprende (ganarle a un equipo fuerte suma más que ganarle a uno débil) y más con goleadas. 1500 es el promedio; 100 puntos de diferencia equivalen, más o menos, a que el más fuerte saque 64 % de los puntos en cancha neutral. Al empezar cada temporada todos se acercan un poco a 1500."
+      },
+      "attack": {
+        "title": "Ataque",
+        "text": "Cuántos goles anota el equipo comparado con un equipo promedio de la liga, según el modelo Dixon-Coles. 0 es promedio; por encima de 0 anota más (0.20 ≈ 22 % más goles) y por debajo anota menos. Pesa más lo reciente: un partido de hace un año cuenta la mitad que uno de esta semana, aproximadamente."
+      },
+      "defense": {
+        "title": "Defensa",
+        "text": "Cuántos goles recibe el equipo comparado con un equipo promedio. 0 es promedio; aquí MÁS BAJO ES MEJOR: −0.20 ≈ 18 % menos goles en contra y +0.20 ≈ 22 % más. Por eso la mejor defensa es la del número más negativo."
+      },
+      "expected_goals_vs_average": {
+        "title": "Goles esperados contra un rival promedio",
+        "text": "Goles que el modelo espera que el equipo anote («a favor») y reciba («en contra») en un partido contra un rival con el ataque y la defensa promedio de los equipos de la liga esta temporada, de local y de visitante. Permite comparar a dos equipos en la misma escala, sin depender de contra quién jueguen."
+      },
+      "home_advantage": {
+        "title": "Ventaja de local",
+        "text": "Cuánto ayuda jugar en casa. El modelo usa una sola ventaja para toda la liga, igual para todos los equipos: en Dixon-Coles es un multiplicador de los goles del local (por ejemplo 1.25 = 25 % más goles que en cancha neutral) y en Elo son puntos que se suman al local al calcular el resultado esperado. Por eso la diferencia entre los goles esperados de local y de visitante de un equipo es la misma proporción para todos."
+      },
+      "rank": {
+        "title": "Posición",
+        "text": "Lugar del equipo entre los de la liga en cada medida; 1 = mejor (más Elo, más ataque, defensa más baja, más goles a favor, menos goles en contra). Los empates comparten lugar."
+      },
+      "cutoff": {
+        "title": "Fecha de corte",
+        "text": "Los números usan solo partidos jugados antes de esa fecha. Son los mismos con los que se predicen los partidos de ese día."
+      }
+    }
+  },
+  "modelStatus": {
+    "available": true,
+    "date": "2026-12-06",
+    "reason": null,
+    "historyReason": null
+  },
+  "headToHead": {
+    "matches": [
+      {
+        "fixtureId": "6857",
+        "date": "2026-09-13T03:15:00.000Z",
+        "competition": {
+          "id": 262,
+          "name": "Liga MX"
+        },
+        "home": {
+          "id": 13,
+          "name": "Cruz Azul"
+        },
+        "away": {
+          "id": 8,
+          "name": "Club America"
+        },
+        "score": {
+          "home": 4,
+          "away": 3
+        },
+        "penalties": null,
+        "winner": "teamA"
+      },
+      {
+        "fixtureId": "6748",
+        "date": "2026-04-12T03:05:00.000Z",
+        "competition": {
+          "id": 262,
+          "name": "Liga MX"
+        },
+        "home": {
+          "id": 8,
+          "name": "Club America"
+        },
+        "away": {
+          "id": 13,
+          "name": "Cruz Azul"
+        },
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "penalties": null,
+        "winner": null
+      },
+      {
+        "fixtureId": "6571",
+        "date": "2025-10-19T03:05:00.000Z",
+        "competition": {
+          "id": 262,
+          "name": "Liga MX"
+        },
+        "home": {
+          "id": 13,
+          "name": "Cruz Azul"
+        },
+        "away": {
+          "id": 8,
+          "name": "Club America"
+        },
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "penalties": null,
+        "winner": "teamA"
+      },
+      {
+        "fixtureId": "338",
+        "date": "2025-05-19T01:15:00.000Z",
+        "competition": {
+          "id": 262,
+          "name": "Liga MX"
+        },
+        "home": {
+          "id": 8,
+          "name": "Club America"
+        },
+        "away": {
+          "id": 13,
+          "name": "Cruz Azul"
+        },
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "penalties": null,
+        "winner": "teamB"
+      },
+      {
+        "fixtureId": "336",
+        "date": "2025-05-16T02:00:00.000Z",
+        "competition": {
+          "id": 262,
+          "name": "Liga MX"
+        },
+        "home": {
+          "id": 13,
+          "name": "Cruz Azul"
+        },
+        "away": {
+          "id": 8,
+          "name": "Club America"
+        },
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "penalties": null,
+        "winner": "teamA"
+      },
+      {
+        "fixtureId": "304",
+        "date": "2025-04-13T03:15:00.000Z",
+        "competition": {
+          "id": 262,
+          "name": "Liga MX"
+        },
+        "home": {
+          "id": 8,
+          "name": "Club America"
+        },
+        "away": {
+          "id": 13,
+          "name": "Cruz Azul"
+        },
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "penalties": null,
+        "winner": null
+      },
+      {
+        "fixtureId": "11064",
+        "date": "2025-04-09T03:30:00.000Z",
+        "competition": {
+          "id": 16,
+          "name": "CONCACAF Champions League"
+        },
+        "home": {
+          "id": 13,
+          "name": "Cruz Azul"
+        },
+        "away": {
+          "id": 8,
+          "name": "Club America"
+        },
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "penalties": null,
+        "winner": "teamA"
+      },
+      {
+        "fixtureId": "11063",
+        "date": "2025-04-02T01:15:00.000Z",
+        "competition": {
+          "id": 16,
+          "name": "CONCACAF Champions League"
+        },
+        "home": {
+          "id": 8,
+          "name": "Club America"
+        },
+        "away": {
+          "id": 13,
+          "name": "Cruz Azul"
+        },
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "penalties": null,
+        "winner": null
+      },
+      {
+        "fixtureId": "168",
+        "date": "2024-12-09T01:00:00.000Z",
+        "competition": {
+          "id": 262,
+          "name": "Liga MX"
+        },
+        "home": {
+          "id": 13,
+          "name": "Cruz Azul"
+        },
+        "away": {
+          "id": 8,
+          "name": "Club America"
+        },
+        "score": {
+          "home": 3,
+          "away": 4
+        },
+        "penalties": null,
+        "winner": "teamB"
+      },
+      {
+        "fixtureId": "166",
+        "date": "2024-12-06T02:00:00.000Z",
+        "competition": {
+          "id": 262,
+          "name": "Liga MX"
+        },
+        "home": {
+          "id": 8,
+          "name": "Club America"
+        },
+        "away": {
+          "id": 13,
+          "name": "Cruz Azul"
+        },
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "penalties": null,
+        "winner": null
+      }
+    ],
+    "summary": {
+      "matches": 10,
+      "teamAWins": 4,
+      "teamBWins": 2,
+      "draws": 4,
+      "goals": {
+        "teamA": 14,
+        "teamB": 12
+      }
+    },
+    "fetchedAt": null
+  },
+  "measures": [
+    {
+      "key": "goalsFor",
+      "label": "Goles a favor",
+      "direction": "higher"
+    },
+    {
+      "key": "goalsAgainst",
+      "label": "Goles en contra",
+      "direction": "lower"
+    },
+    {
+      "key": "xgFor",
+      "label": "xG a favor",
+      "direction": "higher"
+    },
+    {
+      "key": "xgAgainst",
+      "label": "xG en contra",
+      "direction": "lower"
+    },
+    {
+      "key": "shots",
+      "label": "Tiros",
+      "direction": "higher"
+    },
+    {
+      "key": "shotsOnTarget",
+      "label": "Tiros a puerta",
+      "direction": "higher"
+    },
+    {
+      "key": "corners",
+      "label": "Córners",
+      "direction": "higher"
+    },
+    {
+      "key": "cards",
+      "label": "Tarjetas (amarillas + rojas)",
+      "direction": "neutral"
+    },
+    {
+      "key": "fouls",
+      "label": "Faltas",
+      "direction": "neutral"
+    },
+    {
+      "key": "possession",
+      "label": "Posesión (%)",
+      "direction": "neutral"
+    }
+  ],
+  "comparison": {
+    "total": {
+      "goalsFor": "teamA",
+      "goalsAgainst": "teamB",
+      "xgFor": "teamA",
+      "xgAgainst": "teamA",
+      "shots": "teamB",
+      "shotsOnTarget": "teamB",
+      "corners": "teamB",
+      "cards": null,
+      "fouls": null,
+      "possession": null
+    },
+    "home": {
+      "goalsFor": "teamA",
+      "goalsAgainst": "teamB",
+      "xgFor": "teamA",
+      "xgAgainst": "teamB",
+      "shots": "teamB",
+      "shotsOnTarget": "teamA",
+      "corners": "teamB",
+      "cards": null,
+      "fouls": null,
+      "possession": null
+    },
+    "away": {
+      "goalsFor": "teamB",
+      "goalsAgainst": "teamA",
+      "xgFor": "teamB",
+      "xgAgainst": "teamA",
+      "shots": "teamA",
+      "shotsOnTarget": "teamB",
+      "corners": "teamB",
+      "cards": null,
+      "fouls": null,
+      "possession": null
+    }
+  },
+  "definitions": {
+    "stats": "Promedios por partido en la liga y la temporada actual, con los partidos terminados (incluye liguilla o playoffs de la liga, por eso pueden ser más que los jugados en la tabla) y las estadísticas guardadas (fixture_team_stats). Cada medida promedia solo los partidos que tienen ese dato; su campo matches dice cuántos fueron.",
+    "last": "last=5 o 10: total usa los últimos 5 o 10 partidos del equipo; home y away, sus últimos 5 o 10 como local y como visitante. last=season (por defecto): todos los de la temporada.",
+    "withoutStats": "Partidos usados sin estadísticas guardadas: cuentan en goles a favor y en contra, pero no en las demás medidas.",
+    "goals": "Goles del partido tal como terminó (incluye tiempo extra; la tanda de penales no cuenta).",
+    "xg": "xG (goles esperados) según API-Football, cuando lo trae. En contra es el xG del rival en ese partido.",
+    "cards": "Tarjetas = amarillas + rojas, igual que el modelo y la bitácora de mercados. Si falta una de las dos, el partido no cuenta en esa medida.",
+    "possession": "Porcentaje de posesión (0 a 100).",
+    "leagueAverage": "Promedio por equipo y partido de toda la liga en la misma temporada (sin el filtro last): en total, todos los equipos; en home, los locales; en away, los visitantes.",
+    "comparison": "teamA o teamB es el que está mejor en esa medida: mayor es mejor en goles a favor, xG a favor, tiros, tiros a puerta y córners; menor es mejor en goles y xG en contra. equal si son iguales. Tarjetas, faltas y posesión son neutrales (null), igual que cuando falta el dato de alguno.",
+    "form": "Resultado según los goles del partido: un partido definido en penales cuenta como empate. league son los últimos 5 en la liga (pueden ser de la temporada anterior); allCompetitions, los últimos 5 en cualquier competición, solo si ya se descargaron todos los partidos del equipo de esta temporada.",
+    "standing": "De la tabla de posiciones guardada de la temporada actual (la sincronización la descarga como máximo cada 3 h). En Liga MX, la del torneo del último partido jugado.",
+    "headToHead": "Últimos 10 enfrentamientos guardados entre los dos, en cualquier competición; los mismos que muestra el análisis del partido. No se piden a API-Football: los descarga la tarea de enriquecimiento (fetchedAt), así que de un par que nunca se ha descargado solo aparecen los partidos ya guardados.",
+    "model": "Datos de /ratings y /ratings/history del servicio de modelos con los partidos jugados antes de hoy (hora de México). Se guardan en caché por liga y día. Si el servicio no responde, model es null y modelStatus.reason dice por qué; el resto de la respuesta no cambia."
+  }
+}

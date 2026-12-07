@@ -1,0 +1,140 @@
+{
+  "league": {
+    "id": 262,
+    "name": "Liga MX"
+  },
+  "season": {
+    "year": 2026,
+    "label": "Apertura 2026"
+  },
+  "standingsGroup": "Liga MX: Apertura",
+  "standingsFetchedAt": "2026-12-06T23:16:44.857Z",
+  "teams": [
+    {
+      "apiFootballId": 2312,
+      "id": 141,
+      "name": "Atlante FC",
+      "logo": "https://media.api-sports.io/football/teams/2312.png",
+      "rank": 17
+    },
+    {
+      "apiFootballId": 2283,
+      "id": 6,
+      "name": "Atlas",
+      "logo": "https://media.api-sports.io/football/teams/2283.png",
+      "rank": 4
+    },
+    {
+      "apiFootballId": 2314,
+      "id": 7,
+      "name": "Atletico San Luis",
+      "logo": "https://media.api-sports.io/football/teams/2314.png",
+      "rank": 14
+    },
+    {
+      "apiFootballId": 2292,
+      "id": 17,
+      "name": "CF Pachuca",
+      "logo": "https://media.api-sports.io/football/teams/2292.png",
+      "rank": 8
+    },
+    {
+      "apiFootballId": 2287,
+      "id": 8,
+      "name": "Club America",
+      "logo": "https://media.api-sports.io/football/teams/2287.png",
+      "rank": 3
+    },
+    {
+      "apiFootballId": 2290,
+      "id": 3,
+      "name": "Club Queretaro",
+      "logo": "https://media.api-sports.io/football/teams/2290.png",
+      "rank": 12
+    },
+    {
+      "apiFootballId": 2280,
+      "id": 4,
+      "name": "Club Tijuana",
+      "logo": "https://media.api-sports.io/football/teams/2280.png",
+      "rank": 9
+    },
+    {
+      "apiFootballId": 2295,
+      "id": 13,
+      "name": "Cruz Azul",
+      "logo": "https://media.api-sports.io/football/teams/2295.png",
+      "rank": 2
+    },
+    {
+      "apiFootballId": 2298,
+      "id": 5,
+      "name": "FC Juarez",
+      "logo": "https://media.api-sports.io/football/teams/2298.png",
+      "rank": 18
+    },
+    {
+      "apiFootballId": 2278,
+      "id": 9,
+      "name": "Guadalajara Chivas",
+      "logo": "https://media.api-sports.io/football/teams/2278.png",
+      "rank": 1
+    },
+    {
+      "apiFootballId": 2289,
+      "id": 16,
+      "name": "Leon",
+      "logo": "https://media.api-sports.io/football/teams/2289.png",
+      "rank": 7
+    },
+    {
+      "apiFootballId": 2282,
+      "id": 18,
+      "name": "Monterrey",
+      "logo": "https://media.api-sports.io/football/teams/2282.png",
+      "rank": 6
+    },
+    {
+      "apiFootballId": 2288,
+      "id": 12,
+      "name": "Necaxa",
+      "logo": "https://media.api-sports.io/football/teams/2288.png",
+      "rank": 16
+    },
+    {
+      "apiFootballId": 2291,
+      "id": 1,
+      "name": "Puebla",
+      "logo": "https://media.api-sports.io/football/teams/2291.png",
+      "rank": 13
+    },
+    {
+      "apiFootballId": 2285,
+      "id": 2,
+      "name": "Santos Laguna",
+      "logo": "https://media.api-sports.io/football/teams/2285.png",
+      "rank": 10
+    },
+    {
+      "apiFootballId": 2279,
+      "id": 11,
+      "name": "Tigres UANL",
+      "logo": "https://media.api-sports.io/football/teams/2279.png",
+      "rank": 15
+    },
+    {
+      "apiFootballId": 2281,
+      "id": 10,
+      "name": "Toluca",
+      "logo": "https://media.api-sports.io/football/teams/2281.png",
+      "rank": 5
+    },
+    {
+      "apiFootballId": 2286,
+      "id": 15,
+      "name": "U.N.A.M. - Pumas",
+      "logo": "https://media.api-sports.io/football/teams/2286.png",
+      "rank": 11
+    }
+  ]
+}
