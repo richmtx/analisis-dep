@@ -4,7 +4,11 @@
 .note { font-size: var(--text-xs); color: var(--color-text-muted); }
 
 /* ---------- Volver ---------- */
-.back { margin-bottom: var(--space-3); }
+.top-links {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 0 var(--space-4); margin-bottom: var(--space-3);
+}
+.compare-link { padding: 0 0 0 var(--space-2); }
 .back-link {
   display: inline-flex; align-items: center; gap: var(--space-1);
   min-height: var(--touch-min); padding: 0 var(--space-2) 0 0;

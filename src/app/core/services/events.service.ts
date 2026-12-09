@@ -3,6 +3,9 @@ import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import {
+  CompareLast,
+  CompareResponse,
+  CompareTeamsResponse,
   DailyBoard,
   EventAnalysis,
   FullAnalysis,
@@ -110,5 +113,18 @@ export class EventsService {
     let params = new HttpParams();
     if (league != null) params = params.set('league', league);
     return this.http.get<PerformanceResponse>(`${this.baseUrl}/performance`, { params });
+  }
+
+  /** Equipos de la temporada actual de una liga, para los selectores de la comparativa. */
+  getCompareTeams(league: number): Observable<CompareTeamsResponse> {
+    return this.http.get<CompareTeamsResponse>(`${this.baseUrl}/compare/teams`, {
+      params: new HttpParams().set('league', league),
+    });
+  }
+
+  /** Comparativa de dos equipos de la misma liga (ids de API-Football). */
+  getCompare(league: number, teamA: number, teamB: number, last: CompareLast): Observable<CompareResponse> {
+    const params = new HttpParams().set('league', league).set('teamA', teamA).set('teamB', teamB).set('last', last);
+    return this.http.get<CompareResponse>(`${this.baseUrl}/compare`, { params });
   }
 }

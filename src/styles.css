@@ -60,6 +60,12 @@
   --color-team-home: var(--seg-home);
   --color-team-away: var(--seg-away);
 
+  /* Comparativa de dos equipos: A naranja y B claro neutro en toda la página (nunca rojo,
+     que se lee como "malo"). Texto encima: el principal (≥7.8:1 sobre los dos). */
+  --color-team-a: var(--palette-secondary);
+  --color-team-b: color-mix(in srgb, var(--palette-primary) 18%, white);
+  --color-on-team: var(--palette-primary);
+
   --shadow-color: color-mix(in srgb, var(--palette-primary) 70%, transparent);
 
   /* Tipografía */

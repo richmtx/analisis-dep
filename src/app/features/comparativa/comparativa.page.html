@@ -1,0 +1,472 @@
+<header class="intro">
+  <h1>Comparativa de equipos</h1>
+  <p class="lead">
+    Esto no es un pronóstico de quién ganaría: compara la fuerza y las estadísticas de cada equipo.
+  </p>
+</header>
+
+<app-estimate-notice class="notice">
+  Los números describen lo que ya jugaron los equipos y cómo los mide el modelo.
+</app-estimate-notice>
+
+<app-league-tabs
+  class="league"
+  [leagues]="leagues()"
+  [activeId]="league()"
+  [loading]="!leagues()"
+  controls="cmp-panel"
+  (leagueChange)="setLeague($event)"
+/>
+
+<div id="cmp-panel" class="panel" role="tabpanel" [attr.aria-label]="'Comparativa · ' + leagueName()" [attr.aria-busy]="loading() || teamsLoading()">
+  <!-- Selectores de equipo -->
+  <section class="surface pickers" aria-label="Equipos a comparar">
+    <app-team-picker
+      class="picker"
+      side="a"
+      label="Equipo A"
+      otherLabel="el equipo B"
+      [teams]="teamList()"
+      [value]="a()"
+      [otherValue]="b()"
+      [loading]="teamsLoading()"
+      (teamChange)="setTeam('a', $event)"
+    />
+    <button
+      type="button"
+      class="icon-btn swap"
+      [disabled]="a() == null && b() == null"
+      aria-label="Intercambiar equipo A y equipo B"
+      title="Intercambiar equipos"
+      (click)="swap()"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M7 4 3 8l4 4" /><path d="M3 8h14" /><path d="m17 20 4-4-4-4" /><path d="M21 16H7" />
+      </svg>
+    </button>
+    <app-team-picker
+      class="picker"
+      side="b"
+      label="Equipo B"
+      otherLabel="el equipo A"
+      [teams]="teamList()"
+      [value]="b()"
+      [otherValue]="a()"
+      [loading]="teamsLoading()"
+      (teamChange)="setTeam('b', $event)"
+    />
+    @if (teamsError(); as msg) {
+      <p class="picker-error" role="alert">
+        <strong>No se pudieron cargar los equipos.</strong> {{ msg }}
+        <button type="button" class="btn btn--ghost" (click)="retry()">Reintentar</button>
+      </p>
+    }
+  </section>
+
+  @if (choiceError(); as ce) {
+    <div class="surface state" role="alert">
+      <svg class="state-icon state-icon--error" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3 2.5 20h19L12 3Z" /><path d="M12 10v4M12 17v.01" />
+      </svg>
+      <p class="state-title">{{ ce.title }}</p>
+      <p class="state-text">{{ ce.text }}</p>
+    </div>
+  } @else if (!bothChosen()) {
+    <!-- Estado inicial: invitación y accesos rápidos -->
+    <section class="block start" aria-labelledby="start-title">
+      <div class="invite">
+        <svg class="invite-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 7h10M4 12h7M4 17h10" /><path d="M17 5v14M14 8l3-3 3 3M14 16l3 3 3-3" />
+        </svg>
+        <div>
+          <h2 id="start-title" class="invite-title">
+            @if (a() == null && b() == null) {
+              Elige dos equipos de {{ leagueName() }}
+            } @else {
+              Falta elegir el equipo {{ a() == null ? 'A' : 'B' }}
+            }
+          </h2>
+          <p class="invite-text">
+            Usa los selectores de arriba o toca un partido para comparar a sus dos equipos: fuerza según el modelo,
+            estadísticas por partido, forma, tabla e historial directo.
+          </p>
+        </div>
+      </div>
+
+      <div class="quick">
+        <div class="quick-head">
+          <h3 class="section-title">{{ isToday() ? 'Partidos de hoy' : 'Próximos partidos' }}</h3>
+          @if (matchDayText(); as day) { <p class="aside">{{ isToday() ? 'Hoy, ' : '' }}{{ day }} · toca uno para elegir sus dos equipos</p> }
+        </div>
+        @if (boardLoading() || teamsLoading()) {
+          <p class="visually-hidden" role="status">Cargando partidos…</p>
+          <ul class="quick-list" role="list" aria-hidden="true">
+            @for (i of [1, 2, 3]; track i) { <li class="quick-sk"></li> }
+          </ul>
+        } @else if (quickMatches().length) {
+          <ul class="quick-list" role="list">
+            @for (m of quickMatches(); track m.id) {
+              <li>
+                <button type="button" class="quick-btn" (click)="pickMatch(m.home!.apiFootballId, m.away!.apiFootballId)">
+                  <span class="qt qt--home">
+                    <span class="q-name">{{ m.homeName }}</span>
+                    @if (m.home!.logo) { <img class="q-crest" [src]="m.home!.logo" alt="" width="24" height="24" loading="lazy" /> }
+                  </span>
+                  <span class="q-time mono">{{ m.time }}</span>
+                  <span class="qt qt--away">
+                    @if (m.away!.logo) { <img class="q-crest" [src]="m.away!.logo" alt="" width="24" height="24" loading="lazy" /> }
+                    <span class="q-name">{{ m.awayName }}</span>
+                  </span>
+                  <span class="visually-hidden">: comparar {{ m.homeName }} y {{ m.awayName }}</span>
+                </button>
+              </li>
+            }
+          </ul>
+        } @else {
+          <p class="empty">No hay partidos próximos de {{ leagueName() }}. Elige los dos equipos con los selectores.</p>
+        }
+      </div>
+    </section>
+  } @else if (error()) {
+    <div class="surface state" role="alert">
+      <svg class="state-icon state-icon--error" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3 2.5 20h19L12 3Z" /><path d="M12 10v4M12 17v.01" />
+      </svg>
+      <p class="state-title">No se pudo cargar la comparativa</p>
+      <p class="state-text">{{ error() }}</p>
+      <button type="button" class="btn btn--ghost" (click)="retry()">Reintentar</button>
+    </div>
+  } @else if (!d()) {
+    <!-- Esqueleto con las mismas medidas que el contenido. -->
+    <p class="visually-hidden" role="status">Cargando la comparativa…</p>
+    <div class="sk" aria-hidden="true">
+      <div class="sk-section sk--head"></div>
+      <div class="sk-section sk--strength"></div>
+      <div class="sk-section sk--stats"></div>
+      <div class="sk-section sk--form"></div>
+      <div class="sk-section sk--table"></div>
+      <div class="sk-section sk--h2h"></div>
+      <div class="sk-section sk--glossary"></div>
+    </div>
+  } @else {
+    @let data = d()!;
+    <div class="content stale-target" [class.is-stale]="stale()" [inert]="stale()">
+      @if (stale()) {
+        <p class="visually-hidden" role="status">Actualizando estadísticas…</p>
+      }
+
+      <!-- 1. Encabezado -->
+      <section class="block head" aria-labelledby="head-title">
+        <h2 id="head-title" class="visually-hidden">Equipos comparados</h2>
+        <div class="head-grid">
+          @for (s of [{ t: data.teamA, key: 'a', flags: flagsA() }, { t: data.teamB, key: 'b', flags: flagsB() }]; track s.key) {
+            <div [class]="'team team--' + s.key">
+              <p class="team-tag"><span [class]="'swatch swatch--' + s.key" aria-hidden="true"></span>Equipo {{ s.key === 'a' ? 'A' : 'B' }}</p>
+              <div class="team-id">
+                @if (s.t.team.logo) {
+                  <img class="team-crest" [src]="s.t.team.logo" alt="" width="56" height="56" />
+                } @else {
+                  <span class="team-crest" aria-hidden="true"></span>
+                }
+                <div class="team-text">
+                  <h3 class="team-name">{{ s.t.team.name }}</h3>
+                  @if (s.t.standing; as st) {
+                    <p class="team-stand">
+                      <strong>{{ st.rank }}.º</strong> en la tabla · <strong class="mono">{{ st.points }}</strong> pts
+                    </p>
+                  } @else {
+                    <p class="team-stand muted">{{ s.t.standingReason ?? 'Sin tabla de posiciones.' }}</p>
+                  }
+                </div>
+              </div>
+              @if (s.flags.length) {
+                <ul class="flags" role="list">
+                  @for (f of s.flags; track f.key) { <li class="flag" [title]="f.detail">{{ f.text }}</li> }
+                </ul>
+              }
+              <div class="team-form">
+                <p class="small muted" [id]="'form-' + s.key">Últimos 5 en la liga, del más antiguo al más reciente</p>
+                @if (s.t.form.league.length) {
+                  <div class="chips" role="list" [attr.aria-labelledby]="'form-' + s.key">
+                    @for (r of formChips(s.t); track $index) { <app-form-chip [result]="r" /> }
+                  </div>
+                } @else {
+                  <p class="small muted">Sin partidos de liga guardados.</p>
+                }
+              </div>
+            </div>
+          }
+        </div>
+        <p class="note">{{ data.league.name }} · temporada {{ data.season.label }}</p>
+      </section>
+
+      <!-- 2. Fuerza según el modelo -->
+      <section class="block" aria-labelledby="strength-title">
+        <div class="block-head">
+          <h2 id="strength-title" class="section-title">Fuerza según el modelo</h2>
+          <p class="aside">
+            Cómo mide el modelo a cada equipo con los partidos jugados antes del
+            {{ data.modelLeague?.league?.cutoff_date ?? data.modelStatus.date }}. La barra muestra el lugar en la liga:
+            más larga es mejor, también en defensa (donde el número más bajo es el mejor).
+          </p>
+        </div>
+
+        @if (!data.modelStatus.available) {
+          <p class="explain" role="status">
+            <strong>El modelo no está disponible en este momento.</strong>
+            {{ ' ' + (data.modelStatus.reason ?? 'El servicio de modelos no respondió.') }}
+            Las estadísticas, la forma, la tabla y el historial de abajo sí están al día.
+          </p>
+        } @else {
+          @if (flagsA().length || flagsB().length) {
+            <ul class="flag-notes" role="list">
+              @for (f of flagsA(); track f.key) { <li><strong>{{ nameA() }} · {{ f.text }}.</strong> {{ f.detail }}</li> }
+              @for (f of flagsB(); track f.key) { <li><strong>{{ nameB() }} · {{ f.text }}.</strong> {{ f.detail }}</li> }
+            </ul>
+          }
+          @for (name of missingRating(); track name) {
+            <p class="explain" role="status">El modelo no trae a <strong>{{ name }}</strong>: no hay datos de fuerza para ese equipo.</p>
+          }
+          @if (hasModel()) {
+            <div class="legend" aria-hidden="true">
+              <span class="key"><span class="sw sw--a"></span>{{ nameA() }}</span>
+              <span class="key"><span class="sw sw--b"></span>{{ nameB() }}</span>
+              <span class="key"><span class="best-key">Mejor</span>el que ocupa mejor lugar en la liga</span>
+            </div>
+            <app-mirror-bars [rows]="strength()" [nameA]="nameA()" [nameB]="nameB()" />
+          }
+
+          @if (homeAdvantage(); as ha) {
+            <p class="explain">
+              <strong>Ventaja de local.</strong> El modelo usa una sola ventaja de local para toda la liga, igual para todos
+              los equipos: {{ ha }}. Por eso la diferencia entre jugar de local y de visitante es la misma proporción para todos.
+            </p>
+          }
+
+          <div class="sub-block">
+            <div class="sub-head">
+              <h3 class="sub-title">Evolución semanal</h3>
+              @if (data.modelLeague?.history?.frequency; as fq) { <p class="note">Un punto {{ fq }}.</p> }
+            </div>
+            @if (hasHistory()) {
+              <div class="controls">
+                <div class="seg" role="group" aria-label="Medida de la gráfica">
+                  @for (o of trendOptions; track o.key) {
+                    <button type="button" class="seg-btn" [class.is-active]="trendKey() === o.key" [attr.aria-pressed]="trendKey() === o.key" (click)="setTrend(o.key)">
+                      {{ o.label }}
+                    </button>
+                  }
+                </div>
+                @if (trendKey() === 'xg') {
+                  <div class="field xg-field">
+                    <label for="xg-variant">Goles esperados</label>
+                    <span class="select-wrap">
+                      <select id="xg-variant" class="select" [value]="xgVariant()" (change)="setXg($event)">
+                        @for (v of xgVariants; track v.key) { <option [value]="v.key" [selected]="v.key === xgVariant()">{{ v.label }}</option> }
+                      </select>
+                    </span>
+                  </div>
+                }
+              </div>
+              <app-trend-chart [view]="trend()" [nameA]="nameA()" [nameB]="nameB()" />
+            } @else {
+              <p class="empty">{{ data.modelStatus.historyReason ?? 'No hay evolución semanal para estos equipos.' }}</p>
+            }
+          </div>
+        }
+      </section>
+
+      <!-- 3. Estadísticas por partido -->
+      <section class="block" aria-labelledby="stats-title">
+        <div class="block-head">
+          <h2 id="stats-title" class="section-title">Estadísticas por partido</h2>
+          <p class="aside">Promedios por partido en {{ data.league.name }}, {{ data.season.label }}.</p>
+        </div>
+        <div class="controls">
+          <div class="seg" role="group" aria-label="Partidos de local, de visitante o todos">
+            @for (o of splitOptions; track o.key) {
+              <button type="button" class="seg-btn" [class.is-active]="split() === o.key" [attr.aria-pressed]="split() === o.key" (click)="split.set(o.key)">
+                {{ o.label }}
+              </button>
+            }
+          </div>
+          <div class="seg" role="group" aria-label="Cuántos partidos usar">
+            @for (o of lastOptions; track o.key) {
+              <button type="button" class="seg-btn" [class.is-active]="last() === o.key" [attr.aria-pressed]="last() === o.key" (click)="setLast(o.key)">
+                {{ o.label }}
+              </button>
+            }
+            @if (stale()) { <span class="spinner" aria-hidden="true"></span> }
+          </div>
+        </div>
+        <div class="legend" aria-hidden="true">
+          <span class="key"><span class="sw sw--a"></span>{{ nameA() }}</span>
+          <span class="key"><span class="sw sw--b"></span>{{ nameB() }}</span>
+          <span class="key"><span class="sw sw--avg"></span>Promedio de la liga</span>
+          <span class="key"><span class="best-key">Mejor</span>el que está mejor en esa medida</span>
+        </div>
+        <app-mirror-bars [rows]="stats()" [nameA]="nameA()" [nameB]="nameB()" />
+        <div class="stats-foot">
+          <p>
+            Partidos usados {{ splitText() }}, de {{ lastText() }}:
+            <strong>{{ nameA() }}</strong> {{ statsA()?.matches ?? 0 }}@if (statsA()?.withoutStats) {<span> ({{ statsA()!.withoutStats }} sin estadísticas)</span>} ·
+            <strong>{{ nameB() }}</strong> {{ statsB()?.matches ?? 0 }}@if (statsB()?.withoutStats) {<span> ({{ statsB()!.withoutStats }} sin estadísticas)</span>}.
+          </p>
+          @if (statsA()?.withoutStats || statsB()?.withoutStats) {
+            <p>Los partidos sin estadísticas cuentan en goles a favor y en contra, pero no en las demás medidas.</p>
+          }
+          <p>La temporada incluye {{ playoffs() }}, por eso puede haber más partidos que los jugados en la tabla. Tarjetas, faltas y posesión no se marcan como mejores ni peores.</p>
+        </div>
+      </section>
+
+      <!-- 4. Forma -->
+      <section class="block" aria-labelledby="form-title">
+        <div class="block-head">
+          <h2 id="form-title" class="section-title">Forma</h2>
+          <p class="aside">Últimos 5 partidos de cada equipo, del más reciente al más antiguo. Un partido definido en penales cuenta como empate.</p>
+        </div>
+        <div class="seg" role="group" aria-label="Competiciones">
+          <button type="button" class="seg-btn" [class.is-active]="formTab() === 'league'" [attr.aria-pressed]="formTab() === 'league'" (click)="formTab.set('league')">En la liga</button>
+          <button type="button" class="seg-btn" [class.is-active]="formTab() === 'all'" [attr.aria-pressed]="formTab() === 'all'" (click)="formTab.set('all')">Todas las competiciones</button>
+        </div>
+        <div class="form-grid">
+          @for (s of [{ t: data.teamA, key: 'a' }, { t: data.teamB, key: 'b' }]; track s.key) {
+            @let fo = formOf(s.t);
+            <div class="form-col">
+              <h3 class="form-team"><span [class]="'swatch swatch--' + s.key" aria-hidden="true"></span>{{ s.t.team.name }}</h3>
+              @if (fo.list?.length) {
+                <ul class="form-list" role="list">
+                  @for (f of fo.list!; track f.fixtureId) {
+                    <li class="fm">
+                      <span [class]="'res res--' + f.result" [attr.title]="f.resultText"><span aria-hidden="true">{{ f.result }}</span><span class="visually-hidden">{{ f.resultText }}</span></span>
+                      <span class="fm-main">
+                        <span class="fm-rival">
+                          @if (f.opponent.logo) { <img class="fm-crest" [src]="f.opponent.logo" alt="" width="20" height="20" loading="lazy" /> }
+                          <span class="fm-venue">{{ f.venue === 'home' ? 'vs' : 'en' }}</span> {{ f.opponent.name }}
+                        </span>
+                        <span class="fm-meta">
+                          {{ shortDate(f.date) }} · {{ f.venue === 'home' ? 'Local' : 'Visitante' }}@if (formTab() === 'all') {<span> · {{ f.competition.name }}</span>}
+                        </span>
+                      </span>
+                      <span class="fm-score mono">{{ scoreText(f) }}</span>
+                    </li>
+                  }
+                </ul>
+              } @else {
+                <p class="empty">{{ fo.reason }}</p>
+              }
+            </div>
+          }
+        </div>
+        <p class="note">Marcador local–visitante. G ganó, E empató, P perdió.</p>
+      </section>
+
+      <!-- 5. Tabla -->
+      <section class="block" aria-labelledby="table-title">
+        <div class="block-head">
+          <h2 id="table-title" class="section-title">Tabla de posiciones</h2>
+          @if (standingGroup(); as g) {
+            <p class="aside">{{ g }} · actualizada el {{ standingFetched() | mxDateTime }}</p>
+          }
+        </div>
+        @if (data.teamA.standing || data.teamB.standing) {
+          <table class="mini">
+            <caption class="visually-hidden">Posición y números de {{ nameA() }} y {{ nameB() }} en la tabla</caption>
+            <thead>
+              <tr>
+                <th scope="col"><span class="visually-hidden">Medida</span></th>
+                <th scope="col" class="num"><span class="th-team"><span class="swatch swatch--a" aria-hidden="true"></span>{{ nameA() }}</span></th>
+                <th scope="col" class="num"><span class="th-team"><span class="swatch swatch--b" aria-hidden="true"></span>{{ nameB() }}</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (r of tableRows(); track r.key) {
+                <tr>
+                  <th scope="row">{{ r.label }} <span class="abbr muted" aria-hidden="true">{{ r.abbr }}</span></th>
+                  <td class="num mono" [class.plain]="r.key === 'rank'">{{ r.a }}</td>
+                  <td class="num mono" [class.plain]="r.key === 'rank'">{{ r.b }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+          @if (!data.teamA.standing || !data.teamB.standing) {
+            <p class="note">{{ (data.teamA.standing ? data.teamB.standingReason : data.teamA.standingReason) ?? 'Uno de los equipos no aparece en la tabla.' }}</p>
+          }
+        } @else {
+          <p class="empty">{{ data.teamA.standingReason ?? 'La tabla de posiciones no está disponible.' }}</p>
+        }
+      </section>
+
+      <!-- 6. Historial directo -->
+      <section class="block" aria-labelledby="h2h-title">
+        <div class="block-head">
+          <h2 id="h2h-title" class="section-title">Historial directo</h2>
+          <p class="aside">Últimos enfrentamientos entre los dos, en cualquier competición.</p>
+        </div>
+        @if (h2h(); as h) {
+          @if (h.summary.matches) {
+            <div class="h2h-sum">
+              <div class="h2h-figs">
+                <p class="h2h-fig h2h-fig--a"><span class="mono">{{ h.summary.teamAWins }}</span><span class="h2h-lbl">Ganó {{ nameA() }}</span></p>
+                <p class="h2h-fig"><span class="mono">{{ h.summary.draws }}</span><span class="h2h-lbl">Empates</span></p>
+                <p class="h2h-fig h2h-fig--b"><span class="mono">{{ h.summary.teamBWins }}</span><span class="h2h-lbl">Ganó {{ nameB() }}</span></p>
+              </div>
+              @if (h2hBar(); as bar) {
+                <div class="h2h-bar" aria-hidden="true">
+                  @if (bar.a) { <span class="h2h-seg h2h-seg--a" [style.flex-grow]="bar.a"></span> }
+                  @if (bar.d) { <span class="h2h-seg h2h-seg--d" [style.flex-grow]="bar.d"></span> }
+                  @if (bar.b) { <span class="h2h-seg h2h-seg--b" [style.flex-grow]="bar.b"></span> }
+                </div>
+              }
+              <p class="small">
+                {{ h.summary.matches }} {{ h.summary.matches === 1 ? 'partido' : 'partidos' }} · goles:
+                <strong>{{ nameA() }} {{ h.summary.goals.teamA }}</strong>, <strong>{{ nameB() }} {{ h.summary.goals.teamB }}</strong>
+              </p>
+            </div>
+            <ul class="h2h-list" role="list">
+              @for (m of h.matches; track m.fixtureId) {
+                <li class="h2h-row">
+                  <span class="h2h-date">{{ shortDate(m.date) }}<span class="h2h-comp"> · {{ m.competition.name }}</span></span>
+                  <span class="h2h-match">
+                    <span class="h2h-home" [class.is-win]="(m.winner === 'teamA' && m.home.id === data.teamA.team.id) || (m.winner === 'teamB' && m.home.id === data.teamB.team.id)">{{ m.home.name }}</span>
+                    <span class="match-score mono">{{ m.score.home }}–{{ m.score.away }}</span>
+                    <span class="h2h-away" [class.is-win]="(m.winner === 'teamA' && m.away.id === data.teamA.team.id) || (m.winner === 'teamB' && m.away.id === data.teamB.team.id)">{{ m.away.name }}</span>
+                  </span>
+                  <span class="h2h-res">
+                    @if (m.penalties) { <span class="muted">pen. {{ m.penalties.home }}–{{ m.penalties.away }} · </span> }
+                    @if (m.winner) { Ganó {{ h2hWinnerName(m.winner) }} } @else { Empate }
+                  </span>
+                </li>
+              }
+            </ul>
+          } @else {
+            <p class="empty">No hay enfrentamientos guardados entre {{ nameA() }} y {{ nameB() }}.</p>
+          }
+          @if (!h.fetchedAt) {
+            <p class="note">El historial completo de esta pareja aún no se ha descargado: solo se muestran los partidos ya guardados.</p>
+          }
+        }
+      </section>
+
+      <!-- 7. Glosario -->
+      @if (glossary().length) {
+        <details class="block glossary">
+          <summary>
+            <span class="section-title">Glosario</span>
+            <span class="aside">Qué significa cada medida del modelo</span>
+          </summary>
+          <dl>
+            @for (g of glossary(); track g.key) {
+              <div class="term">
+                <dt>{{ g.title }}</dt>
+                <dd>{{ g.text }}</dd>
+              </div>
+            }
+          </dl>
+        </details>
+      }
+
+      <p class="note foot">Datos generados el {{ data.generatedAt | mxDateTime }}.</p>
+    </div>
+  }
+</div>

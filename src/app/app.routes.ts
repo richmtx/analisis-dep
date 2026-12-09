@@ -27,9 +27,8 @@ export const routes: Routes = [
   },
   {
     path: 'comparativa',
-    title: 'Comparativa · analisis-dep',
-    data: { section: 'Comparativa' },
-    loadComponent: comingSoon,
+    title: 'Comparativa de equipos · analisis-dep',
+    loadComponent: () => import('./features/comparativa/comparativa.page').then((m) => m.ComparativaPage),
   },
   {
     path: 'escenarios',

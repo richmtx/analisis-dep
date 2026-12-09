@@ -478,6 +478,23 @@ export class PartidoPage {
     return !!l && (!!l.home || !!l.away);
   });
 
+  /**
+   * Enlace a la comparativa con la liga y los dos equipos ya elegidos (local = A, visitante = B).
+   * Con la tabla de posiciones se usan los ids de API-Football; si no, los ids internos de la
+   * cartelera (ta/tb), que la comparativa convierte. Sin liga no se muestra.
+   */
+  protected readonly compareParams = computed(() => {
+    const liga = this.liga();
+    if (liga == null) return null;
+    const rows = this.full()?.standings?.rows ?? [];
+    const h = rows.find((r) => r.highlight === 'home');
+    const a = rows.find((r) => r.highlight === 'away');
+    if (h && a) return { liga, a: h.team.apiFootballId, b: a.team.apiFootballId };
+    const n = this.names();
+    if (n.homeId && n.awayId && /^\d+$/.test(n.homeId) && /^\d+$/.test(n.awayId)) return { liga, ta: n.homeId, tb: n.awayId };
+    return null;
+  });
+
   /** Parámetros para volver a la misma liga y fecha de la cartelera. */
   protected readonly backParams = computed(() => {
     const liga = this.liga();

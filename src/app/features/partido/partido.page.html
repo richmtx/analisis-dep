@@ -2,12 +2,20 @@
 @let n = names();
 @let ev = event();
 
-<nav class="back" aria-label="Regresar">
-  <a class="back-link" routerLink="/cartelera" [queryParams]="backParams()">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg>
-    Volver a la cartelera
-  </a>
-</nav>
+<div class="top-links">
+  <nav class="back" aria-label="Regresar">
+    <a class="back-link" routerLink="/cartelera" [queryParams]="backParams()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg>
+      Volver a la cartelera
+    </a>
+  </nav>
+  @if (compareParams(); as cp) {
+    <a class="back-link compare-link" routerLink="/comparativa" [queryParams]="cp">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4" /><path d="M3 8h14" /><path d="m17 20 4-4-4-4" /><path d="M21 16H7" /></svg>
+      Comparar equipos
+    </a>
+  }
+</div>
 
 @if (notFound()) {
   <section class="surface state" aria-labelledby="nf-title">
