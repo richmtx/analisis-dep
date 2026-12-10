@@ -47,6 +47,9 @@ const RESULT_CODE: Record<'G' | 'E' | 'P', FormResult> = { G: 'W', E: 'D', P: 'L
 /** Orden del glosario (definiciones del modelo que manda el backend). */
 const GLOSSARY_KEYS = ['elo', 'attack', 'defense', 'expected_goals_vs_average', 'home_advantage', 'rank', 'cutoff'];
 
+/** "2026-12-10" → "10 dic 2026" (mediodía en México, para que no cambie de día). */
+const dayText = (day: string) => toShortMexicoDate(`${day}T12:00:00-06:00`);
+
 const idParam = (v: string | null) => (v && /^\d+$/.test(v) ? Number(v) : null);
 
 /**
@@ -158,8 +161,9 @@ export class ComparativaPage {
     const b = this.b();
     if (a != null && a === b) {
       return {
-        title: 'Elegiste el mismo equipo dos veces',
-        text: 'Para comparar, el equipo A y el equipo B deben ser distintos. Cambia uno de los dos.',
+        // El selector no deja elegirlo: solo llega así por una dirección escrita a mano.
+        title: 'El mismo equipo está en los dos lados',
+        text: 'La dirección trae el mismo equipo como A y como B. Para comparar deben ser distintos: elige otro en el selector del equipo B.',
         side: 'b',
       };
     }
@@ -216,11 +220,18 @@ export class ComparativaPage {
   // ----------------------------------------------------------------- 1. encabezado
 
   protected formChips(t: CompareTeamView): FormResult[] {
-    // El backend manda del más reciente al más antiguo; se muestran del más antiguo al más reciente.
-    return [...t.form.league].reverse().map((f) => RESULT_CODE[f.result]);
+    // Del más reciente al más antiguo, como los manda el backend y como la sección Forma.
+    return t.form.league.map((f) => RESULT_CODE[f.result]);
   }
 
   // ----------------------------------------------------------------- 2. fuerza
+
+  /** Fecha de corte del modelo con el formato del sitio: "10 dic 2026". */
+  protected readonly cutoffText = computed(() => {
+    const d = this.d();
+    const day = d?.modelLeague?.league.cutoff_date ?? d?.modelStatus.date;
+    return day ? dayText(day) : '—';
+  });
 
   protected readonly nTeams = computed(() => this.d()?.modelLeague?.nTeams ?? this.teamList().length ?? null);
   protected readonly ratingA = computed(() => this.d()?.teamA.model?.rating ?? null);

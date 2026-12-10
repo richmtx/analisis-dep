@@ -11,6 +11,7 @@ const H = BASE + 30;
 
 const dayFormat = new Intl.DateTimeFormat('es-MX', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 const shortDay = (iso: string) => dayFormat.format(new Date(`${iso}T12:00:00Z`)).replace(/\./g, '');
+const fullFormat = new Intl.DateTimeFormat('es-MX', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 
 /**
  * Evolución semanal de una medida del modelo para los dos equipos: A en naranja (línea
@@ -63,7 +64,7 @@ const shortDay = (iso: string) => dayFormat.format(new Date(`${iso}T12:00:00Z`))
         <thead><tr><th scope="col">Fecha</th><th scope="col">{{ nameA() }}</th><th scope="col">{{ nameB() }}</th></tr></thead>
         <tbody>
           @for (p of view().points; track p.date) {
-            <tr><th scope="row">{{ p.date }}</th><td>{{ view().format(p.a) }}</td><td>{{ view().format(p.b) }}</td></tr>
+            <tr><th scope="row">{{ fullDay(p.date) }}</th><td>{{ view().format(p.a) }}</td><td>{{ view().format(p.b) }}</td></tr>
           }
         </tbody>
       </table>
@@ -103,6 +104,8 @@ export class TrendChartComponent {
   protected readonly l = L;
   protected readonly r = R;
   protected readonly base = BASE;
+  /** "10 dic 2026", como el resto del sitio. */
+  protected readonly fullDay = (iso: string) => fullFormat.format(new Date(`${iso}T12:00:00Z`)).replace(/\./g, '');
 
   private readonly values = computed(() =>
     this.view().points.flatMap((p) => [p.a, p.b]).filter((v): v is number => v != null),

@@ -75,6 +75,15 @@ export interface MirrorRow {
   avgFrac: number | null;
 }
 
+/**
+ * Si las dos cifras se ven iguales con el redondeo que se muestra (6.3 contra 6.3), es
+ * empate aunque el dato sin redondear marque a uno: no se resalta a ninguno.
+ */
+function shownTie(better: Better, a: MirrorSide, b: MirrorSide): Better {
+  if ((better === 'teamA' || better === 'teamB') && !a.missing && !b.missing && a.text === b.text) return 'equal';
+  return better;
+}
+
 // ------------------------------------------------------------ 2. Fuerza (modelo)
 
 interface StrengthMeasure {
@@ -170,7 +179,7 @@ export function strengthRows(a: TeamRating | null, b: TeamRating | null, nTeams:
     const sb = side(b);
     let better: Better = null;
     if (sa.rank != null && sb.rank != null) better = sa.rank < sb.rank ? 'teamA' : sb.rank < sa.rank ? 'teamB' : 'equal';
-    return { key: m.key, label: m.label, sub: m.sub, a: sa, b: sb, better, avgFrac: null };
+    return { key: m.key, label: m.label, sub: m.sub, a: sa, b: sb, better: shownTie(better, sa, sb), avgFrac: null };
   });
 }
 
@@ -289,14 +298,16 @@ export function statRows(d: CompareResponse, split: CompareSplit): MirrorRow[] {
       note: v != null && used != null && total != null && used < total ? `en ${used} de ${total} PJ` : null,
       missing: v == null,
     });
+    const a = side(va, ma?.matches, sa?.matches);
+    const b = side(vb, mb?.matches, sb?.matches);
     const avgText = avg == null ? null : `prom. liga ${pct ? `${num(avg, 0)} %` : num(avg, dec)}`;
     return {
       key: m.key,
       label: m.label,
       sub: [avgText, m.direction === 'lower' ? 'menos es mejor' : null].filter(Boolean).join(' · ') || null,
-      a: side(va, ma?.matches, sa?.matches),
-      b: side(vb, mb?.matches, sb?.matches),
-      better: m.direction === 'neutral' ? null : (d.comparison[split]?.[m.key] ?? null),
+      a,
+      b,
+      better: m.direction === 'neutral' ? null : shownTie(d.comparison[split]?.[m.key] ?? null, a, b),
       avgFrac: avg == null ? null : Math.min(1, avg / max),
     };
   });

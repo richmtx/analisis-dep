@@ -20,7 +20,8 @@ const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCa
  * Selector de un equipo: botón con escudo y nombre que abre una lista con búsqueda
  * (patrón combobox de ARIA). Flechas arriba/abajo recorren la lista, Enter elige, Escape
  * cierra y regresa el foco al botón. La búsqueda ignora acentos y mayúsculas.
- * El equipo ya elegido del otro lado se marca, pero se puede elegir (la página muestra el error).
+ * El equipo ya elegido del otro lado aparece deshabilitado con la nota "Ya es el equipo B":
+ * no se puede elegir ni con el ratón ni con el teclado (las flechas lo saltan).
  */
 @Component({
   selector: 'app-team-picker',
@@ -91,9 +92,11 @@ const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCa
               class="opt"
               [id]="optionId(t)"
               [attr.aria-selected]="t.apiFootballId === value()"
+              [attr.aria-disabled]="t.apiFootballId === otherValue() ? 'true' : null"
               [class.is-active]="i === active()"
               [class.is-selected]="t.apiFootballId === value()"
-              (pointerenter)="active.set(i)"
+              [class.is-disabled]="t.apiFootballId === otherValue()"
+              (pointerenter)="t.apiFootballId !== otherValue() && active.set(i)"
               (click)="choose(t)"
             >
               @if (t.logo) {
@@ -175,6 +178,8 @@ const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCa
     .opt.is-active { background: var(--color-surface-muted); box-shadow: inset 0 0 0 1px var(--color-border-strong); }
     .opt.is-selected { box-shadow: inset 3px 0 0 var(--color-accent); }
     .opt.is-selected .o-name { font-weight: 700; }
+    .opt.is-disabled { cursor: not-allowed; }
+    .opt.is-disabled .o-name, .opt.is-disabled .crest { opacity: 0.5; }
     .o-name { flex: 1; min-width: 0; font-size: var(--text-sm); }
     .o-rank { font-size: var(--text-xs); color: var(--color-text-muted); }
     .o-tag { font-size: var(--text-xs); color: var(--color-text-muted); border: 1px dashed var(--color-border-strong); border-radius: var(--radius-xs); padding: 0 6px; white-space: nowrap; }
@@ -221,7 +226,8 @@ export class TeamPickerComponent {
     }
     this.query.set('');
     const idx = this.teams().findIndex((t) => t.apiFootballId === this.value());
-    this.active.set(Math.max(0, idx));
+    if (idx >= 0) this.active.set(idx);
+    else this.move(-1, 1);
     this.open.set(true);
     // El campo de búsqueda existe después del siguiente render.
     setTimeout(() => {
@@ -232,10 +238,11 @@ export class TeamPickerComponent {
 
   protected onInput(e: Event): void {
     this.query.set((e.target as HTMLInputElement).value);
-    this.active.set(0);
+    this.move(-1, 1);
   }
 
   protected choose(t: TeamOption): void {
+    if (this.isDisabled(t)) return;
     this.close(true);
     if (t.apiFootballId !== this.value()) this.teamChange.emit(t.apiFootballId);
   }
@@ -244,17 +251,17 @@ export class TeamPickerComponent {
     const n = this.filtered().length;
     switch (e.key) {
       case 'ArrowDown':
-        if (n) this.active.set((this.active() + 1) % n);
+        this.move(this.active(), 1);
         break;
       case 'ArrowUp':
-        if (n) this.active.set((this.active() - 1 + n) % n);
+        this.move(this.active(), -1);
         break;
       case 'Home':
-        if (!e.shiftKey && n && !this.query()) this.active.set(0);
+        if (!e.shiftKey && n && !this.query()) this.move(-1, 1);
         else return;
         break;
       case 'End':
-        if (!e.shiftKey && n && !this.query()) this.active.set(n - 1);
+        if (!e.shiftKey && n && !this.query()) this.move(n, -1);
         else return;
         break;
       case 'Enter': {
@@ -273,6 +280,23 @@ export class TeamPickerComponent {
     }
     e.preventDefault();
     this.scrollActive();
+  }
+
+  private isDisabled(t: TeamOption): boolean {
+    return t.apiFootballId === this.otherValue();
+  }
+
+  /** Mueve la opción activa en `step` (1 o −1) desde `from`, saltando la deshabilitada. */
+  private move(from: number, step: 1 | -1): void {
+    const list = this.filtered();
+    const n = list.length;
+    for (let k = 1; k <= n; k++) {
+      const i = (((from + step * k) % n) + n) % n;
+      if (!this.isDisabled(list[i])) {
+        this.active.set(i);
+        return;
+      }
+    }
   }
 
   protected onDocPointer(e: PointerEvent): void {

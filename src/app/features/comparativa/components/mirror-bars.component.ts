@@ -4,8 +4,8 @@ import { MirrorRow, MirrorSide } from '../compare-view';
 /**
  * Filas en espejo: valor de A y su barra hacia la izquierda, el nombre de la medida al
  * centro, y la barra de B hacia la derecha con su valor. A es naranja y B claro en toda la
- * página. El lado mejor lleva la etiqueta "Mejor" y su barra llena; el otro, atenuada
- * (no depende solo del color). La línea vertical en cada barra es el promedio de la liga.
+ * página, siempre al mismo tono: el lado mejor se marca solo con la etiqueta "Mejor" y la
+ * cifra en negritas (no depende del color). La línea vertical en cada barra es el promedio de la liga.
  * En celular el nombre va arriba y los dos lados abajo, cada uno con la mitad del ancho.
  * Cada fila tiene una frase completa para lectores de pantalla.
  */
@@ -21,8 +21,8 @@ import { MirrorRow, MirrorSide } from '../compare-view';
             <span class="name">{{ r.label }}</span>
             @if (r.sub) { <span class="sub">{{ r.sub }}</span> }
           </div>
-          @for (s of [{ side: r.a, key: 'a', win: r.better === 'teamA', lose: r.better === 'teamB' }, { side: r.b, key: 'b', win: r.better === 'teamB', lose: r.better === 'teamA' }]; track s.key) {
-            <div [class]="'side side--' + s.key" [class.is-win]="s.win" [class.is-lose]="s.lose" [class.is-missing]="s.side.missing" aria-hidden="true">
+          @for (s of [{ side: r.a, key: 'a', win: r.better === 'teamA' }, { side: r.b, key: 'b', win: r.better === 'teamB' }]; track s.key) {
+            <div [class]="'side side--' + s.key" [class.is-win]="s.win" [class.is-missing]="s.side.missing" aria-hidden="true">
               <span class="value mono">{{ s.side.text }}</span>
               <span class="track">
                 <span class="fill" [style.width.%]="s.side.frac * 100"></span>
@@ -83,7 +83,6 @@ import { MirrorRow, MirrorSide } from '../compare-view';
     .fill { display: block; height: 100%; border-radius: var(--radius-pill); transition: width var(--duration) var(--ease); }
     .side--a .fill { background: var(--color-team-a); }
     .side--b .fill { background: var(--color-team-b); }
-    .is-lose .fill { opacity: 0.5; }
     /* Promedio de la liga: raya vertical clara que sobresale de la barra. */
     .avg {
       position: absolute; top: -4px; bottom: -4px; width: 2px; border-radius: 1px;

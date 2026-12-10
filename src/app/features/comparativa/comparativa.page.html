@@ -185,7 +185,7 @@
                 </ul>
               }
               <div class="team-form">
-                <p class="small muted" [id]="'form-' + s.key">Últimos 5 en la liga, del más antiguo al más reciente</p>
+                <p class="small muted" [id]="'form-' + s.key">Últimos 5 en la liga, del más reciente al más antiguo</p>
                 @if (s.t.form.league.length) {
                   <div class="chips" role="list" [attr.aria-labelledby]="'form-' + s.key">
                     @for (r of formChips(s.t); track $index) { <app-form-chip [result]="r" /> }
@@ -206,7 +206,7 @@
           <h2 id="strength-title" class="section-title">Fuerza según el modelo</h2>
           <p class="aside">
             Cómo mide el modelo a cada equipo con los partidos jugados antes del
-            {{ data.modelLeague?.league?.cutoff_date ?? data.modelStatus.date }}. La barra muestra el lugar en la liga:
+            {{ cutoffText() }}. La barra muestra el lugar en la liga:
             más larga es mejor, también en defensa (donde el número más bajo es el mejor).
           </p>
         </div>
@@ -370,6 +370,34 @@
           }
         </div>
         @if (data.teamA.standing || data.teamB.standing) {
+          <!-- Escritorio: formato de tabla de posiciones, una fila por equipo y todo el ancho. -->
+          <table class="wide">
+            <caption class="visually-hidden">Posición y números de {{ nameA() }} y {{ nameB() }} en la tabla</caption>
+            <thead>
+              <tr>
+                <th scope="col" class="w-team">Equipo</th>
+                @for (r of tableRows(); track r.key) {
+                  <th scope="col" class="num"><abbr [title]="r.label">{{ r.abbr }}</abbr></th>
+                }
+              </tr>
+            </thead>
+            <tbody>
+              @for (s of [{ key: 'a', t: data.teamA }, { key: 'b', t: data.teamB }]; track s.key) {
+                <tr [class]="'w-row w-row--' + s.key">
+                  <th scope="row" class="w-team">
+                    <span class="w-name">
+                      @if (s.t.team.logo) { <img class="w-crest" [src]="s.t.team.logo" alt="" width="24" height="24" loading="lazy" /> }
+                      {{ s.t.team.name }}
+                    </span>
+                  </th>
+                  @for (r of tableRows(); track r.key) {
+                    <td class="num mono" [class.plain]="r.key === 'rank'" [class.strong]="r.key === 'points'">{{ s.key === 'a' ? r.a : r.b }}</td>
+                  }
+                </tr>
+              }
+            </tbody>
+          </table>
+          <!-- Celular: una fila por medida y una columna por equipo. -->
           <table class="mini">
             <caption class="visually-hidden">Posición y números de {{ nameA() }} y {{ nameB() }} en la tabla</caption>
             <thead>
@@ -405,6 +433,7 @@
         </div>
         @if (h2h(); as h) {
           @if (h.summary.matches) {
+            <div class="h2h-grid">
             <div class="h2h-sum">
               <div class="h2h-figs">
                 <p class="h2h-fig h2h-fig--a"><span class="mono">{{ h.summary.teamAWins }}</span><span class="h2h-lbl">Ganó {{ nameA() }}</span></p>
@@ -439,6 +468,7 @@
                 </li>
               }
             </ul>
+            </div>
           } @else {
             <p class="empty">No hay enfrentamientos guardados entre {{ nameA() }} y {{ nameB() }}.</p>
           }
