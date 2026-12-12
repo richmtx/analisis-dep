@@ -94,7 +94,10 @@ export class MatchTabComponent {
   protected readonly favorite = computed(() => {
     const t = this.triple();
     if (!t) return null;
-    return (['home', 'draw', 'away'] as const).reduce((a, b) => (t[b] > t[a] ? b : a));
+    const best = (['home', 'draw', 'away'] as const).reduce((a, b) => (t[b] > t[a] ? b : a));
+    // Empate en el porcentaje mostrado: no hay una opción más probable a la vista.
+    const tied = (['home', 'draw', 'away'] as const).some((k) => k !== best && pct(t[k]) === pct(t[best]));
+    return tied ? null : best;
   });
   protected readonly favoriteText = computed(() => {
     const f = this.favorite();

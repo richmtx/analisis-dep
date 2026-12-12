@@ -30,7 +30,8 @@ interface Row {
   /** Resultado más probable (para resaltarlo en la barra). */
   favoriteOutcome: OutcomeKey | null;
   sides: SideChip[];
-  favorite: SideChip;
+  /** null si la probabilidad más alta empata (redondeada) con otra opción. */
+  favorite: SideChip | null;
   history: HistoryView | null;
   actual: string | null;
   status: { text: string; tone: MarketOutcomeTone; detail: string | null } | null;
@@ -98,7 +99,7 @@ const UNIT_LABEL: Record<string, string> = {
                   }
                 }
               </div>
-              @if (r.triple) {
+              @if (r.triple && r.favorite) {
                 <!-- Lado más probable con el mismo estilo que en los demás mercados. -->
                 <span class="chip is-fav">
                   <span class="chip-name">{{ 'Más probable: ' + r.favorite.name }}</span>
@@ -205,11 +206,16 @@ export class MarketListComponent {
 }
 
 function toRow(m: MarketItem, home: string, away: string, showOutcome: boolean): Row {
-  const sides: SideChip[] = m.sides.map((s) => ({
+  // Si la opción más probable empata en el porcentaje mostrado (redondeado) con otra, no se
+  // resalta ninguna: "50 %" contra "50 %" no tiene favorita a la vista.
+  const shown = m.sides.map((s) => pct(s.probability));
+  const favIdx = m.sides.findIndex((s) => s.isFavorite);
+  const tied = favIdx >= 0 && shown.some((t, i) => i !== favIdx && t === shown[favIdx]);
+  const sides: SideChip[] = m.sides.map((s, i) => ({
     key: s.side,
     name: sideName(s.side, s.label, m.line, home, away),
-    pct: pct(s.probability),
-    favorite: s.isFavorite,
+    pct: shown[i],
+    favorite: s.isFavorite && !tied,
   }));
   const p = (k: string) => m.sides.find((s) => s.side === k)?.probability;
   const h = p('home');
@@ -222,9 +228,9 @@ function toRow(m: MarketItem, home: string, away: string, showOutcome: boolean):
     key: `${m.market}|${m.line}`,
     triple: isResult ? { home: h!, draw: d!, away: a! } : null,
     result: isResult && (actual === 'home' || actual === 'draw' || actual === 'away') ? actual : null,
-    favoriteOutcome: isResult && (fav === 'home' || fav === 'draw' || fav === 'away') ? fav : null,
+    favoriteOutcome: isResult && !tied && (fav === 'home' || fav === 'draw' || fav === 'away') ? fav : null,
     sides,
-    favorite: sides.find((s) => s.favorite) ?? sides[0],
+    favorite: sides.find((s) => s.favorite) ?? null,
     history: historyView(m.history),
     actual: showOutcome ? actualText(m, home, away) : null,
     status: showOutcome ? marketStatus(m) : null,

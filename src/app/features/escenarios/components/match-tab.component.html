@@ -121,8 +121,7 @@
         </svg>
         <div>
           <p><strong>{{ h.neutral_method?.note ?? 'No hay partidos en cancha neutral en los datos: estos números no se pudieron validar.' }}</strong></p>
-          <p class="small">Ninguno de los dos tiene ventaja de local: el modelo reparte por igual la ventaja de jugar en casa. {{ homeName() }} va primero solo por el orden en que los elegiste.</p>
-          @if (h.neutral_method?.dixon_coles) { <p class="small muted">{{ h.neutral_method?.dixon_coles }}</p> }
+          <p class="small">El modelo reparte por igual la ventaja de jugar en casa, así que ninguno la tiene; {{ homeName() }} va primero solo por el orden en que los elegiste.</p>
         </div>
       </div>
     } @else {
