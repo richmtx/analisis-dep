@@ -149,9 +149,18 @@ export class SeasonTabComponent {
   protected readonly zoneList = computed(() =>
     (this.base()?.zones.items ?? []).map((z) => ({ ...z, where: positionsText(z.positions) })),
   );
+  /** Nota de las zonas sin la referencia al archivo de configuración. */
+  protected readonly zonesNote = computed(() => {
+    const note = this.base()?.zones.note;
+    if (!note) return null;
+    return note.split(/(?<=\.)\s+/).filter((x) => !/\.json|\/|config/i.test(x)).join(' ') || null;
+  });
+
+  /** "Simulación" y "Ratings fijos" ya los explica el método: no se repiten. */
   protected readonly definitions = computed(() => {
     const defs = this.base()?.definitions ?? {};
-    const keys = [...DEF_ORDER.filter((k) => defs[k]), ...Object.keys(defs).filter((k) => !DEF_ORDER.includes(k) && k !== 'neutral_venue')];
+    const skip = ['neutral_venue', 'simulation', 'fixed_ratings'];
+    const keys = [...DEF_ORDER.filter((k) => defs[k] && !skip.includes(k)), ...Object.keys(defs).filter((k) => !DEF_ORDER.includes(k) && !skip.includes(k))];
     return keys.map((k) => ({ key: k, ...defs[k] }));
   });
 

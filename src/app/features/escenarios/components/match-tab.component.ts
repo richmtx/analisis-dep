@@ -127,6 +127,11 @@ export class MatchTabComponent {
     return day ? dayText(day) : null;
   });
 
+  /** Quita de un texto del backend las menciones a endpoints ("como en /predictions…"). */
+  protected plain(text: string): string {
+    return text.replace(/,?\s*[^,.:;]*\/[a-z_]+[^,.;]*/gi, '').replace(/\s+\./g, '.').trim();
+  }
+
   // ----------------------------------------------------------------- acciones
 
   protected setTeam(side: 'a' | 'b', id: number): void {

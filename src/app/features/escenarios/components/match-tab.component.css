@@ -51,9 +51,9 @@
 
 /* ---------- Resultado ---------- */
 .res-head { display: grid; gap: var(--space-2); }
-.res-teams { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
+.res-teams { display: flex; align-items: center; justify-content: center; gap: var(--space-3); min-width: 0; }
 .crest { flex: none; width: 40px; height: 40px; object-fit: contain; }
-.res-title { flex: 1; min-width: 0; font-size: var(--text-xl); font-weight: 700; line-height: 1.25; text-align: center; overflow-wrap: anywhere; }
+.res-title { flex: 0 1 auto; min-width: 0; font-size: var(--text-xl); font-weight: 700; line-height: 1.25; text-align: center; overflow-wrap: anywhere; }
 .vs { font-size: var(--text-sm); font-weight: 500; color: var(--color-text-muted); }
 .res-sub { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-2); font-size: var(--text-sm); }
 @media (max-width: 480px) {

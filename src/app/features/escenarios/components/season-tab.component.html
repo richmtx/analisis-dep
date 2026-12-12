@@ -58,9 +58,7 @@
             </li>
           }
         </ul>
-        @if (v.reference) {
-          <p class="valid-ref"><span class="k">Proyección simple:</span> {{ v.reference }}</p>
-        }
+        <p class="valid-ref">La proyección simple estira hasta el final los puntos por partido de cada equipo. Detalle en «Cómo se calcula».</p>
       } @else {
         <p class="valid-text">Esta liga todavía no tiene validación con temporadas anteriores.</p>
       }
@@ -175,10 +173,17 @@
       <div class="how-body">
         <section class="how-sec">
           <h3 class="sub-title">Método</h3>
-          <p>{{ b.method.text }}</p>
-          @if (b.meta.cutoffRule) { <p>{{ b.meta.cutoffRule }}</p> }
-          <p class="muted small">
-            {{ intText(b.method.simulations) }} simulaciones · versión del modelo <span class="mono">{{ b.league.model_version }}</span>
+          <p>
+            Para cada partido que falta, el modelo calcula la probabilidad de cada marcador posible: es el mismo modelo de los
+            pronósticos de cada partido. Con esas probabilidades se juega al azar el resto de la temporada
+            {{ intText(b.method.simulations) }} veces. En cada vuelta se arma la tabla final con los desempates de la liga y se anota
+            en qué lugar terminó cada equipo; los porcentajes son la proporción de vueltas en que pasó cada cosa.
+          </p>
+          <p>
+            La fuerza de cada equipo se calcula una sola vez, con los partidos jugados hasta el {{ cutoffText() }}, y no cambia
+            durante la simulación: el modelo no aprende de los resultados simulados. Por eso no toma en cuenta lesiones, fichajes,
+            cambios de entrenador ni rachas futuras, y la incertidumbre real es mayor que la que muestran los números, sobre todo si
+            falta mucha temporada.
           </p>
         </section>
 
@@ -205,7 +210,7 @@
               </li>
             }
           </ul>
-          @if (b.zones.note) { <p class="muted small">{{ b.zones.note }}</p> }
+          @if (zonesNote(); as note) { <p class="muted small">{{ note }}</p> }
         </section>
 
         @if (definitions().length) {
@@ -226,7 +231,8 @@
           <section class="how-sec">
             <h3 class="sub-title">Validación</h3>
             @if (b.validation?.verdict) { <p>{{ b.validation?.verdict }}</p> }
-            @if (b.validation?.fixed_ratings_note) { <p class="muted small">{{ b.validation?.fixed_ratings_note }}</p> }
+            @if (validation()?.reference; as ref) { <p><span class="k">Proyección simple (la referencia):</span> {{ ref }}</p> }
+            <p class="muted small">En la prueba con temporadas pasadas la fuerza de los equipos también quedó fija desde el corte hasta el final.</p>
           </section>
         }
       </div>

@@ -6,7 +6,7 @@ const SHORT: Record<string, string> = {
   champion: 'Campeón',
   champions_league: 'Champions',
   europa_league: 'Europa',
-  conference_league: 'Conference',
+  conference_league: 'Conf.',
   relegation_playoff: 'Playoff',
   relegation: 'Descenso',
 };
@@ -31,7 +31,7 @@ interface HeatRow {
 
 /** Medidas del SVG de la gráfica de barras (se escala al ancho disponible). */
 const W = 340;
-const H = 170;
+const H = 182;
 const PAD_L = 30;
 const PAD_R = 6;
 const TOP = 16;
@@ -57,6 +57,21 @@ const BASE = 128;
           @for (b of positions(); track b) { <col /> }
         </colgroup>
         <thead>
+          @if (marks().length) {
+            <tr class="marks">
+              <td></td>
+              @for (m of markCells(); track m.pos) {
+                <td>
+                  @if (m.label) {
+                    <span class="mark" [attr.title]="m.label + ' (' + m.pos + '.º)'">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4" /></svg>
+                      {{ m.label }}
+                    </span>
+                  }
+                </td>
+              }
+            </tr>
+          }
           <tr class="bands">
             <td></td>
             @for (b of bands(); track b.from) {
@@ -132,8 +147,12 @@ const BASE = 128;
                 @for (z of c.bandLabels; track z.x) {
                   <text class="zone" [attr.x]="z.x" [attr.y]="c.base + 28" text-anchor="middle">{{ z.text }}</text>
                 }
+                @for (m of c.markLabels; track m.x) {
+                  <path class="mark-tri" [attr.d]="'M' + m.x + ' ' + (c.base + 34) + 'l-4 6h8z'" />
+                  <text class="zone" [attr.x]="m.x - 4" [attr.y]="c.base + 49" text-anchor="start">{{ m.text }}</text>
+                }
               </svg>
-              <p class="chart-cap">Lugar final (1 = campeón) y % de simulaciones. Las líneas punteadas separan las zonas.</p>
+              <p class="chart-cap">Lugar final y % de simulaciones. Las líneas punteadas separan las zonas.</p>
             </div>
           }
         </li>
@@ -175,7 +194,16 @@ const BASE = 128;
     /* Desde 55 % de opacidad el texto pasa al principal (oscuro), que se lee mejor sobre naranja intenso. */
     .cell.is-dark { color: var(--color-on-secondary); font-weight: 700; }
     .band-start { box-shadow: inset 2px 0 0 var(--color-border-strong); }
-    tbody tr:hover .r-team { color: var(--color-line); }
+    /* Fila bajo el cursor: fondo sutil en el nombre (sin cambiar su color, que se leía como resaltado fijo). */
+    tbody tr:hover .r-team { background: var(--color-surface-muted); }
+    /* La marca puede salirse de su columna hacia la derecha (arriba no hay nada más). */
+    .marks td { padding: 0 0 2px; height: 22px; vertical-align: bottom; overflow: visible; white-space: nowrap; }
+    .mark {
+      position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 3px;
+      padding: 1px 6px 1px 4px; border-radius: var(--radius-xs); border: 1px dashed var(--color-line);
+      background: var(--color-surface); font-size: 0.6875rem; font-weight: 700; line-height: 1.3; white-space: nowrap;
+    }
+    .mark svg { flex: none; width: 12px; height: 12px; color: var(--color-line); }
 
     /* ---------- Lista (celular) ---------- */
     .list { display: grid; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
@@ -200,6 +228,7 @@ const BASE = 128;
     .axis { fill: var(--color-text-muted); font-size: 9px; font-family: var(--font-mono); }
     .val { fill: var(--color-text); font-size: 9px; font-weight: 700; font-family: var(--font-mono); }
     .zone { fill: var(--color-text); font-size: 9px; font-weight: 600; }
+    .mark-tri { fill: var(--color-line); }
 
     .zones-legend { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); margin: 0; padding: 0; list-style: none; font-size: var(--text-xs); color: var(--color-text-muted); }
     .zones-legend strong { color: var(--color-text); font-weight: 600; }
@@ -224,6 +253,20 @@ export class PositionHeatmapComponent {
   protected readonly bands = computed(() => zoneBands(this.zones(), this.nTeams()));
   /** Lugares donde empieza una banda (menos el primero): llevan una línea a la izquierda. */
   protected readonly bandStarts = computed(() => new Set(this.bands().slice(1).map((b) => b.from)));
+
+  /**
+   * Zonas que quedan dentro de otra más amplia y no tienen banda propia (el «Campeón» dentro
+   * de Champions): se marcan arriba de su columna.
+   */
+  protected readonly marks = computed(() => {
+    const owners = new Set(this.bands().map((b) => b.key));
+    return this.zones().filter((z) => !owners.has(z.key) && z.positions.length);
+  });
+  protected readonly markCells = computed(() => {
+    const at = new Map<number, string>();
+    for (const z of this.marks()) for (const p of z.positions) at.set(p, z.label);
+    return this.positions().map((pos) => ({ pos, label: at.get(pos) ?? null }));
+  });
 
   protected short(b: ZoneBand): string {
     return SHORT[b.key ?? ''] ?? b.label;
@@ -290,6 +333,8 @@ export class PositionHeatmapComponent {
     const bandLabels = bands
       .filter((b) => b.key && (b.to - b.from + 1) * slot >= 44)
       .map((b) => ({ x: PAD_L + ((b.from - 1 + b.to) / 2) * slot, text: SHORT[b.key!] ?? b.label }));
+    const marked = this.marks();
+    const markLabels = marked.flatMap((z) => z.positions.map((p) => ({ x: PAD_L + (p - 0.5) * slot, text: `${z.label} (${p}.º)` })));
     const grid = [0, max / 2, max].map((g) => ({ y: y(g), label: `${Math.round(g * 100)}%` }));
     const top = t.positions
       .map((p, i) => ({ p, pos: i + 1 }))
@@ -299,6 +344,6 @@ export class PositionHeatmapComponent {
       .map((x) => `${x.pos}.º ${probText(x.p)}`)
       .join(', ');
     const label = `${t.name ?? 'Equipo'}: lugares más probables ${top || 'sin datos'}.`;
-    return { w: W, h: H, padL: PAD_L, padR: PAD_R, top: TOP, base: BASE, bars, seps, bandLabels, grid, label };
+    return { w: W, h: H, padL: PAD_L, padR: PAD_R, top: TOP, base: BASE, bars, seps, bandLabels, markLabels, grid, label };
   });
 }

@@ -121,12 +121,12 @@
         </svg>
         <div>
           <p><strong>{{ h.neutral_method?.note ?? 'No hay partidos en cancha neutral en los datos: estos números no se pudieron validar.' }}</strong></p>
-          @if (h.venue_note) { <p class="small">{{ h.venue_note }}</p> }
+          <p class="small">Ninguno de los dos tiene ventaja de local: el modelo reparte por igual la ventaja de jugar en casa. {{ homeName() }} va primero solo por el orden en que los elegiste.</p>
           @if (h.neutral_method?.dixon_coles) { <p class="small muted">{{ h.neutral_method?.dixon_coles }}</p> }
         </div>
       </div>
-    } @else if (h.venue_note) {
-      <p class="aside">{{ h.venue_note }}</p>
+    } @else {
+      <p class="aside">{{ homeName() }} juega en casa: es lo que el modelo daría hoy a un partido real entre los dos, sin árbitro designado.</p>
     }
 
     <div class="res-grid">
@@ -167,7 +167,7 @@
         <p class="small muted">El modelo no trae mercados adicionales para esta liga.</p>
       }
       @for (o of h.extra_markets_omitted ?? []; track o.market) {
-        <p class="small muted">{{ o.reason }}</p>
+        <p class="small muted">{{ o.market.startsWith('cards') ? 'Tarjetas con árbitro: ' : '' }}{{ plain(o.reason) }}</p>
       }
     </div>
 
@@ -178,7 +178,7 @@
       </a>
       <p class="small muted">
         Partido imaginario: no está en el calendario y no aparece en la bitácora.
-        @if (ratingsText(); as r) { Ratings del modelo al {{ r }}. }
+        @if (ratingsText(); as r) { Fuerza de los equipos calculada con los partidos jugados hasta el {{ r }}. }
         <span class="mono">{{ h.league.model_version }}</span>
       </p>
     </div>
