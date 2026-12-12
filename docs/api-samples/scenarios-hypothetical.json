@@ -1,0 +1,349 @@
+{
+  "league": {
+    "api_football_id": 39,
+    "name": "Premier League",
+    "season": 2026,
+    "model_version": "eu39-elo-k20-ha30-r0-n100_dc-xi0.003-l5-n0.4_t2023",
+    "ratings_date": "2026-12-12",
+    "cutoff_rule": "Los ratings de hoy: el modelo se ajustó con los partidos jugados antes de esta fecha (fecha local de México), como /predictions para un partido de hoy."
+  },
+  "venue": "neutral",
+  "venue_note": "Cancha neutral: «home» y «away» solo indican el orden de los equipos del pedido; ninguno tiene ventaja de local.",
+  "home_team": {
+    "team_id": 42,
+    "db_id": 25,
+    "name": "Arsenal",
+    "logo": "https://media.api-sports.io/football/teams/42.png"
+  },
+  "away_team": {
+    "team_id": 50,
+    "db_id": 36,
+    "name": "Manchester City",
+    "logo": "https://media.api-sports.io/football/teams/50.png"
+  },
+  "history": {
+    "cutoff_date": "2026-12-12",
+    "matches": 1660,
+    "last_match_date": "2026-12-06"
+  },
+  "elo": {
+    "home": 0.4036736265705442,
+    "draw": 0.27885458851383577,
+    "away": 0.31747178491562006
+  },
+  "dixon_coles": {
+    "home": 0.4039267923545353,
+    "draw": 0.2975106872421399,
+    "away": 0.29856252040332476,
+    "expected_goals": {
+      "home": 1.322407849171982,
+      "away": 1.1037306851287683
+    },
+    "over_2_5": 0.43710518031056045,
+    "btts": 0.502601717179314,
+    "top_scores": [
+      {
+        "home": 1,
+        "away": 1,
+        "probability": 0.14134288314138127
+      },
+      {
+        "home": 1,
+        "away": 0,
+        "probability": 0.10452231783242126
+      },
+      {
+        "home": 0,
+        "away": 0,
+        "probability": 0.100726183644106
+      },
+      {
+        "home": 2,
+        "away": 1,
+        "probability": 0.08529144299438557
+      }
+    ],
+    "score_matrix": {
+      "max_goals": 5,
+      "probabilities": [
+        [
+          0.100726183644106,
+          0.08519618601495915,
+          0.05383165624795581,
+          0.019805216944057527,
+          0.005464906416697124,
+          0.0012063569806931445
+        ],
+        [
+          0.10452231783242126,
+          0.14134288314138127,
+          0.07118740475622473,
+          0.02619057434137561,
+          0.007226835140430608,
+          0.0015952959401720275
+        ],
+        [
+          0.07727559280861611,
+          0.08529144299438557,
+          0.047069391405907234,
+          0.01731731054167871,
+          0.004778411757188669,
+          0.0010548159365178428
+        ],
+        [
+          0.034063283493177304,
+          0.037596691227660045,
+          0.020748310883639987,
+          0.007633515795621545,
+          0.0021063364047606598,
+          0.00046496562462763024
+        ],
+        [
+          0.011261388364987012,
+          0.012429539895588254,
+          0.006859432292396492,
+          0.002523655301227058,
+          0.0006963589486630471,
+          0.0001537185479006828
+        ],
+        [
+          0.002978429673286572,
+          0.003287384223904442,
+          0.0018141934208657769,
+          0.0006674603157894291,
+          0.00018417410791063258,
+          0.00004065572286143646
+        ]
+      ],
+      "other": 0.0034077229103636197
+    },
+    "totals": {
+      "over_0_5": 0.899273816355894,
+      "under_0_5": 0.100726183644106,
+      "over_1_5": 0.7095553125085137,
+      "under_1_5": 0.29044468749148644,
+      "over_2_5": 0.43710518031056045,
+      "under_2_5": 0.5628948196894396,
+      "over_3_5": 0.22675783212271525,
+      "under_3_5": 0.7732421678772847,
+      "over_4_5": 0.0991748803660883,
+      "under_4_5": 0.900825119633912
+    },
+    "team_totals": {
+      "home": {
+        "0": 0.2664928974157821,
+        "1": 0.352412299291214,
+        "2": 0.23301639536372357,
+        "3_plus": 0.14807840792928054
+      },
+      "away": {
+        "0": 0.3316315690490101,
+        "1": 0.3660319389167923,
+        "2": 0.2020003413598213,
+        "3_plus": 0.10033615067437644
+      }
+    },
+    "double_chance": {
+      "home_or_draw": 0.7014374795966752,
+      "home_or_away": 0.7024893127578601,
+      "draw_or_away": 0.5960732076454647
+    },
+    "clean_sheet": {
+      "home": 0.3316315690490101,
+      "away": 0.2664928974157821
+    },
+    "margin": {
+      "away_3_plus": 0.03729871727369642,
+      "away_2": 0.08529510121838346,
+      "away_1": 0.17596870191124492,
+      "draw": 0.2975106872421399,
+      "home_1": 0.21327918137502755,
+      "home_2": 0.12244151433798381,
+      "home_3_plus": 0.06820609664152398
+    }
+  },
+  "neutral_method": {
+    "dixon_coles": "La ventaja de local de la liga se reparte por igual: cada equipo recibe la mitad del efecto. Ninguno tiene ventaja y el total de goles esperado se parece al de un partido normal.",
+    "elo": "Sin los puntos de ventaja de local y con los umbrales de la fórmula de probabilidades centrados: se conserva la probabilidad de empate y se quita el desplazamiento hacia el local.",
+    "extra_markets": "Córners, tiros a puerta y tarjetas: la ventaja de local de cada modelo se reparte por igual, como en Dixon-Coles. Primer tiempo: goles esperados en cancha neutral × la fracción promedio de goles que llegan en el primer tiempo (de local y de visitante).",
+    "validated": false,
+    "note": "No hay partidos en cancha neutral en los datos: estos números no se pudieron validar."
+  },
+  "extra_markets": {
+    "corners": {
+      "home": {
+        "model_version": "mk1-crn-team-l39-nb-xi0.004-r50_t2023-2024",
+        "expected": 4.577589295536208,
+        "distribution": [
+          0.017440283017734533,
+          0.06276252031079022,
+          0.1196426746837139,
+          0.16057615465176595,
+          0.17022015655750486,
+          0.15163472450413576,
+          0.11796975103249072,
+          0.08227142979895902,
+          0.05240280408188212,
+          0.030914413052176886,
+          0.01707491131551307,
+          0.008905538968106209,
+          0.004416381683060327,
+          0.0020943195286360393,
+          0.0009542096222041141,
+          0.0004193747036890601,
+          0.0001784002947833379,
+          0.00007367068140311498,
+          0.000029607503265392975,
+          0.000011605923097440273,
+          0.000007068085087991172
+        ],
+        "distribution_max": 20,
+        "lines": {
+          "over_3_5": 0.6395783673359954,
+          "under_3_5": 0.3604216326640046,
+          "over_4_5": 0.4693582107784905,
+          "under_4_5": 0.5306417892215095,
+          "over_5_5": 0.31772348627435476,
+          "under_5_5": 0.6822765137256452,
+          "over_6_5": 0.19975373524186402,
+          "under_6_5": 0.800246264758136
+        }
+      },
+      "away": {
+        "model_version": "mk1-crn-team-l39-nb-xi0.004-r50_t2023-2024",
+        "expected": 4.69571467417248,
+        "distribution": [
+          0.01589767198257947,
+          0.05836537911040177,
+          0.11350525835443813,
+          0.1554124668434537,
+          0.1680702005601507,
+          0.15274019176909326,
+          0.12122725186146606,
+          0.0862489019134226,
+          0.056044627704489945,
+          0.03372992685243123,
+          0.019005871254654493,
+          0.0101126381344739,
+          0.005116179708040747,
+          0.0024751245938141337,
+          0.0011504635064329446,
+          0.0005158295508218353,
+          0.00022385896300756557,
+          0.00009430800091640566,
+          0.00003866611785665637,
+          0.000015462631474006317,
+          0.000009720586580441726
+        ],
+        "distribution_max": 20,
+        "lines": {
+          "over_3_5": 0.6568192237091269,
+          "under_3_5": 0.34318077629087307,
+          "over_4_5": 0.48874902314897617,
+          "under_4_5": 0.5112509768510238,
+          "over_5_5": 0.3360088313798829,
+          "under_5_5": 0.6639911686201171,
+          "over_6_5": 0.2147815795184168,
+          "under_6_5": 0.7852184204815832
+        }
+      }
+    },
+    "shots_on_target": {
+      "home": {
+        "model_version": "mk1-sot-team-l39-po-xi0.004-r20_t2023-2024",
+        "expected": 3.9739381769594715,
+        "distribution": [
+          0.01879925237997683,
+          0.07470706673108614,
+          0.14844063228566098,
+          0.19663129855066355,
+          0.19535015602389944,
+          0.15526188857967274,
+          0.10283352440893137,
+          0.05837915264570659,
+          0.02899939292966475,
+          0.012804643852427055,
+          0.005088486304752924,
+          0.0018383027263084585,
+          0.0006087751154071556,
+          0.000186094974792262,
+          0.000052823566061948426,
+          0.000013994505721114501,
+          0.000003475831284550916,
+          8.125140375498225e-7,
+          1.7938225295192953e-7,
+          3.751863069866699e-8,
+          9.173060977474279e-9
+        ],
+        "distribution_max": 20,
+        "lines": {
+          "over_2_5": 0.758053048603276,
+          "under_2_5": 0.24194695139672395,
+          "over_3_5": 0.5614217500526125,
+          "under_3_5": 0.4385782499473875,
+          "over_4_5": 0.36607159402871314,
+          "under_4_5": 0.6339284059712869,
+          "over_5_5": 0.21080970544904043,
+          "under_5_5": 0.7891902945509596
+        }
+      },
+      "away": {
+        "model_version": "mk1-sot-team-l39-po-xi0.004-r20_t2023-2024",
+        "expected": 3.517057813577972,
+        "distribution": [
+          0.029686650463056644,
+          0.1044096659700515,
+          0.18360741575651784,
+          0.21525263207244014,
+          0.18926398788089996,
+          0.13313047748108917,
+          0.07803793100837182,
+          0.03920913071549327,
+          0.01723759744331569,
+          0.006736180752813907,
+          0.0023691537150357664,
+          0.0007574955077303484,
+          0.00022201295785110329,
+          0.000060064031394290867,
+          0.000015089190780734458,
+          0.000003537970422396719,
+          7.77702907393633e-7,
+          1.6089565218182848e-7,
+          3.143773948204588e-8,
+          5.819386699292524e-9,
+          1.2270495730604125e-9
+        ],
+        "distribution_max": 20,
+        "lines": {
+          "over_2_5": 0.682296267810374,
+          "under_2_5": 0.317703732189626,
+          "over_3_5": 0.46704363573793384,
+          "under_3_5": 0.5329563642620662,
+          "over_4_5": 0.2777796478570339,
+          "under_4_5": 0.7222203521429661,
+          "over_5_5": 0.1446491703759447,
+          "under_5_5": 0.8553508296240553
+        }
+      }
+    },
+    "first_half": {
+      "result": {
+        "model_version": "mk1-ht-1x2-l39-ftdc-xi0.003-r5-n0.4_t2023-2024",
+        "home": 0.3081397776729272,
+        "draw": 0.44732113616183894,
+        "away": 0.24453908616523393
+      }
+    }
+  },
+  "extra_markets_omitted": [],
+  "definitions": {
+    "fixed_ratings": {
+      "title": "Ratings fijos",
+      "text": "La fuerza de cada equipo se calcula una vez, con los partidos jugados antes de hoy, y no cambia durante la simulación: el modelo no aprende de los resultados simulados. Por eso no incluye lesiones, fichajes, cambios de entrenador ni rachas futuras; en la realidad hay más incertidumbre que la que muestran los números, sobre todo si falta mucha temporada."
+    },
+    "neutral_venue": {
+      "title": "Cancha neutral",
+      "text": "Partido sin local: a ninguno de los dos le ayuda jugar en casa. El modelo reparte por igual la ventaja de local de la liga entre los dos equipos, así ninguno tiene ventaja y el total de goles esperado se parece al de un partido normal. No hay partidos en cancha neutral en los datos, así que esta parte no se pudo validar."
+    }
+  }
+}

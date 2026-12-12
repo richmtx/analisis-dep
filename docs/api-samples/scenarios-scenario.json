@@ -1,0 +1,2316 @@
+{
+  "meta": {
+    "league": {
+      "id": 39,
+      "name": "Premier League"
+    },
+    "cutoffDate": "2026-12-12",
+    "cutoffRule": "Ratings fijos: el modelo se ajustó una vez con los partidos jugados antes de esta fecha (fecha local de México) y no cambia durante la simulación.",
+    "simulations": 10000,
+    "computedAt": "2026-12-12T21:30:07.084Z",
+    "fromCache": false,
+    "fixedResults": 1
+  },
+  "league": {
+    "api_football_id": 39,
+    "name": "Premier League",
+    "season": 2026,
+    "season_label": "2026/27",
+    "model_version": "eu39-elo-k20-ha30-r0-n100_dc-xi0.003-l5-n0.4_t2023",
+    "ratings_date": "2026-12-12",
+    "cutoff_rule": "Ratings fijos: el modelo se ajustó una vez con los partidos jugados antes de esta fecha (fecha local de México) y no cambia durante la simulación.",
+    "history_matches": 1660,
+    "last_history_date": "2026-12-06",
+    "seconds": {
+      "fit": 0.004,
+      "setup": 0.102,
+      "simulation": 0.656,
+      "scenario_simulation": 0.501,
+      "request": 0.723
+    },
+    "played_matches": 144,
+    "pending_matches": 236,
+    "n_teams": 20
+  },
+  "method": {
+    "type": "monte_carlo",
+    "simulations": 10000,
+    "seed": 20261210,
+    "fixed_ratings": true,
+    "text": "Cada partido que falta se sortea con la matriz de marcadores de Dixon-Coles que usa /predictions. RATINGS FIJOS: el modelo se ajustó una sola vez con los partidos jugados antes de ratings_date y esos ratings se usan para todos los partidos pendientes de todas las simulaciones; el modelo no se actualiza con los resultados simulados.",
+    "tiebreakers": {
+      "criteria": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "h2h_away_goals"
+      ],
+      "criteria_text": [
+        "puntos",
+        "diferencia de goles",
+        "goles a favor",
+        "puntos entre los empatados",
+        "goles de visitante entre los empatados"
+      ],
+      "text": "Puntos, diferencia de goles, goles a favor, puntos entre los empatados y goles de visitante entre los empatados.",
+      "approximation": "Si el empate decide el título, el descenso o una plaza europea, el reglamento pide un partido de desempate; aquí se resuelve por sorteo.",
+      "final": "Si siguen empatados después del último criterio, sorteo."
+    }
+  },
+  "scenario": {
+    "fixed_results": [
+      {
+        "fixture_id": 1557507,
+        "round": "Regular Season - 15",
+        "date": "2026-12-13",
+        "home_team": {
+          "team_id": 42,
+          "name": "Arsenal",
+          "db_id": 25,
+          "logo": "https://media.api-sports.io/football/teams/42.png"
+        },
+        "away_team": {
+          "team_id": 35,
+          "name": "Bournemouth",
+          "db_id": 30,
+          "logo": "https://media.api-sports.io/football/teams/35.png"
+        },
+        "type": "score",
+        "result": "away",
+        "home_goals": 0,
+        "away_goals": 2,
+        "db_id": 7477
+      }
+    ],
+    "all_simulations_respect_fixed_results": true,
+    "base": "Misma semilla y mismos números al azar que GET /simulation: la diferencia contra la base sale solo de los resultados fijados. Con un resultado (local, empate o visitante) el marcador se sortea solo entre los marcadores de ese resultado."
+  },
+  "zones": {
+    "verify": true,
+    "note": "Lugares de la temporada actual; valores a verificar: pueden cambiar por las copas nacionales o los lugares extra de la UEFA. Se editan en config/zonas.json.",
+    "items": [
+      {
+        "key": "champion",
+        "label": "Campeón",
+        "positions": [
+          1
+        ]
+      },
+      {
+        "key": "champions_league",
+        "label": "Champions League",
+        "positions": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "nota": "Inglaterra puede ganar un quinto lugar por el coeficiente UEFA de la temporada (European Performance Spot); no se incluye."
+      },
+      {
+        "key": "europa_league",
+        "label": "Europa League",
+        "positions": [
+          5
+        ],
+        "nota": "Puede cambiar según los campeones de la FA Cup y la EFL Cup."
+      },
+      {
+        "key": "conference_league",
+        "label": "Conference League",
+        "positions": [
+          6
+        ],
+        "nota": "Depende de los campeones de la FA Cup y la EFL Cup; puede ser el 6.º, el 7.º o ninguno."
+      },
+      {
+        "key": "relegation",
+        "label": "Descenso directo",
+        "positions": [
+          18,
+          19,
+          20
+        ]
+      }
+    ]
+  },
+  "table_check": {
+    "stored_available": true,
+    "stored_fetched_at": "2026-12-12T21:10:28Z",
+    "last_result_kickoff": "2026-12-12T17:30:00Z",
+    "matches": true,
+    "teams_compared": 20,
+    "mismatches": [],
+    "point_adjustments": [],
+    "rule": "Se comparan partidos jugados, ganados, empatados, perdidos, goles, puntos y lugar de cada equipo. La simulación siempre parte de los resultados de la base; de la tabla guardada solo toma los ajustes de puntos (puntos distintos de 3 × ganados + empatados)."
+  },
+  "teams": [
+    {
+      "team_id": 42,
+      "db_id": 25,
+      "name": "Arsenal",
+      "current": {
+        "position": 1,
+        "points": 31,
+        "played": 14,
+        "win": 9,
+        "draw": 4,
+        "lose": 1,
+        "goals_for": 21,
+        "goals_against": 11,
+        "goal_difference": 10,
+        "points_adjustment": 0
+      },
+      "remaining_matches": 24,
+      "expected_points": {
+        "mean": 77.8033,
+        "p10": 71,
+        "p90": 85
+      },
+      "expected_position": 1.4528,
+      "positions": [
+        0.6989,
+        0.2049,
+        0.0617,
+        0.0219,
+        0.0076,
+        0.0028,
+        0.0013,
+        0.0008,
+        0,
+        0,
+        0.0001,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "title": 0.6989,
+      "zones": {
+        "champion": 0.6989,
+        "champions_league": 0.9873999999999999,
+        "europa_league": 0.0076,
+        "conference_league": 0.0028,
+        "relegation": 0
+      },
+      "delta_vs_base": {
+        "title_pp": -8.430000000000003,
+        "zones_pp": {
+          "champion": -8.430000000000003,
+          "champions_league": -0.6800000000000139,
+          "europa_league": 0.33,
+          "conference_league": 0.22,
+          "relegation": 0
+        },
+        "expected_points": -2.0670000000000073,
+        "expected_position": 0.15290000000000026,
+        "positions_pp": [
+          -8.430000000000003,
+          4.519999999999999,
+          2.2199999999999998,
+          1.01,
+          0.33,
+          0.22,
+          0.04999999999999999,
+          0.08,
+          -0.01,
+          0,
+          0.01,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "logo": "https://media.api-sports.io/football/teams/42.png"
+    },
+    {
+      "team_id": 50,
+      "db_id": 36,
+      "name": "Manchester City",
+      "current": {
+        "position": 2,
+        "points": 28,
+        "played": 15,
+        "win": 8,
+        "draw": 4,
+        "lose": 3,
+        "goals_for": 30,
+        "goals_against": 20,
+        "goal_difference": 10,
+        "points_adjustment": 0
+      },
+      "remaining_matches": 23,
+      "expected_points": {
+        "mean": 71.5751,
+        "p10": 64,
+        "p90": 79
+      },
+      "expected_position": 2.6421,
+      "positions": [
+        0.1995,
+        0.3958,
+        0.1871,
+        0.1029,
+        0.0593,
+        0.0275,
+        0.0159,
+        0.0066,
+        0.0031,
+        0.0012,
+        0.0007,
+        0.0003,
+        0.0001,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "title": 0.1995,
+      "zones": {
+        "champion": 0.1995,
+        "champions_league": 0.8853,
+        "europa_league": 0.0593,
+        "conference_league": 0.0275,
+        "relegation": 0
+      },
+      "delta_vs_base": {
+        "title_pp": 5.070000000000002,
+        "zones_pp": {
+          "champion": 5.070000000000002,
+          "champions_league": -0.7699999999999929,
+          "europa_league": 0.34,
+          "conference_league": 0.1299999999999999,
+          "relegation": 0
+        },
+        "expected_points": 0,
+        "expected_position": -0.03270000000000017,
+        "positions_pp": [
+          5.070000000000002,
+          -4.460000000000003,
+          -1.3000000000000012,
+          -0.07999999999999952,
+          0.34,
+          0.1299999999999999,
+          0.17,
+          0.08000000000000004,
+          0.02000000000000001,
+          0.029999999999999992,
+          -0.010000000000000005,
+          0.009999999999999997,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "logo": "https://media.api-sports.io/football/teams/50.png"
+    },
+    {
+      "team_id": 40,
+      "db_id": 22,
+      "name": "Liverpool",
+      "current": {
+        "position": 3,
+        "points": 26,
+        "played": 15,
+        "win": 7,
+        "draw": 5,
+        "lose": 3,
+        "goals_for": 21,
+        "goals_against": 15,
+        "goal_difference": 6,
+        "points_adjustment": 0
+      },
+      "remaining_matches": 23,
+      "expected_points": {
+        "mean": 64.1119,
+        "p10": 56,
+        "p90": 72
+      },
+      "expected_position": 4.9688,
+      "positions": [
+        0.0263,
+        0.1001,
+        0.1797,
+        0.1744,
+        0.1614,
+        0.1236,
+        0.0909,
+        0.06,
+        0.0382,
+        0.0212,
+        0.013,
+        0.0062,
+        0.0034,
+        0.0008,
+        0.0007,
+        0.0001,
+        0,
+        0,
+        0,
+        0
+      ],
+      "title": 0.0263,
+      "zones": {
+        "champion": 0.0263,
+        "champions_league": 0.4805,
+        "europa_league": 0.1614,
+        "conference_league": 0.1236,
+        "relegation": 0
+      },
+      "delta_vs_base": {
+        "title_pp": 0.8199999999999998,
+        "zones_pp": {
+          "champion": 0.8199999999999998,
+          "champions_league": -1.5699999999999992,
+          "europa_league": -0.4500000000000004,
+          "conference_league": 0.32999999999999974,
+          "relegation": 0
+        },
+        "expected_points": 0,
+        "expected_position": 0.06599999999999984,
+        "positions_pp": [
+          0.8199999999999998,
+          -0.3600000000000006,
+          -0.9899999999999992,
+          -1.0399999999999991,
+          -0.4500000000000004,
+          0.32999999999999974,
+          0.6999999999999993,
+          0.4400000000000001,
+          0.2799999999999997,
+          0.10000000000000009,
+          0.11999999999999997,
+          0.00999999999999994,
+          0.03999999999999997,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "logo": "https://media.api-sports.io/football/teams/40.png"
+    },
+    {
+      "team_id": 55,
+      "db_id": 33,
+      "name": "Brentford",
+      "current": {
+        "position": 4,
+        "points": 25,
+        "played": 15,
+        "win": 6,
+        "draw": 7,
+        "lose": 2,
+        "goals_for": 28,
+        "goals_against": 13,
+        "goal_difference": 15,
+        "points_adjustment": 0
+      },
+      "remaining_matches": 23,
+      "expected_points": {
+        "mean": 63.8207,
+        "p10": 56,
+        "p90": 72
+      },
+      "expected_position": 4.916600000000001,
+      "positions": [
+        0.0255,
+        0.0982,
+        0.1794,
+        0.1895,
+        0.1604,
+        0.1212,
+        0.0883,
+        0.0594,
+        0.0375,
+        0.0207,
+        0.0118,
+        0.0051,
+        0.0019,
+        0.0008,
+        0.0002,
+        0.0001,
+        0,
+        0,
+        0,
+        0
+      ],
+      "title": 0.0255,
+      "zones": {
+        "champion": 0.0255,
+        "champions_league": 0.4926,
+        "europa_league": 0.1604,
+        "conference_league": 0.1212,
+        "relegation": 0
+      },
+      "delta_vs_base": {
+        "title_pp": 0.9199999999999999,
+        "zones_pp": {
+          "champion": 0.9199999999999999,
+          "champions_league": -1.7200000000000049,
+          "europa_league": -0.20000000000000018,
+          "conference_league": 0.4699999999999996,
+          "relegation": 0
+        },
+        "expected_points": 0,
+        "expected_position": 0.06520000000000081,
+        "positions_pp": [
+          0.9199999999999999,
+          -0.5299999999999999,
+          -0.8000000000000007,
+          -1.31,
+          -0.20000000000000018,
+          0.4699999999999996,
+          0.32999999999999974,
+          0.49000000000000016,
+          0.2599999999999998,
+          0.28,
+          0,
+          0.07,
+          0.010000000000000005,
+          0.010000000000000005,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "logo": "https://media.api-sports.io/football/teams/55.png"
+    },
+    {
+      "team_id": 51,
+      "db_id": 28,
+      "name": "Brighton",
+      "current": {
+        "position": 5,
+        "points": 24,
+        "played": 14,
+        "win": 7,
+        "draw": 3,
+        "lose": 4,
+        "goals_for": 26,
+        "goals_against": 10,
+        "goal_difference": 16,
+        "points_adjustment": 0
+      },
+      "remaining_matches": 24,
+      "expected_points": {
+        "mean": 65.0343,
+        "p10": 57,
+        "p90": 73
+      },
+      "expected_position": 4.4792000000000005,
+      "positions": [
+        0.041,
+        0.1383,
+        0.2107,
+        0.1871,
+        0.1475,
+        0.1015,
+        0.0702,
+        0.0448,
+        0.0276,
+        0.0171,
+        0.0081,
+        0.0037,
+        0.0019,
+        0.0004,
+        0,
+        0.0001,
+        0,
+        0,
+        0,
+        0
+      ],
+      "title": 0.041,
+      "zones": {
+        "champion": 0.041,
+        "champions_league": 0.5771,
+        "europa_league": 0.1475,
+        "conference_league": 0.1015,
+        "relegation": 0
+      },
+      "delta_vs_base": {
+        "title_pp": 1.2100000000000004,
+        "zones_pp": {
+          "champion": 1.2100000000000004,
+          "champions_league": -1.3600000000000056,
+          "europa_league": -0.21000000000000185,
+          "conference_league": 0.31000000000000055,
+          "relegation": 0
+        },
+        "expected_points": 0,
+        "expected_position": 0.04420000000000002,
+        "positions_pp": [
+          1.2100000000000004,
+          -0.3799999999999998,
+          -1.4399999999999995,
+          -0.7500000000000007,
+          -0.21000000000000185,
+          0.31000000000000055,
+          0.39000000000000007,
+          0.44999999999999973,
+          0.1499999999999998,
+          0.21000000000000013,
+          0.01999999999999988,
+          0.04000000000000002,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "logo": "https://media.api-sports.io/football/teams/51.png"
+    },
+    {
+      "team_id": 63,
+      "db_id": 39,
+      "name": "Leeds",
+      "current": {
+        "position": 6,
+        "points": 24,
+        "played": 15,
+        "win": 6,
+        "draw": 6,
+        "lose": 3,
+        "goals_for": 19,
+        "goals_against": 12,
+        "goal_difference": 7,
+        "points_adjustment": 0
+      },
+      "remaining_matches": 23,
+      "expected_points": {
+        "mean": 57.006,
+        "p10": 49,
+        "p90": 65
+      },
+      "expected_position": 7.905799999999998,
+      "positions": [
+        0.0016,
+        0.0109,
+        0.033,
+        0.0651,
+        0.0929,
+        0.1224,
+        0.1354,
+        0.1406,
+        0.1225,
+        0.095,
+        0.0761,
+        0.047,
+        0.029,
+        0.0144,
+        0.0085,
+        0.0038,
+        0.0015,
+        0.0002,
+        0.0001,
+        0
+      ],
+      "title": 0.0016,
+      "zones": {
+        "champion": 0.0016,
+        "champions_league": 0.1106,
+        "europa_league": 0.0929,
+        "conference_league": 0.1224,
+        "relegation": 0.00030000000000000003
+      },
+      "delta_vs_base": {
+        "title_pp": 0.060000000000000005,
+        "zones_pp": {
+          "champion": 0.060000000000000005,
+          "champions_league": -0.6699999999999997,
+          "europa_league": -0.4500000000000004,
+          "conference_league": -0.8699999999999999,
+          "relegation": 0
+        },
+        "expected_points": 0,
+        "expected_position": 0.101799999999999,
+        "positions_pp": [
+          0.060000000000000005,
+          0.020000000000000052,
+          -0.27000000000000013,
+          -0.47999999999999987,
+          -0.4500000000000004,
+          -0.8699999999999999,
+          -0.19000000000000128,
+          0.5099999999999993,
+          0.3699999999999995,
+          0.6599999999999995,
+          0.2799999999999997,
+          0.20999999999999977,
+          0.11000000000000003,
+          0.03999999999999993,
+          -0.00999999999999994,
+          0.009999999999999983,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "logo": "https://media.api-sports.io/football/teams/63.png"
+    },
+    {
+      "team_id": 49,
+      "db_id": 35,
+      "name": "Chelsea",
+      "current": {
+        "position": 7,
+        "points": 23,
+        "played": 15,
+        "win": 7,
+        "draw": 2,
+        "lose": 6,
+        "goals_for": 30,
+        "goals_against": 27,
+        "goal_difference": 3,
+        "points_adjustment": 0
+      },
+      "remaining_matches": 23,
+      "expected_points": {
+        "mean": 57.0063,
+        "p10": 49,
+        "p90": 65
+      },
+      "expected_position": 7.968399999999999,
+      "positions": [
+        0.0016,
+        0.0135,
+        0.0335,
+        0.0636,
+        0.0893,
+        0.1177,
+        0.1286,
+        0.1329,
+        0.1289,
+        0.1018,
+        0.0757,
+        0.0528,
+        0.033,
+        0.0164,
+        0.0069,
+        0.0025,
+        0.0011,
+        0.0002,
+        0,
+        0
+      ],
+      "title": 0.0016,
+      "zones": {
+        "champion": 0.0016,
+        "champions_league": 0.11220000000000001,
+        "europa_league": 0.0893,
+        "conference_league": 0.1177,
+        "relegation": 0.0002
+      },
+      "delta_vs_base": {
+        "title_pp": 0.060000000000000005,
+        "zones_pp": {
+          "champion": 0.060000000000000005,
+          "champions_league": -0.5199999999999996,
+          "europa_league": -0.6399999999999989,
+          "conference_league": -0.7099999999999995,
+          "relegation": 0
+        },
+        "expected_points": 0,
+        "expected_position": 0.10299999999999976,
+        "positions_pp": [
+          0.060000000000000005,
+          -0.050000000000000044,
+          -0.13999999999999985,
+          -0.39000000000000007,
+          -0.6399999999999989,
+          -0.7099999999999995,
+          -0.42000000000000093,
+          0.6699999999999984,
+          0.20999999999999908,
+          0.6900000000000004,
+          0.29,
+          0.27000000000000013,
+          0.11000000000000038,
+          0.050000000000000044,
+          -0.010000000000000026,
+          0.010000000000000026,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "logo": "https://media.api-sports.io/football/teams/49.png"
+    },
+    {
+      "team_id": 35,
+      "db_id": 30,
+      "name": "Bournemouth",
+      "current": {
+        "position": 8,
+        "points": 22,
+        "played": 14,
+        "win": 6,
+        "draw": 4,
+        "lose": 4,
+        "goals_for": 20,
+        "goals_against": 17,
+        "goal_difference": 3,
+        "points_adjustment": 0
+      },
+      "remaining_matches": 24,
+      "expected_points": {
+        "mean": 59.2598,
+        "p10": 51,
+        "p90": 67
+      },
+      "expected_position": 6.955800000000001,
+      "positions": [
+        0.0038,
+        0.0226,
+        0.065,
+        0.1072,
+        0.1211,
+        0.1439,
+        0.1418,
+        0.1193,
+        0.0955,
+        0.0731,
+        0.0492,
+        0.0316,
+        0.0136,
+        0.0078,
+        0.0026,
+        0.0012,
+        0.0006,
+        0.0001,
+        0,
+        0
+      ],
+      "title": 0.0038,
+      "zones": {
+        "champion": 0.0038,
+        "champions_league": 0.1986,
+        "europa_league": 0.1211,
+        "conference_league": 0.1439,
+        "relegation": 0.0001
+      },
+      "delta_vs_base": {
+        "title_pp": 0.24000000000000002,
+        "zones_pp": {
+          "champion": 0.24000000000000002,
+          "champions_league": 8.260000000000002,
+          "europa_league": 2.6599999999999997,
+          "conference_league": 1.9199999999999995,
+          "relegation": -0.04
+        },
+        "expected_points": 2.3126999999999995,
+        "expected_position": -0.9548999999999985,
+        "positions_pp": [
+          0.24000000000000002,
+          1.3099999999999998,
+          2.86,
+          3.8500000000000005,
+          2.6599999999999997,
+          1.9199999999999995,
+          0.5500000000000005,
+          -1.12,
+          -1.2300000000000004,
+          -2.7499999999999996,
+          -2.5100000000000002,
+          -2.1599999999999993,
+          -1.9499999999999997,
+          -0.89,
+          -0.45999999999999996,
+          -0.27,
+          -0.010000000000000005,
+          -0.019999999999999997,
+          -0.02,
+          0
+        ]
+      },
+      "logo": "https://media.api-sports.io/football/teams/35.png"
+    },
+    {
+      "team_id": 34,
+      "db_id": 23,
+      "name": "Newcastle",
+      "current": {
+        "position": 9,
+        "points": 22,
+        "played": 15,
+        "win": 6,
+        "draw": 4,
+        "lose": 5,
+        "goals_for": 21,
+        "goals_against": 20,
+        "goal_difference": 1,
+        "points_adjustment": 0
+      },
+      "remaining_matches": 23,
+      "expected_points": {
+        "mean": 52.0053,
+        "p10": 45,
+        "p90": 60
+      },
+      "expected_position": 10.3566,
+      "positions": [
+        0.0002,
+        0.0017,
+        0.0075,
+        0.0121,
+        0.0272,
+        0.0444,
+        0.0695,
+        0.0891,
+        0.1194,
+        0.1413,
+        0.1388,
+        0.1205,
+        0.0941,
+        0.0657,
+        0.037,
+        0.0186,
+        0.0086,
+        0.0036,
+        0.0007,
+        0
+      ],
+      "title": 0.0002,
+      "zones": {
+        "champion": 0.0002,
+        "champions_league": 0.0215,
+        "europa_league": 0.0272,
+        "conference_league": 0.0444,
+        "relegation": 0.0043
+      },
+      "delta_vs_base": {
+        "title_pp": 0,
+        "zones_pp": {
+          "champion": 0,
+          "champions_league": -0.13000000000000025,
+          "europa_league": -0.2600000000000002,
+          "conference_league": -0.4400000000000001,
+          "relegation": 0
+        },
+        "expected_points": 0,
+        "expected_position": 0.0815999999999999,
+        "positions_pp": [
+          0,
+          -0.010000000000000005,
+          0.019999999999999966,
+          -0.14,
+          -0.2600000000000002,
+          -0.4400000000000001,
+          -0.39999999999999897,
+          -0.3500000000000003,
+          0.03000000000000086,
+          0.31000000000000194,
+          0.5400000000000016,
+          0.3599999999999992,
+          0.22999999999999965,
+          0.05999999999999894,
+          0.03999999999999976,
+          0.00999999999999994,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "logo": "https://media.api-sports.io/football/teams/34.png"
+    },
+    {
+      "team_id": 64,
+      "db_id": 144,
+      "name": "Hull City",
+      "current": {
+        "position": 10,
+        "points": 21,
+        "played": 14,
+        "win": 5,
+        "draw": 6,
+        "lose": 3,
+        "goals_for": 19,
+        "goals_against": 14,
+        "goal_difference": 5,
+        "points_adjustment": 0
+      },
+      "remaining_matches": 24,
+      "expected_points": {
+        "mean": 56.2181,
+        "p10": 48,
+        "p90": 64
+      },
+      "expected_position": 8.2828,
+      "positions": [
+        0.0012,
+        0.0118,
+        0.0307,
+        0.0506,
+        0.0809,
+        0.1061,
+        0.122,
+        0.1405,
+        0.1255,
+        0.1055,
+        0.0866,
+        0.0613,
+        0.039,
+        0.0203,
+        0.0097,
+        0.0063,
+        0.0018,
+        0.0002,
+        0,
+        0
+      ],
+      "title": 0.0012,
+      "zones": {
+        "champion": 0.0012,
+        "champions_league": 0.0943,
+        "europa_league": 0.0809,
+        "conference_league": 0.1061,
+        "relegation": 0.0002
+      },
+      "delta_vs_base": {
+        "title_pp": 0.03999999999999999,
+        "zones_pp": {
+          "champion": 0.03999999999999999,
+          "champions_league": -0.5299999999999999,
+          "europa_league": -0.6400000000000003,
+          "conference_league": -0.5400000000000003,
+          "relegation": 0
+        },
+        "expected_points": 0,
+        "expected_position": 0.10280000000000022,
+        "positions_pp": [
+          0.03999999999999999,
+          -0.040000000000000105,
+          -0.1299999999999999,
+          -0.40000000000000036,
+          -0.6400000000000003,
+          -0.5400000000000003,
+          -0.32000000000000084,
+          0.040000000000001146,
+          0.5900000000000003,
+          0.6400000000000003,
+          0.40999999999999925,
+          0.17,
+          0.13000000000000025,
+          0.02999999999999982,
+          0.020000000000000052,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "logo": "https://media.api-sports.io/football/teams/64.png"
+    },
+    {
+      "team_id": 47,
+      "db_id": 38,
+      "name": "Tottenham",
+      "current": {
+        "position": 11,
+        "points": 20,
+        "played": 14,
+        "win": 5,
+        "draw": 5,
+        "lose": 4,
+        "goals_for": 16,
+        "goals_against": 13,
+        "goal_difference": 3,
+        "points_adjustment": 0
+      },
+      "remaining_matches": 24,
+      "expected_points": {
+        "mean": 48.5394,
+        "p10": 41,
+        "p90": 56
+      },
+      "expected_position": 11.9343,
+      "positions": [
+        0,
+        0.0005,
+        0.0024,
+        0.0041,
+        0.0116,
+        0.019,
+        0.0302,
+        0.0469,
+        0.0725,
+        0.1042,
+        0.1255,
+        0.1406,
+        0.1434,
+        0.1182,
+        0.0869,
+        0.0512,
+        0.0281,
+        0.0105,
+        0.0035,
+        0.0007
+      ],
+      "title": 0,
+      "zones": {
+        "champion": 0,
+        "champions_league": 0.007,
+        "europa_league": 0.0116,
+        "conference_league": 0.019,
+        "relegation": 0.0147
+      },
+      "delta_vs_base": {
+        "title_pp": 0,
+        "zones_pp": {
+          "champion": 0,
+          "champions_league": -0.06999999999999992,
+          "europa_league": -0.07000000000000009,
+          "conference_league": -0.1299999999999999,
+          "relegation": 0
+        },
+        "expected_points": 0,
+        "expected_position": 0.05770000000000053,
+        "positions_pp": [
+          0,
+          0,
+          0,
+          -0.06999999999999992,
+          -0.07000000000000009,
+          -0.1299999999999999,
+          -0.33000000000000007,
+          -0.15000000000000013,
+          -0.22000000000000075,
+          -0.21000000000000046,
+          0.3600000000000006,
+          0.24000000000000132,
+          0.30000000000000027,
+          0.1799999999999996,
+          0.09000000000000119,
+          0.010000000000000286,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "logo": "https://media.api-sports.io/football/teams/47.png"
+    },
+    {
+      "team_id": 66,
+      "db_id": 32,
+      "name": "Aston Villa",
+      "current": {
+        "position": 12,
+        "points": 19,
+        "played": 14,
+        "win": 4,
+        "draw": 7,
+        "lose": 3,
+        "goals_for": 21,
+        "goals_against": 23,
+        "goal_difference": -2,
+        "points_adjustment": 0
+      },
+      "remaining_matches": 24,
+      "expected_points": {
+        "mean": 52.1545,
+        "p10": 44,
+        "p90": 60
+      },
+      "expected_position": 10.2817,
+      "positions": [
+        0.0004,
+        0.0015,
+        0.0085,
+        0.0168,
+        0.0308,
+        0.0503,
+        0.0718,
+        0.0921,
+        0.1128,
+        0.1329,
+        0.1324,
+        0.1179,
+        0.0968,
+        0.0627,
+        0.0377,
+        0.0201,
+        0.0105,
+        0.0028,
+        0.0012,
+        0
+      ],
+      "title": 0.0004,
+      "zones": {
+        "champion": 0.0004,
+        "champions_league": 0.027200000000000002,
+        "europa_league": 0.0308,
+        "conference_league": 0.0503,
+        "relegation": 0.004
+      },
+      "delta_vs_base": {
+        "title_pp": 0.010000000000000005,
+        "zones_pp": {
+          "champion": 0.010000000000000005,
+          "champions_league": -0.1799999999999996,
+          "europa_league": -0.3200000000000002,
+          "conference_league": -0.5400000000000003,
+          "relegation": 0
+        },
+        "expected_points": 0,
+        "expected_position": 0.08570000000000277,
+        "positions_pp": [
+          0.010000000000000005,
+          -0.019999999999999987,
+          -0.00999999999999994,
+          -0.1600000000000001,
+          -0.3200000000000002,
+          -0.5400000000000003,
+          -0.1799999999999996,
+          -0.32999999999999974,
+          -0.10000000000000009,
+          0.58,
+          0.2799999999999997,
+          0.38000000000000117,
+          0.31999999999999945,
+          0.04000000000000045,
+          0.050000000000000044,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "logo": "https://media.api-sports.io/football/teams/66.png"
+    },
+    {
+      "team_id": 45,
+      "db_id": 27,
+      "name": "Everton",
+      "current": {
+        "position": 13,
+        "points": 18,
+        "played": 14,
+        "win": 4,
+        "draw": 6,
+        "lose": 4,
+        "goals_for": 16,
+        "goals_against": 19,
+        "goal_difference": -3,
+        "points_adjustment": 0
+      },
+      "remaining_matches": 24,
+      "expected_points": {
+        "mean": 46.6579,
+        "p10": 39,
+        "p90": 55
+      },
+      "expected_position": 12.8636,
+      "positions": [
+        0,
+        0.0001,
+        0.0007,
+        0.0022,
+        0.0053,
+        0.01,
+        0.0169,
+        0.0306,
+        0.0497,
+        0.0741,
+        0.099,
+        0.1287,
+        0.1505,
+        0.1485,
+        0.119,
+        0.0801,
+        0.0532,
+        0.0232,
+        0.0069,
+        0.0013
+      ],
+      "title": 0,
+      "zones": {
+        "champion": 0,
+        "champions_league": 0.003,
+        "europa_league": 0.0053,
+        "conference_league": 0.01,
+        "relegation": 0.0314
+      },
+      "delta_vs_base": {
+        "title_pp": 0,
+        "zones_pp": {
+          "champion": 0,
+          "champions_league": -0.05,
+          "europa_league": -0.029999999999999992,
+          "conference_league": -0.059999999999999984,
+          "relegation": 0
+        },
+        "expected_points": 0,
+        "expected_position": 0.045099999999999696,
+        "positions_pp": [
+          0,
+          0,
+          -0.010000000000000005,
+          -0.03999999999999997,
+          -0.029999999999999992,
+          -0.059999999999999984,
+          -0.07000000000000027,
+          -0.44000000000000045,
+          -0.17,
+          -0.050000000000000044,
+          0.0800000000000009,
+          0.2799999999999997,
+          0.2500000000000002,
+          0.16999999999999793,
+          0.05999999999999894,
+          0.03000000000000086,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "logo": "https://media.api-sports.io/football/teams/45.png"
+    },
+    {
+      "team_id": 1346,
+      "db_id": 143,
+      "name": "Coventry",
+      "current": {
+        "position": 14,
+        "points": 15,
+        "played": 14,
+        "win": 5,
+        "draw": 0,
+        "lose": 9,
+        "goals_for": 16,
+        "goals_against": 27,
+        "goal_difference": -11,
+        "points_adjustment": 0
+      },
+      "remaining_matches": 24,
+      "expected_points": {
+        "mean": 34.9106,
+        "p10": 28,
+        "p90": 42
+      },
+      "expected_position": 17.6759,
+      "positions": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.0001,
+        0.0001,
+        0.0004,
+        0.0001,
+        0.002,
+        0.0036,
+        0.0085,
+        0.0168,
+        0.032,
+        0.0575,
+        0.1054,
+        0.1629,
+        0.2311,
+        0.2255,
+        0.154
+      ],
+      "title": 0,
+      "zones": {
+        "champion": 0,
+        "champions_league": 0,
+        "europa_league": 0,
+        "conference_league": 0.0001,
+        "relegation": 0.6106
+      },
+      "delta_vs_base": {
+        "title_pp": 0,
+        "zones_pp": {
+          "champion": 0,
+          "champions_league": 0,
+          "europa_league": 0,
+          "conference_league": 0,
+          "relegation": 0
+        },
+        "expected_points": 0,
+        "expected_position": 0.002899999999996794,
+        "positions_pp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -0.030000000000000002,
+          -0.02000000000000001,
+          -0.02000000000000001,
+          0.029999999999999992,
+          0.01999999999999988,
+          0,
+          -0.009999999999999593,
+          0.009999999999998899,
+          0.019999999999997797,
+          -0.009999999999998899,
+          0.010000000000001674,
+          0
+        ]
+      },
+      "logo": "https://media.api-sports.io/football/teams/1346.png"
+    },
+    {
+      "team_id": 65,
+      "db_id": 29,
+      "name": "Nottingham Forest",
+      "current": {
+        "position": 15,
+        "points": 14,
+        "played": 14,
+        "win": 3,
+        "draw": 5,
+        "lose": 6,
+        "goals_for": 13,
+        "goals_against": 18,
+        "goal_difference": -5,
+        "points_adjustment": 0
+      },
+      "remaining_matches": 24,
+      "expected_points": {
+        "mean": 45.383,
+        "p10": 38,
+        "p90": 53
+      },
+      "expected_position": 13.3487,
+      "positions": [
+        0,
+        0.0001,
+        0.0001,
+        0.0018,
+        0.0037,
+        0.0071,
+        0.0122,
+        0.0224,
+        0.0396,
+        0.0628,
+        0.0907,
+        0.1167,
+        0.1384,
+        0.1482,
+        0.1373,
+        0.1021,
+        0.0617,
+        0.0344,
+        0.0164,
+        0.0043
+      ],
+      "title": 0,
+      "zones": {
+        "champion": 0,
+        "champions_league": 0.002,
+        "europa_league": 0.0037,
+        "conference_league": 0.0071,
+        "relegation": 0.055099999999999996
+      },
+      "delta_vs_base": {
+        "title_pp": 0,
+        "zones_pp": {
+          "champion": 0,
+          "champions_league": -0.009999999999999983,
+          "europa_league": -0.059999999999999984,
+          "conference_league": -0.03999999999999993,
+          "relegation": 0
+        },
+        "expected_points": 0,
+        "expected_position": 0.03769999999999918,
+        "positions_pp": [
+          0,
+          0,
+          0,
+          -0.010000000000000005,
+          -0.059999999999999984,
+          -0.03999999999999993,
+          -0.2,
+          -0.20000000000000018,
+          -0.04999999999999935,
+          -0.1899999999999999,
+          0.13999999999999985,
+          0.13999999999999985,
+          0.2799999999999997,
+          0.05999999999999894,
+          0.09000000000000119,
+          0.02999999999999947,
+          0.009999999999999593,
+          0,
+          0,
+          0
+        ]
+      },
+      "logo": "https://media.api-sports.io/football/teams/65.png"
+    },
+    {
+      "team_id": 36,
+      "db_id": 20,
+      "name": "Fulham",
+      "current": {
+        "position": 16,
+        "points": 13,
+        "played": 15,
+        "win": 2,
+        "draw": 7,
+        "lose": 6,
+        "goals_for": 15,
+        "goals_against": 20,
+        "goal_difference": -5,
+        "points_adjustment": 0
+      },
+      "remaining_matches": 23,
+      "expected_points": {
+        "mean": 40.7896,
+        "p10": 33,
+        "p90": 48
+      },
+      "expected_position": 15.2579,
+      "positions": [
+        0,
+        0,
+        0,
+        0.0005,
+        0.0003,
+        0.001,
+        0.0019,
+        0.0066,
+        0.009,
+        0.0196,
+        0.0348,
+        0.0571,
+        0.0864,
+        0.1266,
+        0.1619,
+        0.1685,
+        0.1468,
+        0.102,
+        0.0544,
+        0.0226
+      ],
+      "title": 0,
+      "zones": {
+        "champion": 0,
+        "champions_league": 0.0005,
+        "europa_league": 0.0003,
+        "conference_league": 0.001,
+        "relegation": 0.179
+      },
+      "delta_vs_base": {
+        "title_pp": 0,
+        "zones_pp": {
+          "champion": 0,
+          "champions_league": 0,
+          "europa_league": 0,
+          "conference_league": -0.019999999999999987,
+          "relegation": 0.009999999999998899
+        },
+        "expected_points": 0,
+        "expected_position": 0.01559999999999917,
+        "positions_pp": [
+          0,
+          0,
+          -0.01,
+          0.009999999999999998,
+          0,
+          -0.019999999999999987,
+          0.02000000000000001,
+          -0.1300000000000001,
+          -0.07000000000000009,
+          0,
+          -0.050000000000000044,
+          -0.0900000000000005,
+          0.15000000000000013,
+          0.06999999999999784,
+          0.03999999999999837,
+          0.08000000000000229,
+          -0.009999999999998899,
+          0,
+          0.009999999999999593,
+          0
+        ]
+      },
+      "logo": "https://media.api-sports.io/football/teams/36.png"
+    },
+    {
+      "team_id": 746,
+      "db_id": 142,
+      "name": "Sunderland",
+      "current": {
+        "position": 17,
+        "points": 12,
+        "played": 14,
+        "win": 3,
+        "draw": 3,
+        "lose": 8,
+        "goals_for": 10,
+        "goals_against": 21,
+        "goal_difference": -11,
+        "points_adjustment": 0
+      },
+      "remaining_matches": 24,
+      "expected_points": {
+        "mean": 38.6892,
+        "p10": 31,
+        "p90": 46
+      },
+      "expected_position": 16.2138,
+      "positions": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.0002,
+        0.0011,
+        0.0012,
+        0.0047,
+        0.0073,
+        0.0169,
+        0.0317,
+        0.0532,
+        0.089,
+        0.1294,
+        0.1665,
+        0.1937,
+        0.1608,
+        0.1022,
+        0.0421
+      ],
+      "title": 0,
+      "zones": {
+        "champion": 0,
+        "champions_league": 0,
+        "europa_league": 0,
+        "conference_league": 0.0002,
+        "relegation": 0.30510000000000004
+      },
+      "delta_vs_base": {
+        "title_pp": 0,
+        "zones_pp": {
+          "champion": 0,
+          "champions_league": 0,
+          "europa_league": 0,
+          "conference_league": 0,
+          "relegation": 0
+        },
+        "expected_points": 0,
+        "expected_position": 0.007200000000000983,
+        "positions_pp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -0.009999999999999983,
+          -0.04000000000000002,
+          0.020000000000000052,
+          -0.07999999999999995,
+          0,
+          -0.03999999999999976,
+          0.050000000000000044,
+          -0.020000000000000573,
+          0.08999999999999841,
+          0.020000000000000573,
+          0.010000000000001674,
+          0,
+          0,
+          0
+        ]
+      },
+      "logo": "https://media.api-sports.io/football/teams/746.png"
+    },
+    {
+      "team_id": 57,
+      "db_id": 21,
+      "name": "Ipswich",
+      "current": {
+        "position": 18,
+        "points": 12,
+        "played": 15,
+        "win": 3,
+        "draw": 3,
+        "lose": 9,
+        "goals_for": 18,
+        "goals_against": 31,
+        "goal_difference": -13,
+        "points_adjustment": 0
+      },
+      "remaining_matches": 23,
+      "expected_points": {
+        "mean": 30.3243,
+        "p10": 24,
+        "p90": 37
+      },
+      "expected_position": 18.9146,
+      "positions": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.0001,
+        0.0003,
+        0.0002,
+        0.0012,
+        0.0033,
+        0.006,
+        0.0169,
+        0.037,
+        0.074,
+        0.144,
+        0.2683,
+        0.4487
+      ],
+      "title": 0,
+      "zones": {
+        "champion": 0,
+        "champions_league": 0,
+        "europa_league": 0,
+        "conference_league": 0,
+        "relegation": 0.861
+      },
+      "delta_vs_base": {
+        "title_pp": 0,
+        "zones_pp": {
+          "champion": 0,
+          "champions_league": 0,
+          "europa_league": 0,
+          "conference_league": 0,
+          "relegation": 0.009999999999998899
+        },
+        "expected_points": 0,
+        "expected_position": 0.00019999999999953388,
+        "positions_pp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -0.010000000000000005,
+          0.009999999999999983,
+          0,
+          0,
+          0,
+          -0.010000000000000286,
+          0.009999999999998899,
+          0,
+          0
+        ]
+      },
+      "logo": "https://media.api-sports.io/football/teams/57.png"
+    },
+    {
+      "team_id": 33,
+      "db_id": 19,
+      "name": "Manchester United",
+      "current": {
+        "position": 19,
+        "points": 11,
+        "played": 14,
+        "win": 2,
+        "draw": 5,
+        "lose": 7,
+        "goals_for": 18,
+        "goals_against": 30,
+        "goal_difference": -12,
+        "points_adjustment": 0
+      },
+      "remaining_matches": 24,
+      "expected_points": {
+        "mean": 41.1509,
+        "p10": 33,
+        "p90": 49
+      },
+      "expected_position": 15.2289,
+      "positions": [
+        0,
+        0,
+        0,
+        0.0002,
+        0.0007,
+        0.0012,
+        0.0019,
+        0.0057,
+        0.0131,
+        0.0193,
+        0.0354,
+        0.0648,
+        0.0868,
+        0.1258,
+        0.1497,
+        0.1678,
+        0.1432,
+        0.101,
+        0.0597,
+        0.0237
+      ],
+      "title": 0,
+      "zones": {
+        "champion": 0,
+        "champions_league": 0.0002,
+        "europa_league": 0.0007,
+        "conference_league": 0.0012,
+        "relegation": 0.1844
+      },
+      "delta_vs_base": {
+        "title_pp": 0,
+        "zones_pp": {
+          "champion": 0,
+          "champions_league": 0,
+          "europa_league": 0,
+          "conference_league": -0.030000000000000013,
+          "relegation": 0.009999999999998899
+        },
+        "expected_points": 0,
+        "expected_position": 0.016599999999998616,
+        "positions_pp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          -0.030000000000000013,
+          -0.09,
+          0,
+          -0.04999999999999987,
+          -0.17999999999999994,
+          0.03999999999999976,
+          0.0899999999999998,
+          -0.02999999999999947,
+          0.20000000000000018,
+          0.020000000000000573,
+          0.02999999999999947,
+          -0.010000000000001674,
+          0.010000000000000286,
+          0,
+          0
+        ]
+      },
+      "logo": "https://media.api-sports.io/football/teams/33.png"
+    },
+    {
+      "team_id": 52,
+      "db_id": 34,
+      "name": "Crystal Palace",
+      "current": {
+        "position": 20,
+        "points": 8,
+        "played": 14,
+        "win": 2,
+        "draw": 2,
+        "lose": 10,
+        "goals_for": 18,
+        "goals_against": 35,
+        "goal_difference": -17,
+        "points_adjustment": 0
+      },
+      "remaining_matches": 24,
+      "expected_points": {
+        "mean": 32.228,
+        "p10": 25,
+        "p90": 40
+      },
+      "expected_position": 18.3517,
+      "positions": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.0001,
+        0.0002,
+        0.0006,
+        0.0014,
+        0.0043,
+        0.0084,
+        0.0164,
+        0.0381,
+        0.0686,
+        0.1123,
+        0.1859,
+        0.2611,
+        0.3026
+      ],
+      "title": 0,
+      "zones": {
+        "champion": 0,
+        "champions_league": 0,
+        "europa_league": 0,
+        "conference_league": 0,
+        "relegation": 0.7496
+      },
+      "delta_vs_base": {
+        "title_pp": 0,
+        "zones_pp": {
+          "champion": 0,
+          "champions_league": 0,
+          "europa_league": 0,
+          "conference_league": 0,
+          "relegation": 0.010000000000010001
+        },
+        "expected_points": 0,
+        "expected_position": 0.0014000000000038426,
+        "positions_pp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -0.02000000000000001,
+          0.02000000000000001,
+          0,
+          -0.029999999999999992,
+          0,
+          -0.009999999999999593,
+          0.02999999999999947,
+          0,
+          0.010000000000001674,
+          0,
+          0
+        ]
+      },
+      "logo": "https://media.api-sports.io/football/teams/52.png"
+    }
+  ],
+  "checks": {
+    "team_sums_min": 0.9999999999999998,
+    "team_sums_max": 1.0000000000000002,
+    "position_sums_min": 0.9999999999999998,
+    "position_sums_max": 1,
+    "ok": true,
+    "rule": "Cada equipo suma 100 % entre todas las posiciones y cada posición suma 100 % entre todos los equipos (tolerancia 1e-9)."
+  },
+  "validation": {
+    "available": true,
+    "generated": "2026-12-10 08:55",
+    "seasons": [
+      "2023/24",
+      "2024/25",
+      "2025/26"
+    ],
+    "cuts": [
+      "después de la jornada 10",
+      "después de la jornada 19",
+      "después de la jornada 28"
+    ],
+    "simulations": 10000,
+    "beats_reference": true,
+    "verdict": "Título: mejor que la referencia, pero sin claridad estadística; bien calibrado (ni demasiado confiado ni poco confiado). Puestos de Champions: mejor que la referencia, pero sin claridad estadística; bien calibrado (ni demasiado confiado ni poco confiado). Descenso directo: mejor que la referencia con claridad; bien calibrado (ni demasiado confiado ni poco confiado).",
+    "reference": "Proyectar los puntos por partido actuales de cada equipo hasta el final, con la misma variación para todos (desviación 2 × √partidos que faltan, elegida con 2022/23).",
+    "fixed_ratings_note": "En el backtest, igual que en el servicio, los ratings quedan fijos desde el corte hasta el final de la temporada.",
+    "events": {
+      "title": {
+        "label": "Título",
+        "n": 864,
+        "events": 45,
+        "brier": {
+          "simulator": 0.014582309814814816,
+          "reference": 0.015575590763888888
+        },
+        "logloss": {
+          "simulator": 0.04683474229077988,
+          "reference": 0.053913166626749706,
+          "difference": {
+            "mean": -0.007078424335969825,
+            "low": -0.02658607180759376,
+            "high": 0.01598783902504652
+          }
+        },
+        "calibration_slope": {
+          "simulator": 1.147597254402202,
+          "reference": 1.5648711578001602
+        },
+        "confidence": "bien calibrado (ni demasiado confiado ni poco confiado)",
+        "calibration": [
+          {
+            "bin": "0%–10%",
+            "n": 785,
+            "predicted": 0.002579235668789809,
+            "observed": 0.0012738853503184713
+          },
+          {
+            "bin": "10%–20%",
+            "n": 21,
+            "predicted": 0.14583809523809524,
+            "observed": 0.14285714285714285
+          },
+          {
+            "bin": "20%–30%",
+            "n": 7,
+            "predicted": 0.25241428571428576,
+            "observed": 0.42857142857142855
+          },
+          {
+            "bin": "30%–40%",
+            "n": 6,
+            "predicted": 0.3548833333333333,
+            "observed": 0.3333333333333333
+          },
+          {
+            "bin": "40%–50%",
+            "n": 3,
+            "predicted": 0.4413666666666667,
+            "observed": 0.6666666666666666
+          },
+          {
+            "bin": "50%–60%",
+            "n": 6,
+            "predicted": 0.5574833333333333,
+            "observed": 0.5
+          },
+          {
+            "bin": "60%–70%",
+            "n": 3,
+            "predicted": 0.6227333333333332,
+            "observed": 0.3333333333333333
+          },
+          {
+            "bin": "70%–80%",
+            "n": 5,
+            "predicted": 0.7485200000000001,
+            "observed": 0.8
+          },
+          {
+            "bin": "80%–90%",
+            "n": 11,
+            "predicted": 0.8308909090909092,
+            "observed": 0.8181818181818182
+          },
+          {
+            "bin": "90%–100%",
+            "n": 17,
+            "predicted": 0.9762882352941178,
+            "observed": 1
+          }
+        ]
+      },
+      "champions": {
+        "label": "Puestos de Champions",
+        "n": 864,
+        "events": 180,
+        "brier": {
+          "simulator": 0.04794734289351852,
+          "reference": 0.04960663162037037
+        },
+        "logloss": {
+          "simulator": 0.15011825478576918,
+          "reference": 0.1590554482694244,
+          "difference": {
+            "mean": -0.008937193483655202,
+            "low": -0.02722954069978234,
+            "high": 0.008624590382866401
+          }
+        },
+        "calibration_slope": {
+          "simulator": 0.9712205684658591,
+          "reference": 1.1691303136720743
+        },
+        "confidence": "bien calibrado (ni demasiado confiado ni poco confiado)",
+        "calibration": [
+          {
+            "bin": "0%–10%",
+            "n": 591,
+            "predicted": 0.007505245346869714,
+            "observed": 0.008460236886632826
+          },
+          {
+            "bin": "10%–20%",
+            "n": 30,
+            "predicted": 0.14010333333333333,
+            "observed": 0.13333333333333333
+          },
+          {
+            "bin": "20%–30%",
+            "n": 31,
+            "predicted": 0.23923225806451615,
+            "observed": 0.1935483870967742
+          },
+          {
+            "bin": "30%–40%",
+            "n": 22,
+            "predicted": 0.3528136363636364,
+            "observed": 0.4090909090909091
+          },
+          {
+            "bin": "40%–50%",
+            "n": 18,
+            "predicted": 0.4536444444444444,
+            "observed": 0.4444444444444444
+          },
+          {
+            "bin": "50%–60%",
+            "n": 20,
+            "predicted": 0.5503150000000001,
+            "observed": 0.65
+          },
+          {
+            "bin": "60%–70%",
+            "n": 18,
+            "predicted": 0.6454333333333333,
+            "observed": 0.7222222222222222
+          },
+          {
+            "bin": "70%–80%",
+            "n": 18,
+            "predicted": 0.7496277777777778,
+            "observed": 0.7777777777777778
+          },
+          {
+            "bin": "80%–90%",
+            "n": 18,
+            "predicted": 0.8534722222222221,
+            "observed": 0.7222222222222222
+          },
+          {
+            "bin": "90%–100%",
+            "n": 98,
+            "predicted": 0.9850785714285712,
+            "observed": 0.9693877551020408
+          }
+        ]
+      },
+      "relegation": {
+        "label": "Descenso directo",
+        "n": 864,
+        "events": 117,
+        "brier": {
+          "simulator": 0.04634193097222222,
+          "reference": 0.055491168796296286
+        },
+        "logloss": {
+          "simulator": 0.15388216525409848,
+          "reference": 0.18113923871728008,
+          "difference": {
+            "mean": -0.027257073463181604,
+            "low": -0.04242537439224045,
+            "high": -0.010275599306262801
+          }
+        },
+        "calibration_slope": {
+          "simulator": 0.9771692187528883,
+          "reference": 1.0299633469556295
+        },
+        "confidence": "bien calibrado (ni demasiado confiado ni poco confiado)",
+        "calibration": [
+          {
+            "bin": "0%–10%",
+            "n": 643,
+            "predicted": 0.008548522550544323,
+            "observed": 0.015552099533437015
+          },
+          {
+            "bin": "10%–20%",
+            "n": 48,
+            "predicted": 0.14989791666666666,
+            "observed": 0.16666666666666666
+          },
+          {
+            "bin": "20%–30%",
+            "n": 34,
+            "predicted": 0.24614999999999998,
+            "observed": 0.11764705882352941
+          },
+          {
+            "bin": "30%–40%",
+            "n": 23,
+            "predicted": 0.3462043478260869,
+            "observed": 0.13043478260869565
+          },
+          {
+            "bin": "40%–50%",
+            "n": 14,
+            "predicted": 0.4492642857142856,
+            "observed": 0.6428571428571429
+          },
+          {
+            "bin": "50%–60%",
+            "n": 17,
+            "predicted": 0.5447764705882352,
+            "observed": 0.5294117647058824
+          },
+          {
+            "bin": "60%–70%",
+            "n": 12,
+            "predicted": 0.6367999999999999,
+            "observed": 0.6666666666666666
+          },
+          {
+            "bin": "70%–80%",
+            "n": 18,
+            "predicted": 0.7573444444444445,
+            "observed": 0.8333333333333334
+          },
+          {
+            "bin": "80%–90%",
+            "n": 18,
+            "predicted": 0.8452833333333334,
+            "observed": 0.7777777777777778
+          },
+          {
+            "bin": "90%–100%",
+            "n": 37,
+            "predicted": 0.9712594594594595,
+            "observed": 1
+          }
+        ]
+      }
+    },
+    "by_cut": {
+      "10": {
+        "title": {
+          "brier_simulator": 0.02182782027777778,
+          "brier_reference": 0.021359841666666667,
+          "logloss_simulator": 0.06886148371605774,
+          "logloss_reference": 0.07176052195449355
+        },
+        "champions": {
+          "brier_simulator": 0.06359148666666666,
+          "brier_reference": 0.06288882013888888,
+          "logloss_simulator": 0.19484173021937373,
+          "logloss_reference": 0.19784024361479627
+        },
+        "relegation": {
+          "brier_simulator": 0.06105958833333333,
+          "brier_reference": 0.07444965340277779,
+          "logloss_simulator": 0.20299913088307095,
+          "logloss_reference": 0.2412032198754805
+        }
+      },
+      "19": {
+        "title": {
+          "brier_simulator": 0.014375402638888889,
+          "brier_reference": 0.017217507708333333,
+          "logloss_simulator": 0.047283398532624456,
+          "logloss_reference": 0.05967627130936551
+        },
+        "champions": {
+          "brier_simulator": 0.045439627291666666,
+          "brier_reference": 0.04947989944444444,
+          "logloss_simulator": 0.14362705622979077,
+          "logloss_reference": 0.1589317234221917
+        },
+        "relegation": {
+          "brier_simulator": 0.0489860475,
+          "brier_reference": 0.05901462694444445,
+          "logloss_simulator": 0.1626821116667685,
+          "logloss_reference": 0.18921510177059322
+        }
+      },
+      "28": {
+        "title": {
+          "brier_simulator": 0.007543706527777777,
+          "brier_reference": 0.008149422916666666,
+          "logloss_simulator": 0.024359344623657447,
+          "logloss_reference": 0.03030270661639007
+        },
+        "champions": {
+          "brier_simulator": 0.034810914722222225,
+          "brier_reference": 0.036451175277777775,
+          "logloss_simulator": 0.11188597790814302,
+          "logloss_reference": 0.12039437777128513
+        },
+        "relegation": {
+          "brier_simulator": 0.028980157083333333,
+          "brier_reference": 0.033009226041666666,
+          "logloss_simulator": 0.09596525321245597,
+          "logloss_reference": 0.11299939450576647
+        }
+      }
+    },
+    "definitions": {
+      "brier": "Error cuadrático medio entre la probabilidad y lo que pasó (1 si pasó, 0 si no). Más bajo es mejor; 0 sería adivinar todo con 100 % de seguridad.",
+      "logloss": "Castiga mucho las probabilidades bajas para cosas que sí pasaron (y las altas para cosas que no pasaron). Más bajo es mejor.",
+      "calibration": "De todas las veces que el simulador dijo «entre 20 % y 30 %», ¿en cuántas pasó? Si está bien calibrado, en alrededor de 25 %.",
+      "calibration_slope": "1 = bien calibrado; menos de 1 = demasiado confiado (probabilidades demasiado extremas); más de 1 = poco confiado."
+    }
+  },
+  "definitions": {
+    "simulation": {
+      "title": "Simulación",
+      "text": "Jugamos el resto de la temporada 10,000 veces en la computadora. En cada vuelta, cada partido que falta recibe un marcador al azar, con las probabilidades del modelo (el mismo de las predicciones de cada partido): un resultado probable sale muchas veces y uno raro, pocas. Al final de cada vuelta se arma la tabla con los desempates de la liga. Los porcentajes son la proporción de vueltas en que pasó cada cosa."
+    },
+    "zone_probability": {
+      "title": "Probabilidad de zona",
+      "text": "Porcentaje de las simulaciones en que el equipo terminó en esos lugares de la tabla (por ejemplo, del 1.º al 4.º para la Champions). Los lugares de cada zona son los de la temporada actual y pueden cambiar por las copas nacionales o por los lugares extra que reparte la UEFA."
+    },
+    "expected_points": {
+      "title": "Puntos esperados",
+      "text": "Puntos con que el equipo termina la temporada en promedio en las simulaciones, contando los que ya tiene. El rango del 10 % al 90 % deja fuera el 10 % de las simulaciones más bajas y el 10 % de las más altas: en 8 de cada 10 simulaciones terminó dentro de ese rango."
+    },
+    "fixed_ratings": {
+      "title": "Ratings fijos",
+      "text": "La fuerza de cada equipo se calcula una vez, con los partidos jugados antes de hoy, y no cambia durante la simulación: el modelo no aprende de los resultados simulados. Por eso no incluye lesiones, fichajes, cambios de entrenador ni rachas futuras; en la realidad hay más incertidumbre que la que muestran los números, sobre todo si falta mucha temporada."
+    },
+    "neutral_venue": {
+      "title": "Cancha neutral",
+      "text": "Partido sin local: a ninguno de los dos le ayuda jugar en casa. El modelo reparte por igual la ventaja de local de la liga entre los dos equipos, así ninguno tiene ventaja y el total de goles esperado se parece al de un partido normal. No hay partidos en cancha neutral en los datos, así que esta parte no se pudo validar."
+    },
+    "scenario": {
+      "title": "Escenario «¿y si…?»",
+      "text": "Fijas el resultado de uno o varios partidos que faltan y se vuelve a simular la temporada con los mismos números al azar que la simulación base. La diferencia contra la base (en puntos porcentuales, por ejemplo +8 pp) sale solo de los resultados que fijaste."
+    },
+    "percentage_points": {
+      "title": "Puntos porcentuales (pp)",
+      "text": "Diferencia entre dos porcentajes: pasar de 20 % a 28 % es +8 pp."
+    },
+    "tiebreakers": {
+      "title": "Desempates",
+      "text": "Si dos o más equipos terminan con los mismos puntos, se ordenan con los criterios de la liga (diferencia de goles, goles a favor, partidos entre ellos, según la liga). Si siguen empatados, se sortea."
+    }
+  }
+}
