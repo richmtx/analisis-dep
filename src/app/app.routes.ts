@@ -33,8 +33,7 @@ export const routes: Routes = [
   {
     path: 'escenarios',
     title: 'Escenarios · analisis-dep',
-    data: { section: 'Escenarios' },
-    loadComponent: comingSoon,
+    loadComponent: () => import('./features/escenarios/escenarios.page').then((m) => m.EscenariosPage),
   },
   {
     path: 'desempeno',

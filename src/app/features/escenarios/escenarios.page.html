@@ -1,0 +1,75 @@
+<header class="intro">
+  <h1>Escenarios</h1>
+  <p class="lead">
+    Cómo puede terminar la temporada según el modelo, qué cambia si fijas algunos resultados y qué daría un partido que no está en el calendario.
+  </p>
+</header>
+
+<app-estimate-notice class="notice">
+  Los porcentajes salen de simular miles de veces lo que falta con el modelo actual; la realidad tiene más incertidumbre.
+</app-estimate-notice>
+
+<div class="views" role="tablist" aria-label="Vista" (keydown)="onTabKey($event)">
+  <button
+    type="button"
+    role="tab"
+    id="view-tab-temporada"
+    class="view-tab"
+    aria-controls="esc-panel"
+    [attr.aria-selected]="tab() === 'temporada'"
+    [attr.tabindex]="tab() === 'temporada' ? 0 : -1"
+    (click)="setTab('temporada')"
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></svg>
+    <span>Temporada</span>
+  </button>
+  <button
+    type="button"
+    role="tab"
+    id="view-tab-partido"
+    class="view-tab"
+    aria-controls="esc-panel"
+    [attr.aria-selected]="tab() === 'partido'"
+    [attr.tabindex]="tab() === 'partido' ? 0 : -1"
+    (click)="setTab('partido')"
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7.5 8.6 10l1.3 4h4.2l1.3-4L12 7.5Z" /></svg>
+    <span>Partido hipotético</span>
+  </button>
+</div>
+
+<app-league-tabs
+  class="league"
+  [leagues]="leagues()"
+  [activeId]="league()"
+  [loading]="!leagues()"
+  [disabled]="disabledLeagues"
+  controls="esc-panel"
+  (leagueChange)="setLeague($event)"
+/>
+
+<div
+  id="esc-panel"
+  class="panel"
+  role="tabpanel"
+  [attr.aria-labelledby]="'view-tab-' + tab()"
+>
+  @if (isDisabled()) {
+    @if (disabledProblem(); as e) {
+      <div class="surface state" role="alert">
+        <svg class="state-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" />
+        </svg>
+        <p class="state-title">{{ leagueName() }}: {{ e.status === 409 ? 'sin escenarios por ahora' : e.title }}</p>
+        <p class="state-text">{{ e.text }}</p>
+        <p class="state-text">Elige una de las ligas europeas de arriba.</p>
+      </div>
+    } @else {
+      <div class="surface state" aria-hidden="true"><span class="spinner"></span></div>
+    }
+  } @else if (tab() === 'temporada') {
+    <app-season-tab [league]="league()" [fixedRaw]="fixed()" (fixedChange)="setFixed($event)" />
+  } @else {
+    <app-match-tab [league]="league()" [a]="a()" [b]="b()" [venue]="venue()" (paramsChange)="setMatch($event)" />
+  }
+</div>

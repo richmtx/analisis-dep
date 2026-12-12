@@ -1,0 +1,197 @@
+<!-- Equipos y sede -->
+<section class="block setup" aria-labelledby="setup-title">
+  <div class="block-head">
+    <h2 id="setup-title" class="block-title">Arma un partido imaginario</h2>
+    <p class="aside">
+      Elige dos equipos de la liga y dónde jugarían. Es un partido que no está en el calendario: no se guarda y no aparece en la bitácora.
+    </p>
+  </div>
+
+  <div class="pickers">
+    <app-team-picker
+      class="picker"
+      side="a"
+      [label]="labelA()"
+      [otherLabel]="neutral() ? 'el equipo 2' : 'el visitante'"
+      [teams]="teamList()"
+      [value]="a()"
+      [otherValue]="b()"
+      [loading]="teamsLoading()"
+      (teamChange)="setTeam('a', $event)"
+    />
+    <button
+      type="button"
+      class="icon-btn swap"
+      [disabled]="a() == null && b() == null"
+      aria-label="Intercambiar los equipos"
+      title="Intercambiar equipos"
+      (click)="swap()"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M7 4 3 8l4 4" /><path d="M3 8h14" /><path d="m17 20 4-4-4-4" /><path d="M21 16H7" />
+      </svg>
+    </button>
+    <app-team-picker
+      class="picker"
+      side="b"
+      [label]="labelB()"
+      [otherLabel]="neutral() ? 'el equipo 1' : 'el local'"
+      [teams]="teamList()"
+      [value]="b()"
+      [otherValue]="a()"
+      [loading]="teamsLoading()"
+      (teamChange)="setTeam('b', $event)"
+    />
+  </div>
+  @if (teamsError(); as e) {
+    <p class="inline-err" role="alert">
+      <strong>{{ e.title }}.</strong> {{ e.text }}
+      <button type="button" class="btn btn--ghost" (click)="retry()">Reintentar</button>
+    </p>
+  }
+
+  <fieldset class="venue">
+    <legend>Sede</legend>
+    <div class="venue-opts">
+      <label class="venue-opt" [class.is-on]="!neutral()">
+        <input type="radio" name="sede" value="home" [checked]="!neutral()" (change)="setVenue('home')" />
+        <span>Local: <strong>{{ teamA()?.name ?? 'el equipo 1' }}</strong></span>
+      </label>
+      <label class="venue-opt" [class.is-on]="neutral()">
+        <input type="radio" name="sede" value="neutral" [checked]="neutral()" (change)="setVenue('neutral')" />
+        <span>Cancha neutral</span>
+      </label>
+    </div>
+  </fieldset>
+</section>
+
+<!-- Resultado -->
+@if (sameTeam()) {
+  <div class="surface state" role="alert">
+    <svg class="state-icon state-icon--error" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 3 2.5 20h19L12 3Z" /><path d="M12 10v4M12 17v.01" />
+    </svg>
+    <p class="state-title">El mismo equipo está en los dos lados</p>
+    <p class="state-text">La dirección trae el mismo equipo dos veces. Elige otro en el segundo selector.</p>
+  </div>
+} @else if (!bothChosen()) {
+  <div class="surface invite">
+    <svg class="invite-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" /><path d="M12 3v18M3 12h18" />
+    </svg>
+    <div>
+      <p class="invite-title">Falta elegir {{ a() == null && b() == null ? 'los dos equipos' : 'el ' + (a() == null ? labelA() : labelB()).toLowerCase() }}</p>
+      <p class="invite-text">Con los dos equipos elegidos verás las probabilidades del modelo: 1X2, marcadores más probables y los mercados aprobados de la liga.</p>
+    </div>
+  </div>
+} @else if (error()) {
+  @let e = error()!;
+  <div class="surface state" role="alert">
+    <svg class="state-icon state-icon--error" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 3 2.5 20h19L12 3Z" /><path d="M12 10v4M12 17v.01" />
+    </svg>
+    <p class="state-title">{{ e.title }}</p>
+    <p class="state-text">{{ e.text }}</p>
+    @if (e.status !== 400) {
+      <button type="button" class="btn btn--ghost" (click)="retry()">Reintentar</button>
+    }
+  </div>
+} @else if (d()) {
+  @let h = d()!;
+  <section class="block result stale-target" [class.is-stale]="stale()" aria-labelledby="res-title" [attr.aria-busy]="loading()">
+    <div class="res-head">
+      <div class="res-teams">
+        @if (h.home_team.logo) { <img class="crest" [src]="h.home_team.logo" alt="" width="40" height="40" /> }
+        <h2 id="res-title" class="res-title">
+          {{ homeName() }} <span class="vs">vs</span> {{ awayName() }}
+        </h2>
+        @if (h.away_team.logo) { <img class="crest" [src]="h.away_team.logo" alt="" width="40" height="40" /> }
+      </div>
+      <p class="res-sub">
+        <span class="tag">Partido imaginario</span>
+        {{ h.venue === 'neutral' ? 'En cancha neutral' : 'En casa de ' + homeName() }}
+        @if (loading()) { <span class="calc"><span class="spinner" aria-hidden="true"></span> Actualizando…</span> }
+      </p>
+    </div>
+
+    @if (h.venue === 'neutral') {
+      <div class="warn" role="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3 2.5 20h19L12 3Z" /><path d="M12 10v4M12 17v.01" />
+        </svg>
+        <div>
+          <p><strong>{{ h.neutral_method?.note ?? 'No hay partidos en cancha neutral en los datos: estos números no se pudieron validar.' }}</strong></p>
+          @if (h.venue_note) { <p class="small">{{ h.venue_note }}</p> }
+          @if (h.neutral_method?.dixon_coles) { <p class="small muted">{{ h.neutral_method?.dixon_coles }}</p> }
+        </div>
+      </div>
+    } @else if (h.venue_note) {
+      <p class="aside">{{ h.venue_note }}</p>
+    }
+
+    <div class="res-grid">
+      <div class="sub">
+        <h3 class="sub-title">Resultado (1X2)</h3>
+        @if (triple(); as t) {
+          <app-outcome-bar [probs]="t" [homeName]="homeName()" [awayName]="awayName()" [names]="true" [favorite]="favorite()" label="Modelo" />
+        }
+        <p class="small">
+          @if (favoriteText(); as f) { Más probable: <strong>{{ f.name }}</strong> ({{ f.pct }}). }
+          @if (xg(); as x) {
+            Goles esperados: {{ homeName() }} <span class="mono">{{ x.home }}</span> · {{ awayName() }} <span class="mono">{{ x.away }}</span>.
+          }
+        </p>
+      </div>
+
+      <div class="sub">
+        <h3 class="sub-title">Marcadores más probables</h3>
+        <ol class="scores" role="list">
+          @for (s of scores(); track s.key) {
+            <li class="score-row">
+              <span class="score-txt mono" aria-hidden="true">{{ s.text }}</span>
+              <span class="score-bar" aria-hidden="true"><span [style.width.%]="s.width"></span></span>
+              <span class="score-pct mono" aria-hidden="true">{{ s.pct }}</span>
+              <span class="visually-hidden">{{ s.sr }}</span>
+            </li>
+          }
+        </ol>
+        <p class="small muted">Marcador como local–visitante{{ h.venue === 'neutral' ? ' (en cancha neutral: equipo 1–equipo 2)' : '' }}.</p>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h3 class="sub-title">Mercados aprobados de {{ h.league.name }}</h3>
+      @if (markets().length) {
+        <app-market-list [markets]="markets()" [homeName]="homeName()" [awayName]="awayName()" />
+      } @else {
+        <p class="small muted">El modelo no trae mercados adicionales para esta liga.</p>
+      }
+      @for (o of h.extra_markets_omitted ?? []; track o.market) {
+        <p class="small muted">{{ o.reason }}</p>
+      }
+    </div>
+
+    <div class="res-foot">
+      <a class="btn btn--ghost" routerLink="/comparativa" [queryParams]="{ liga: league(), a: a(), b: b() }">
+        Comparar estos equipos
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+      </a>
+      <p class="small muted">
+        Partido imaginario: no está en el calendario y no aparece en la bitácora.
+        @if (ratingsText(); as r) { Ratings del modelo al {{ r }}. }
+        <span class="mono">{{ h.league.model_version }}</span>
+      </p>
+    </div>
+  </section>
+} @else {
+  <!-- Esqueleto con las medidas del resultado. -->
+  <div class="block result sk" aria-hidden="true">
+    <div class="sk-line sk-line--title"></div>
+    <div class="res-grid">
+      <div class="sub"><div class="sk-line"></div><div class="sk-bar"></div><div class="sk-line sk-line--short"></div></div>
+      <div class="sub"><div class="sk-line"></div>@for (i of [1, 2, 3, 4]; track i) { <div class="sk-line"></div> }</div>
+    </div>
+    <div class="sk-markets"></div>
+  </div>
+  <p class="visually-hidden" role="status">Calculando el partido…</p>
+}

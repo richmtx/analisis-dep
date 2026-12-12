@@ -1,0 +1,235 @@
+@if (baseError(); as e) {
+  <div class="surface state" role="alert">
+    <svg class="state-icon state-icon--error" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 3 2.5 20h19L12 3Z" /><path d="M12 10v4M12 17v.01" />
+    </svg>
+    <p class="state-title">{{ e.title }}</p>
+    <p class="state-text">{{ e.text }}</p>
+    @if (e.status !== 409 && e.status !== 400) {
+      <button type="button" class="btn btn--ghost" (click)="retry()">Reintentar</button>
+    }
+  </div>
+} @else {
+  <!-- 1. Encabezado -->
+  <section class="block head" aria-labelledby="sim-title" [attr.aria-busy]="baseLoading()">
+    <div class="head-main">
+      <h2 id="sim-title" class="block-title">
+        Simulación del resto de la temporada
+        @if (base(); as b) { <span class="muted">{{ b.league.season_label }}</span> }
+      </h2>
+      <dl class="facts">
+        <div class="fact">
+          <dt>Fecha de corte</dt>
+          <dd>@if (base()) { <strong>{{ cutoffText() }}</strong> } @else { <span class="bone bone--md"></span> }</dd>
+        </div>
+        <div class="fact">
+          <dt>Simulaciones</dt>
+          <dd>@if (base()) { <strong class="mono">{{ simulationsText() }}</strong> } @else { <span class="bone bone--sm"></span> }</dd>
+        </div>
+        <div class="fact">
+          <dt>Partidos</dt>
+          <dd>@if (base()) { <strong>{{ matchesText() ?? '—' }}</strong> } @else { <span class="bone bone--lg"></span> }</dd>
+        </div>
+      </dl>
+      <p class="fixed-line">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
+        <span>El modelo se ajusta con los partidos jugados hasta hoy y no cambia durante la simulación.</span>
+      </p>
+      <p class="aside">
+        Cada partido que falta se juega al azar miles de veces con las probabilidades del modelo; los porcentajes son la proporción
+        de simulaciones en que pasó cada cosa. No incluye lesiones, fichajes ni cambios de entrenador.
+      </p>
+    </div>
+
+    <aside class="valid" aria-labelledby="valid-title">
+      <h3 id="valid-title" class="section-title">¿Qué tan confiable es?</h3>
+      @if (baseLoading()) {
+        <span class="bone bone--line"></span>
+        <span class="bone bone--line"></span>
+        <span class="bone bone--line bone--short"></span>
+      } @else if (validation()) {
+  @let v = validation()!;
+        <p class="valid-headline">{{ v.headline }}</p>
+        <p class="valid-text">{{ v.tested }}</p>
+        <ul class="valid-list" role="list">
+          @for (it of v.items; track it.key) {
+            <li>
+              <strong>{{ it.label }}:</strong> {{ it.verdict }}@if (it.calibration) {; {{ it.calibration }}}.
+            </li>
+          }
+        </ul>
+        @if (v.reference) {
+          <p class="valid-ref"><span class="k">Proyección simple:</span> {{ v.reference }}</p>
+        }
+      } @else {
+        <p class="valid-text">Esta liga todavía no tiene validación con temporadas anteriores.</p>
+      }
+    </aside>
+  </section>
+
+  <!-- Aviso de escenario -->
+  @if (showingScenario()) {
+    <div #banner class="banner" role="status">
+      <svg class="banner-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 7h10M4 12h7M4 17h10" /><path d="M17 5v14M14 8l3-3 3 3M14 16l3 3 3-3" />
+      </svg>
+      <div class="banner-body">
+        <p class="banner-title">Estás viendo un escenario, no la simulación base</p>
+        <p class="banner-text">
+          Con {{ scenarioFixed().length }} {{ scenarioFixed().length === 1 ? 'resultado fijado' : 'resultados fijados' }}:
+          {{ scenarioFixed().join(' · ') }}. Junto a cada probabilidad va la diferencia contra la base.
+        </p>
+        @if (dirty()) {
+          <p class="banner-text banner-dirty">Cambiaste los resultados fijados: toca «Simular escenario» para actualizar la tabla.</p>
+        }
+      </div>
+      <button type="button" class="btn btn--ghost" (click)="clearPicks()">Volver a la base</button>
+    </div>
+  }
+
+  <!-- 2. Tabla principal -->
+  <section class="block" aria-labelledby="table-title" [attr.aria-busy]="baseLoading() || scenarioLoading()">
+    <div class="block-head">
+      <h2 id="table-title" class="block-title">
+        Probabilidades por equipo
+        @if (showingScenario()) { <span class="tag">Escenario</span> }
+        @if (scenarioLoading()) { <span class="calc"><span class="spinner" aria-hidden="true"></span> Calculando escenario…</span> }
+      </h2>
+      <p class="aside">
+        Porcentaje de simulaciones en que cada equipo terminó en cada zona; más intenso el naranja, más probable.
+        «—» es cero, «&lt;0.1 %» muy poco probable y «&gt;99.9 %» casi seguro.
+      </p>
+    </div>
+    @if (base()) {
+      <app-season-table
+        class="stale-target"
+        [class.is-stale]="scenarioLoading()"
+        [teams]="teams()"
+        [zones]="zones()"
+        [showDelta]="showingScenario()"
+      />
+      @if (pointAdjustments().length) {
+        <p class="note">
+          Ajustes de puntos de la tabla oficial:
+          @for (a of pointAdjustments(); track a.team_id; let last = $last) {
+            {{ a.name ?? 'Equipo ' + a.team_id }} ({{ a.adjustment }}){{ last ? '.' : ', ' }}
+          }
+        </p>
+      }
+    } @else {
+      <div class="sk-table" aria-hidden="true">
+        <div class="sk-bar"></div>
+        @for (i of skeletonRows(); track i) { <div class="sk-row"></div> }
+      </div>
+      <p class="visually-hidden" role="status">Cargando la simulación…</p>
+    }
+  </section>
+
+  <!-- 3. Lugar final -->
+  <section class="block" aria-labelledby="heat-title" [attr.aria-busy]="baseLoading()">
+    <div class="block-head">
+      <h2 id="heat-title" class="block-title">
+        ¿En qué lugar puede terminar?
+        @if (showingScenario()) { <span class="tag">Escenario</span> }
+      </h2>
+      <p class="aside">Probabilidad de cada lugar final de la tabla, de 1.º a {{ nTeams() }}.º. Los equipos van ordenados por su lugar esperado.</p>
+    </div>
+    @if (base()) {
+      <app-position-heatmap class="stale-target" [class.is-stale]="scenarioLoading()" [teams]="teams()" [zones]="zones()" [showDelta]="showingScenario()" />
+    } @else {
+      <div class="sk-heat" aria-hidden="true"></div>
+    }
+  </section>
+
+  <!-- 4. ¿Y si...? -->
+  <section class="block" aria-labelledby="whatif-title">
+    <div class="block-head">
+      <h2 id="whatif-title" class="block-title">¿Y si…?</h2>
+      <p class="aside">
+        Fija el resultado de hasta 10 partidos pendientes y vuelve a simular la temporada con los mismos números al azar que la base:
+        la diferencia sale solo de los resultados que fijaste. El escenario queda en la dirección de la página para compartirlo o recargarlo.
+      </p>
+    </div>
+    <app-what-if-panel
+      [fixtures]="fixtures()"
+      [loading]="fixturesLoading()"
+      [loadError]="fixturesError()"
+      [picks]="picks()"
+      [active]="active()"
+      [simulating]="scenarioLoading()"
+      [error]="scenarioError()"
+      (pick)="setPick($event)"
+      (remove)="removePick($event)"
+      (clear)="clearPicks()"
+      (simulate)="simulate()"
+    />
+  </section>
+
+  <!-- 5. Cómo se calcula -->
+  @if (base(); as b) {
+    <details class="block how">
+      <summary>
+        <span class="block-title">Cómo se calcula</span>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+      <div class="how-body">
+        <section class="how-sec">
+          <h3 class="sub-title">Método</h3>
+          <p>{{ b.method.text }}</p>
+          @if (b.meta.cutoffRule) { <p>{{ b.meta.cutoffRule }}</p> }
+          <p class="muted small">
+            {{ intText(b.method.simulations) }} simulaciones · versión del modelo <span class="mono">{{ b.league.model_version }}</span>
+          </p>
+        </section>
+
+        @if (b.method.tiebreakers; as tb) {
+          <section class="how-sec">
+            <h3 class="sub-title">Criterios de desempate de {{ b.league.name }}</h3>
+            <ol class="crit">
+              @for (c of tb.criteria_text; track $index) { <li>{{ c }}</li> }
+            </ol>
+            @if (tb.final) { <p>{{ tb.final }}</p> }
+            @if (tb.approximation) {
+              <p class="approx"><span class="k">Aproximación:</span> {{ tb.approximation }}</p>
+            }
+          </section>
+        }
+
+        <section class="how-sec">
+          <h3 class="sub-title">Zonas</h3>
+          <ul class="zones" role="list">
+            @for (z of zoneList(); track z.key) {
+              <li>
+                <strong>{{ z.label }}</strong>: {{ z.where }}
+                @if (z.nota) { <span class="muted"> {{ z.nota }}</span> }
+              </li>
+            }
+          </ul>
+          @if (b.zones.note) { <p class="muted small">{{ b.zones.note }}</p> }
+        </section>
+
+        @if (definitions().length) {
+          <section class="how-sec">
+            <h3 class="sub-title">Definiciones</h3>
+            <dl class="defs">
+              @for (d of definitions(); track d.key) {
+                <div>
+                  <dt>{{ d.title }}</dt>
+                  <dd>{{ d.text }}</dd>
+                </div>
+              }
+            </dl>
+          </section>
+        }
+
+        @if (b.validation?.available) {
+          <section class="how-sec">
+            <h3 class="sub-title">Validación</h3>
+            @if (b.validation?.verdict) { <p>{{ b.validation?.verdict }}</p> }
+            @if (b.validation?.fixed_ratings_note) { <p class="muted small">{{ b.validation?.fixed_ratings_note }}</p> }
+          </section>
+        }
+      </div>
+    </details>
+  }
+}

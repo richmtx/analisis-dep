@@ -11,3 +11,4 @@ export * from './full-analysis.model';
 export * from './markets.model';
 export * from './performance.model';
 export * from './compare.model';
+export * from './scenarios.model';

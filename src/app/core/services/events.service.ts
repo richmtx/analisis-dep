@@ -7,6 +7,11 @@ import {
   CompareResponse,
   CompareTeamsResponse,
   DailyBoard,
+  FixedResultBody,
+  HypotheticalResponse,
+  HypotheticalVenue,
+  ScenarioFixturesResponse,
+  SimulationResponse,
   EventAnalysis,
   FullAnalysis,
   JournalGroup,
@@ -126,5 +131,31 @@ export class EventsService {
   getCompare(league: number, teamA: number, teamB: number, last: CompareLast): Observable<CompareResponse> {
     const params = new HttpParams().set('league', league).set('teamA', teamA).set('teamB', teamB).set('last', last);
     return this.http.get<CompareResponse>(`${this.baseUrl}/compare`, { params });
+  }
+
+  // ----------------------------------------------------------------- escenarios
+
+  /** Simulación base del resto de la temporada (409 si la liga aún no tiene escenarios). */
+  getSimulation(league: number): Observable<SimulationResponse> {
+    return this.http.get<SimulationResponse>(`${this.baseUrl}/scenarios/simulation`, {
+      params: new HttpParams().set('league', league),
+    });
+  }
+
+  /** Partidos pendientes de la temporada actual, por jornada. */
+  getScenarioFixtures(league: number): Observable<ScenarioFixturesResponse> {
+    return this.http.get<ScenarioFixturesResponse>(`${this.baseUrl}/scenarios/fixtures`, {
+      params: new HttpParams().set('league', league),
+    });
+  }
+
+  /** Escenario «¿y si…?»: fixtureId es el id interno de getScenarioFixtures. */
+  simulateScenario(league: number, fixedResults: FixedResultBody[]): Observable<SimulationResponse> {
+    return this.http.post<SimulationResponse>(`${this.baseUrl}/scenarios/simulation`, { league, fixedResults });
+  }
+
+  /** Partido hipotético entre dos equipos de la liga (ids de API-Football). */
+  getHypothetical(league: number, homeTeamId: number, awayTeamId: number, venue: HypotheticalVenue): Observable<HypotheticalResponse> {
+    return this.http.post<HypotheticalResponse>(`${this.baseUrl}/scenarios/hypothetical`, { league, homeTeamId, awayTeamId, venue });
   }
 }

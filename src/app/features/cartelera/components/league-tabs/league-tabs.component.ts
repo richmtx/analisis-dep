@@ -58,6 +58,8 @@ import { League } from '../../../../core/models';
               [attr.aria-controls]="controls()"
               [attr.tabindex]="i + offset() === focusIndex() ? 0 : -1"
               [class.is-active]="league.apiFootballId === activeId()"
+              [class.is-disabled]="!!disabledNote(league.apiFootballId)"
+              [attr.aria-disabled]="disabledNote(league.apiFootballId) ? 'true' : null"
               (focus)="focusIndex.set(i + offset())"
               (click)="chooseId(league.apiFootballId)"
             >
@@ -66,7 +68,11 @@ import { League } from '../../../../core/models';
               }
               <span class="text">
                 <span class="name" [attr.data-text]="league.name">{{ league.name }}</span>
-                <span class="country">{{ league.country }}</span>
+                @if (disabledNote(league.apiFootballId); as note) {
+                  <span class="country country--note">{{ note }}</span>
+                } @else {
+                  <span class="country">{{ league.country }}</span>
+                }
               </span>
             </button>
           }
@@ -137,6 +143,13 @@ import { League } from '../../../../core/models';
       background: var(--color-accent);
     }
     .tab.is-active:hover { background: var(--color-surface-raised); }
+    /* Deshabilitada (sigue enfocable para leer su nota): atenuada, sin hover y con cursor. */
+    .tab.is-disabled { cursor: not-allowed; }
+    .tab.is-disabled:hover { background: transparent; color: var(--color-text-muted); }
+    .tab.is-disabled .name, .tab.is-disabled .logo { opacity: 0.6; }
+    .tab.is-disabled.is-active { box-shadow: inset 0 0 0 1px var(--color-border-strong); }
+    .tab.is-disabled.is-active::after { background: var(--color-border-strong); }
+    .country--note { font-style: italic; }
 
     .text { display: grid; justify-items: center; line-height: 1.2; }
     .name { display: inline-grid; justify-items: center; font-size: var(--text-sm); font-weight: 500; }
@@ -181,6 +194,8 @@ export class LeagueTabsComponent {
   readonly loading = input(false);
   /** Id del panel que controlan las pestañas (la lista de partidos). */
   readonly controls = input<string | null>(null);
+  /** Ligas visibles pero deshabilitadas, con el texto que se muestra en lugar del país. */
+  readonly disabled = input<Readonly<Record<number, string>>>({});
   /** Liga elegida; null = "Todas". */
   readonly leagueChange = output<number | null>();
 
@@ -219,7 +234,12 @@ export class LeagueTabsComponent {
     return `league-tab-${leagueId ?? 'all'}`;
   }
 
+  protected disabledNote(leagueId: number): string | null {
+    return this.disabled()[leagueId] ?? null;
+  }
+
   protected chooseId(leagueId: number | null): void {
+    if (leagueId != null && this.disabledNote(leagueId)) return;
     if (leagueId !== this.activeId()) this.leagueChange.emit(leagueId);
   }
 
