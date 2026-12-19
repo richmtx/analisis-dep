@@ -43,8 +43,11 @@ type PeriodKey = (typeof PERIODS)[number]['key'];
 /** Orden de las definiciones del glosario (las demás van después, en el orden del backend). */
 const GLOSSARY_ORDER = ['log_loss', 'brier', 'acierto', 'calibracion', 'intervalo_de_confianza', 'desacuerdo', 'mercado', 'walk_forward', 'referencia_historica'];
 
-/** Diferencias técnicas de la bitácora contra el histórico (definitions del backend). */
-const LIVE_TECH_KEYS = ['market', 'forecastTiming', 'scope', 'withoutMarket', 'comparison', 'noIntervals', 'weekly'];
+/**
+ * Diferencias técnicas de la bitácora contra el histórico (definitions del backend).
+ * forecastTiming no va aquí: se muestra en la lista de diferencias (ver forecastTiming()).
+ */
+const LIVE_TECH_KEYS = ['market', 'scope', 'withoutMarket', 'comparison', 'noIntervals', 'weekly'];
 
 /**
  * Desempeño del modelo: /desempeno?liga=262.
@@ -183,6 +186,17 @@ export class DesempenoPage {
   protected readonly liveTech = computed(() => {
     const defs = this.data()?.definitions ?? {};
     return LIVE_TECH_KEYS.map((k) => defs[k]).filter((d): d is { title: string; text: string } => !!d);
+  });
+
+  /**
+   * Qué pronóstico califica la bitácora (definitions.forecastTiming del backend). Se toma del
+   * backend para que no se desactualice; el título pierde el «(diferencia con el histórico)»
+   * porque la lista ya está bajo «En qué se diferencia del histórico».
+   */
+  protected readonly forecastTiming = computed(() => {
+    const d = this.data()?.definitions?.['forecastTiming'];
+    if (!d?.text) return null;
+    return { title: d.title.replace(/\s*\(diferencia con el histórico\)\s*$/i, ''), text: d.text };
   });
 
   /** Ligas de la bitácora (solo con Todas). */

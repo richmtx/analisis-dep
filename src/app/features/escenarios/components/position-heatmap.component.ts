@@ -5,6 +5,7 @@ import { deltaPp, positionsText, probText, ZoneBand, zoneBands } from '../scenar
 const SHORT: Record<string, string> = {
   champion: 'Campeón',
   champions_league: 'Champions',
+  champions_league_qualifying: 'UCL prev.',
   europa_league: 'Europa',
   conference_league: 'Conf.',
   relegation_playoff: 'Playoff',
@@ -76,7 +77,10 @@ const BASE = 128;
             <td></td>
             @for (b of bands(); track b.from) {
               <th scope="colgroup" [attr.colspan]="b.to - b.from + 1" [class.band]="!!b.key" [attr.title]="b.key ? b.label + ' (' + bandPos(b) + ')' : null">
-                @if (b.key) { <span class="band-label">{{ short(b) }}</span> }
+                @if (b.key) {
+                  <span class="band-label" aria-hidden="true">{{ short(b) }}</span>
+                  <span class="visually-hidden">{{ b.label }}, {{ bandPos(b) }}</span>
+                }
               </th>
             }
           </tr>
@@ -179,7 +183,11 @@ const BASE = 128;
       background: var(--color-surface-raised); font-weight: 700; font-size: 0.6875rem; line-height: 1.1;
       overflow: hidden;
     }
-    .band-label { display: block; padding: 0 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    /* Hasta dos renglones: una etiqueta de dos palabras en una sola columna («UCL prev.») se parte en vez de cortarse. */
+    .band-label {
+      display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2;
+      padding: 0 2px; overflow: hidden; overflow-wrap: normal; word-break: keep-all;
+    }
     .h-team { text-align: left; font-weight: 700; }
     .h-pos { font-weight: 600; color: var(--color-text-muted); padding: 2px 0; }
     .r-team { text-align: left; font-weight: 600; padding: 0 var(--space-2) 0 0; }

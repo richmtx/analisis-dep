@@ -374,7 +374,9 @@
           <h3 class="sub-title">En qué se diferencia del histórico</h3>
           <ul class="diff-list">
             <li><strong>Otro momio.</strong> El histórico usa el momio de cierre de Pinnacle. La bitácora usa el último momio que se capturó antes del partido (Pinnacle si lo hay; si no, el promedio de las casas), que puede ser de minutos u horas antes.</li>
-            <li><strong>La primera predicción.</strong> La bitácora guarda la primera predicción del modelo antes del partido, que puede ser de días antes, mientras que el mercado es la última captura. Eso pone al modelo en ligera desventaja.</li>
+            @if (forecastTiming(); as ft) {
+              <li><strong>{{ ft.title }}.</strong> {{ ft.text }}</li>
+            }
             <li><strong>Más partidos.</strong> Entran todos los partidos con pronóstico previo, también liguillas y desempates; el histórico deja fuera la promoción y los desempates europeos. Suspendidos y cancelados no cuentan.</li>
             <li><strong>Sin intervalo de confianza.</strong> Con pocos partidos, una diferencia entre modelo y mercado puede ser puro azar.</li>
           </ul>
